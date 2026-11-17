@@ -26,7 +26,7 @@ Upload your GSTR-2B and a batch of invoices. The app:
 - **HSN, tax rate and Place of Supply mismatches** found by line-item matching.
 - **Section 17(5) blocked credit** flags (catering, vehicles, club memberships).
 - **Early warnings** for credit at risk before the filing deadline.
-- **Ask a CA**: an AI chat for GST questions, backed by RAG over GST rules (Gemini, with a local Ollama fallback).
+- **Ask a CA**: an AI chat for GST questions, backed by a ChromaDB RAG pipeline (Gemini, with a local Ollama fallback).
 - **WhatsApp bot**: forward an invoice photo and get an instant ITC verdict (Meta Cloud API).
 - **Three languages**: Hindi, English and Marathi via Sarvam AI.
 - **App lock** with a PIN or biometrics, plus offline-aware UI.
