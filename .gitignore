@@ -54,3 +54,7 @@ backend/test_einvoice.py
 
 *.apk
 app_apk/
+
+# Local data
+*.db
+*.code-workspace
