@@ -9,10 +9,10 @@ Usage
     cd backend
     python scripts/load_dummy_dataset.py
 
-    # Or point at any test-csv/*.csv file:
-    python scripts/load_dummy_dataset.py --csv ../test-csv/gstr2b-all-clean.csv
+    # Or point at any demoData/*.csv file:
+    python scripts/load_dummy_dataset.py --csv ../demoData/gstr2b-all-clean.csv
 
-CSV format (real GST portal export, same as test-csv/*.csv):
+CSV format (real GST portal export, same as demoData/*.csv):
     GSTIN of Supplier, Trade Name, Invoice Number, Invoice Date,
     Invoice Value, Taxable Value, IGST, CGST, SGST,
     Place of Supply, Reverse Charge,

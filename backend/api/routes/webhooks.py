@@ -6,7 +6,7 @@ POST /api/v1/webhooks/whatsapp  — Receives messages from Meta, processes invoi
                                   images, sends back verdict via Graph API.
 
 Also supports the legacy simplified payload format for local testing
-(test_webhook.py) when the request doesn't look like a Meta envelope.
+(scripts/test_whatsapp_webhook.py) when the request doesn't look like a Meta envelope.
 
 Security:
     - HMAC-SHA256 signature verification via WHATSAPP_APP_SECRET.
