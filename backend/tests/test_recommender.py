@@ -4,7 +4,7 @@ tests/test_recommender.py
 Unit tests for core/recommender.py.
 
 Verifies action + severity mapping for every MismatchType and that
-reason_text is non-empty and contains key information.
+reason_text_en is non-empty and contains key information.
 
 Run:
     cd backend
@@ -144,23 +144,23 @@ def test_itc_negative_for_hold():
 # ---------------------------------------------------------------------------
 
 def test_reason_text_non_empty():
-    """reason_text must be a non-empty string for every MismatchType."""
+    """reason_text_en must be a non-empty string for every MismatchType."""
     for mtype in MismatchType:
         inv = _invoice()
         rec = None if mtype == MismatchType.MISSING_TRANSACTION else _gstr2b_rec()
         verdict = recommend(_match(mtype, rec=rec), inv)
-        assert verdict.reason_text, f"{mtype}: reason_text is empty"
-        assert len(verdict.reason_text) > 20, (
-            f"{mtype}: reason_text is suspiciously short: '{verdict.reason_text}'"
+        assert verdict.reason_text_en, f"{mtype}: reason_text_en is empty"
+        assert len(verdict.reason_text_en) > 20, (
+            f"{mtype}: reason_text_en is suspiciously short: '{verdict.reason_text_en}'"
         )
 
 
 def test_reason_text_mentions_supplier():
-    """reason_text should reference the supplier or invoice number."""
+    """reason_text_en should reference the supplier or invoice number."""
     inv = _invoice(name="Ramesh Traders", inv_no="RT/2026/0547")
     verdict = recommend(_match(MismatchType.HSN_MISMATCH, rec=_gstr2b_rec()), inv)
-    assert "Ramesh Traders" in verdict.reason_text or "RT/2026/0547" in verdict.reason_text, (
-        f"reason_text does not mention supplier or invoice: '{verdict.reason_text}'"
+    assert "Ramesh Traders" in verdict.reason_text_en or "RT/2026/0547" in verdict.reason_text_en, (
+        f"reason_text_en does not mention supplier or invoice: '{verdict.reason_text_en}'"
     )
 
 
@@ -175,7 +175,7 @@ def test_to_dict_has_all_keys():
     d = verdict.to_dict()
     required_keys = {
         "invoice_number", "supplier_gstin", "supplier_name",
-        "action", "severity", "reason_code", "reason_text",
+        "action", "severity", "reason_code", "reason_text_en", "reason_text_hi",
         "itc_impact_inr", "confidence",
     }
     missing = required_keys - set(d.keys())

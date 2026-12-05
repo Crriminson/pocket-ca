@@ -67,14 +67,14 @@ MAX_RIGHTWARD_SEARCH: float = 0.65
 # ---------------------------------------------------------------------------
 
 _GSTIN_RE = re.compile(
-    r"^([0-3][0-9])"          # state code 01–39 (we validate range separately)
+    r"^([0-9]{2})"            # state code (range validated separately below)
     r"([A-Z]{5}[0-9]{4}[A-Z])"  # PAN structure
     r"([1-9A-Z])"              # entity type
     r"Z"                       # always Z
     r"([0-9A-Z])$"            # checksum
 )
 
-_VALID_STATE_CODES = set(f"{i:02d}" for i in range(1, 38))  # 01–37
+_VALID_STATE_CODES = set(f"{i:02d}" for i in range(1, 39))  # 01–38 (38 = Ladakh)
 
 
 def _validate_gstin(raw: str) -> str:
@@ -97,7 +97,7 @@ def _validate_gstin(raw: str) -> str:
     state_code = m.group(1)
     if state_code not in _VALID_STATE_CODES:
         raise ValueError(
-            f"GSTIN state code '{state_code}' is not a valid Indian state code (01–37)"
+            f"GSTIN state code '{state_code}' is not a valid Indian state code (01–38)"
         )
 
     return cleaned

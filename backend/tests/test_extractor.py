@@ -188,3 +188,9 @@ def test_gstin_validation_accepts_valid():
     from core.extractor import _validate_gstin
     assert _validate_gstin("09AAACR5055K1Z7") == "09AAACR5055K1Z7"
     assert _validate_gstin("09BBBCS8888M1Z5") == "09BBBCS8888M1Z5"
+
+
+def test_gstin_validation_accepts_ladakh():
+    """State code 38 (Ladakh) is a valid GST state code."""
+    from core.extractor import _validate_gstin
+    assert _validate_gstin("38AAACR5055K1Z7") == "38AAACR5055K1Z7"
