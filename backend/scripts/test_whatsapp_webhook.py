@@ -21,15 +21,32 @@ from __future__ import annotations
 
 import argparse
 import functools
+import hashlib
+import hmac
 import http.server
+import json
+import os
 import sys
 import threading
 from pathlib import Path
 
 import httpx
 
-ASSETS = Path(__file__).resolve().parents[2] / "app" / "assets"
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+ASSETS = BACKEND_DIR.parent / "app" / "assets"
 IMAGE = "whatsapp-demo-invoice.png"
+
+
+def _env_value(name: str) -> str:
+    """Read a value from the environment, else from backend/.env."""
+    if os.getenv(name):
+        return os.environ[name].strip()
+    env_file = BACKEND_DIR / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            if line.startswith(f"{name}="):
+                return line.split("=", 1)[1].strip()
+    return ""
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -49,16 +66,25 @@ def main() -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     port = server.server_address[1]
 
+    body = json.dumps({
+        "message_id": "local-test",
+        "from_number": "+910000000000",
+        "media_url": f"http://127.0.0.1:{port}/{IMAGE}",
+        "text": "",
+    }).encode()
+    headers = {"Content-Type": "application/json"}
+    # Sign like Meta does when the backend checks signatures (WHATSAPP_APP_SECRET set).
+    secret = _env_value("WHATSAPP_APP_SECRET")
+    if secret:
+        digest = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+        headers["X-Hub-Signature-256"] = f"sha256={digest}"
+
     try:
         resp = httpx.post(
             f"{args.backend}/api/v1/webhooks/whatsapp",
-            json={
-                "message_id": "local-test",
-                "from_number": "+910000000000",
-                "media_url": f"http://127.0.0.1:{port}/{IMAGE}",
-                "text": "",
-            },
-            timeout=120,
+            content=body,
+            headers=headers,
+            timeout=150,
         )
     finally:
         server.shutdown()

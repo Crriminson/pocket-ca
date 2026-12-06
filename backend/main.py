@@ -117,7 +117,7 @@ async def _warm_ocr_models() -> None:
 
 
 @app.get("/api/health", tags=["meta"])
-async def health_check_alias():
+def health_check_alias():
     """Alias for /api/v1/health — the RN app calls /api/health."""
     from core import local_llm
     return {"status": "ok", "service": "kleos-backend", "version": "1.0.0",

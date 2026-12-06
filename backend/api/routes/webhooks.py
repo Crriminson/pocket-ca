@@ -20,21 +20,23 @@ Env vars:
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import logging
 import os
 import uuid
+from collections import deque
 from datetime import datetime
 from typing import Any
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from sqlalchemy.orm import Session
 
-from api.deps import get_db
 from api.routes.invoices import _load_gstr2b
+from db.session import SessionLocal
 from core.extractor import extract_invoice
 from core.matcher import match_invoice
 from core.ocr import extract_text
@@ -180,14 +182,18 @@ def _extract_message(payload: dict[str, Any]) -> tuple[str, str, str | None, str
 
 # ── Pipeline (shared by both Meta and legacy payloads) ──────────────────────
 
-async def _run_pipeline(image_bytes: bytes, db: Session) -> str:
+def _run_pipeline(image_bytes: bytes, db: Session) -> str:
     """Run OCR → Extract → Match → Recommend and return a formatted reply.
-    Tries PaddleOCR first, falls back to Gemini Vision if OCR/extraction fails."""
+    Tries PaddleOCR first, falls back to Gemini Vision if OCR/extraction fails.
+
+    Blocking (OCR, Gemini, DB): call it via _run_pipeline_in_thread from async code.
+    """
     from core import gemini as _gemini
     from api.routes.analyze_compat import _normalise_vision, _VISION_PROMPT
 
     invoice_id = str(uuid.uuid4())
     extracted = None
+    raw_ocr = None
 
     # Try offline OCR first
     try:
@@ -249,7 +255,7 @@ async def _run_pipeline(image_bytes: bytes, db: Session) -> str:
     try:
         db_invoice = Invoice(
             id=invoice_id, uploaded_at=datetime.utcnow(), source="whatsapp",
-            raw_image_path="whatsapp-media", ocr_raw_output={"token_count": len(raw_ocr.tokens)},
+            raw_image_path="whatsapp-media", ocr_raw_output={"token_count": len(raw_ocr.tokens)} if raw_ocr else {"engine": "gemini-vision"},
             extracted_fields=extracted.to_dict(), extraction_status="success", extraction_error=None,
         )
         db.add(db_invoice)
@@ -285,6 +291,50 @@ async def _run_pipeline(image_bytes: bytes, db: Session) -> str:
     return reply
 
 
+def _run_pipeline_own_session(image_bytes: bytes) -> str:
+    """_run_pipeline with a DB session owned by the calling worker thread."""
+    db = SessionLocal()
+    try:
+        return _run_pipeline(image_bytes, db)
+    finally:
+        db.close()
+
+
+async def _run_pipeline_in_thread(image_bytes: bytes) -> str:
+    """Run the blocking pipeline off the event loop so the server stays responsive."""
+    return await asyncio.to_thread(_run_pipeline_own_session, image_bytes)
+
+
+async def _process_image_message(from_number: str, media_id: str) -> None:
+    """Background task: download the photo, run the pipeline, reply. Always replies."""
+    try:
+        image_bytes = await _download_media(media_id)
+    except Exception as exc:
+        log.error("Failed to download media %s: %s", media_id, exc)
+        await _send_reply(from_number, "⚠️ Couldn't download the image. Please try sending it again.")
+        return
+
+    await _send_reply(from_number, "🔍 Reading your invoice… this takes about 10–20 seconds.")
+    try:
+        reply = await _run_pipeline_in_thread(image_bytes)
+    except Exception:
+        log.exception("WhatsApp pipeline failed for media %s", media_id)
+        reply = "⚠️ Something went wrong while checking this invoice. Please try again in a minute."
+    await _send_reply(from_number, reply)
+
+
+# Meta retries a webhook delivery it thinks failed; remember recent message IDs
+# so a retry doesn't process (and reply to) the same photo twice.
+_SEEN_MESSAGE_IDS: deque[str] = deque(maxlen=500)
+
+
+def _already_seen(message_id: str) -> bool:
+    if message_id in _SEEN_MESSAGE_IDS:
+        return True
+    _SEEN_MESSAGE_IDS.append(message_id)
+    return False
+
+
 # ── Hub verification (GET) ──────────────────────────────────────────────────
 
 @router.get(
@@ -316,7 +366,7 @@ GREETING = (
 )
 async def whatsapp_webhook(
     request: Request,
-    db: Session = Depends(get_db),
+    background_tasks: BackgroundTasks,
 ) -> JSONResponse:
     # ── 0. Verify signature ─────────────────────────────────────────────────
     body = await request.body()
@@ -345,13 +395,16 @@ async def whatsapp_webhook(
                     image_bytes = resp.content
             except Exception as exc:
                 return JSONResponse(status_code=400, content={"error": str(exc)})
-            reply = await _run_pipeline(image_bytes, db)
+            reply = await _run_pipeline_in_thread(image_bytes)
             return JSONResponse(status_code=200, content={"reply": reply})
 
         # Status update or unrecognized — acknowledge
         return JSONResponse(status_code=200, content={"status": "ok"})
 
     from_number, message_id, media_id, text = parsed
+
+    if _already_seen(message_id):
+        return JSONResponse(status_code=200, content={"status": "duplicate"})
 
     # Mark as read immediately
     await _mark_read(message_id)
@@ -361,18 +414,7 @@ async def whatsapp_webhook(
         await _send_reply(from_number, GREETING)
         return JSONResponse(status_code=200, content={"status": "greeting_sent"})
 
-    # ── 3. Download image from Meta Graph API ───────────────────────────────
-    try:
-        image_bytes = await _download_media(media_id)
-    except Exception as exc:
-        log.error("Failed to download media %s: %s", media_id, exc)
-        await _send_reply(from_number, "⚠️ Couldn't download the image. Please try sending it again.")
-        return JSONResponse(status_code=200, content={"status": "media_download_failed"})
-
-    # ── 4. Run the full pipeline ────────────────────────────────────────────
-    reply = await _run_pipeline(image_bytes, db)
-
-    # ── 5. Send reply back via WhatsApp ─────────────────────────────────────
-    await _send_reply(from_number, reply)
-
-    return JSONResponse(status_code=200, content={"status": "reply_sent", "reply": reply})
+    # ── 3. Image: acknowledge Meta now, process in the background ───────────
+    # Gemini can take a while; answering Meta late makes it retry the delivery.
+    background_tasks.add_task(_process_image_message, from_number, media_id)
+    return JSONResponse(status_code=200, content={"status": "processing"})

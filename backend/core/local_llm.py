@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import re
+import time
 import httpx
 
 log = logging.getLogger(__name__)
@@ -20,16 +21,29 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b")
 
 
+_AVAILABILITY_TTL_S = 60.0
+_availability: tuple[float, bool] | None = None  # (checked_at, available)
+
+
 def is_available() -> bool:
-    """Check if Ollama is reachable and the model is loaded."""
+    """Check if Ollama is reachable and the model is loaded.
+
+    Cached for a minute: when Ollama isn't running, each probe can take seconds
+    on Windows (refused connections are retried), and /api/health calls this
+    on every poll.
+    """
+    global _availability
+    now = time.monotonic()
+    if _availability and now - _availability[0] < _AVAILABILITY_TTL_S:
+        return _availability[1]
     try:
         r = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=2.0)
-        if r.status_code != 200:
-            return False
-        models = [m.get("name", "") for m in r.json().get("models", [])]
-        return any(OLLAMA_MODEL in m for m in models)
+        models = [m.get("name", "") for m in r.json().get("models", [])] if r.status_code == 200 else []
+        available = any(OLLAMA_MODEL in m for m in models)
     except Exception:
-        return False
+        available = False
+    _availability = (now, available)
+    return available
 
 
 def _strip_think(text: str) -> str:

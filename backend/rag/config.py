@@ -16,7 +16,7 @@ EMBEDDER_PROVIDER = os.getenv("RAG_EMBEDDER_PROVIDER", "chroma")
 def get_llm():
     match LLM_PROVIDER:
         case "gemini":
-            return GeminiProvider(model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"))
+            return GeminiProvider(model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
         case "groq":
             return GroqProvider(model="llama-3.1-8b-instant")
         case "ollama":

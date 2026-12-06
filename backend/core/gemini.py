@@ -26,7 +26,11 @@ from typing import Any
 
 log = logging.getLogger(__name__)
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+# Tried when MODEL keeps returning transient errors (503 overloaded / 429).
+FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash")
+# Per-request timeout. Without one, a stalled request hangs the caller forever.
+TIMEOUT_S = float(os.getenv("GEMINI_TIMEOUT_S", "30"))
 
 _PLACEHOLDER = "YOUR_GEMINI_API_KEY"
 _client = None  # lazily created google.genai.Client
@@ -50,7 +54,12 @@ def _get_client():
         if not has_key():
             raise RuntimeError("GEMINI_API_KEY is not configured.")
         from google import genai  # imported lazily so the app boots without the SDK
-        _client = genai.Client(api_key=_api_key())
+        from google.genai import types
+
+        _client = genai.Client(
+            api_key=_api_key(),
+            http_options=types.HttpOptions(timeout=int(TIMEOUT_S * 1000)),  # ms
+        )
     return _client
 
 
@@ -59,11 +68,17 @@ def _get_client():
 # ---------------------------------------------------------------------------
 
 _TRANSIENT = re.compile(
-    r"(503|429|UNAVAILABLE|high demand|temporary|Too Many Requests)", re.IGNORECASE
+    r"(500|503|504|429|INTERNAL|UNAVAILABLE|DEADLINE_EXCEEDED|high demand|"
+    r"temporary|Too Many Requests|timed? ?out)",
+    re.IGNORECASE,
 )
 
 
-def _generate(contents: Any, *, json_mode: bool, retries: int = 3, delay: float = 1.2):
+def _generate(contents: Any, *, json_mode: bool, retries: int = 2, delay: float = 1.2):
+    """Call MODEL, retrying transient errors; then try FALLBACK_MODEL once.
+
+    Worst case is bounded by the per-request timeout: (retries + 1) calls.
+    """
     client = _get_client()
     from google.genai import types
 
@@ -73,19 +88,24 @@ def _generate(contents: Any, *, json_mode: bool, retries: int = 3, delay: float 
         else None
     )
 
-    attempt = 0
-    while True:
-        try:
-            return client.models.generate_content(
-                model=MODEL, contents=contents, config=config
-            )
-        except Exception as exc:  # noqa: BLE001 — classify then re-raise
-            attempt += 1
-            if _TRANSIENT.search(str(exc)) and attempt < retries:
-                time.sleep(delay)
-                delay *= 2.2
-                continue
-            raise
+    models = [MODEL] + ([FALLBACK_MODEL] if FALLBACK_MODEL and FALLBACK_MODEL != MODEL else [])
+    for model in models:
+        attempts = retries if model == MODEL else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                return client.models.generate_content(
+                    model=model, contents=contents, config=config
+                )
+            except Exception as exc:  # noqa: BLE001 — classify then re-raise
+                transient = bool(_TRANSIENT.search(str(exc)))
+                last_model = model == models[-1] and attempt == attempts
+                if not transient or last_model:
+                    raise
+                log.warning("Gemini %s attempt %d failed (%s)", model, attempt, str(exc)[:80])
+                if attempt < attempts:
+                    time.sleep(delay)
+                    delay *= 2.2
+    raise RuntimeError("unreachable")
 
 
 # ---------------------------------------------------------------------------

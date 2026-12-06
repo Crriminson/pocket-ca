@@ -128,7 +128,7 @@ class F13Request(BaseModel):
 
 @router.post("/api/gst-doubt")
 @limiter.limit("10/minute")
-async def gst_doubt(request: Request, body: GstDoubtRequest) -> dict:
+def gst_doubt(request: Request, body: GstDoubtRequest) -> dict:
     question = (body.question or "").strip()
     if not question:
         return {"success": False, "error": "Please provide a valid question."}
@@ -164,7 +164,7 @@ async def gst_doubt(request: Request, body: GstDoubtRequest) -> dict:
 
 @router.post("/api/ai-advice")
 @limiter.limit("10/minute")
-async def ai_advice(request: Request, body: AiAdviceRequest) -> dict:
+def ai_advice(request: Request, body: AiAdviceRequest) -> dict:
     results = body.results or []
     prompt = (
         "You are an expert Indian CA specializing in GST reconciliation, GSTR-2B "
@@ -198,7 +198,7 @@ async def ai_advice(request: Request, body: AiAdviceRequest) -> dict:
 
 @router.post("/api/tax-planning")
 @limiter.limit("10/minute")
-async def tax_planning(request: Request, body: TaxPlanningRequest) -> dict:
+def tax_planning(request: Request, body: TaxPlanningRequest) -> dict:
     is_hindi = body.lang == "hi"
     blocked = f"{body.totalBlockedAmt:,.0f}"
     prompt = (
@@ -233,7 +233,7 @@ async def tax_planning(request: Request, body: TaxPlanningRequest) -> dict:
 # ---------------------------------------------------------------------------
 
 @router.post("/api/compare-invoices")
-async def compare_invoices(body: CompareInvoicesRequest) -> dict:
+def compare_invoices(body: CompareInvoicesRequest) -> dict:
     is_hindi = body.lang == "hi"
     a, b = body.invoiceA, body.invoiceB
     if not a or not b:
@@ -269,7 +269,7 @@ async def compare_invoices(body: CompareInvoicesRequest) -> dict:
 # ---------------------------------------------------------------------------
 
 @router.post("/api/einvoice-alert")
-async def einvoice_alert(body: EInvoiceAlertRequest) -> dict:
+def einvoice_alert(body: EInvoiceAlertRequest) -> dict:
     prompt = f"""You are the AI engine behind a GST compliance assistant for small Indian traders — kirana store owners and similar MSMEs with limited English and limited GST-portal literacy.
 
 Your persona is a knowledgeable, plain-spoken local CA who happens to speak Hindi fluently. You do NOT use legal jargon. You translate compliance obligations into concrete rupee impacts and one-sentence actions.

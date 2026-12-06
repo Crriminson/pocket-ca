@@ -170,7 +170,7 @@ def _empty_extracted_data() -> dict[str, Any]:
     response_description="Extracted invoice data in app format",
 )
 @limiter.limit("20/minute")
-async def analyze_invoice_compat(
+def analyze_invoice_compat(
     request: Request,
     body: AnalyzeInvoiceRequest,
     db: Session = Depends(get_db),
