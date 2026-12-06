@@ -83,7 +83,7 @@
          grid-template-rows: 1fr 1fr 206mm;
          grid-template-areas:
            "intro hero res"
-           "obj   hero chart"
+           "obj   hero mkt"
            "meth  meth concl"; }
   .tile { background: #fff; border: .7mm solid var(--line); border-radius: 9mm; padding: 9mm 10mm;
           display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
@@ -110,6 +110,10 @@
          padding-top: 4mm; }
   .big b { font-size: 60pt; color: var(--accent); font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -1pt; }
   .big span { font-size: 28pt; line-height: 1.2; color: var(--ink2); }
+
+  .due { margin-top: auto; display: flex; align-items: center; gap: 4mm; background: var(--soft); border-radius: 6mm;
+         padding: 4mm 5mm; font-size: 29pt; line-height: 1.2; color: var(--ink2); }
+  .due svg.ic { font-size: 46pt; color: var(--accent); }
 
   /* 2 objectives and hypothesis */
   .obj { grid-area: obj; }
@@ -144,16 +148,28 @@
   /* 5 results */
   .res { grid-area: res; background: var(--dark); color: #fff; border: none; }
   .res h2 { color: #fff; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: 1; }
-  .stat { background: rgba(255,255,255,.07); border-radius: 6mm; padding: 4mm 5mm;
-          display: flex; flex-direction: column; justify-content: center; }
-  .stat b { font-size: 72pt; line-height: 1; font-weight: 800; color: var(--darkNum); letter-spacing: -1pt; }
-  .stat span { font-size: 28pt; line-height: 1.2; color: var(--darkText); margin-top: 2mm; }
-  .chart { grid-area: chart; }
-  .chart .cap { font-size: 28pt; color: var(--mute); margin-top: auto; line-height: 1.25; }
-  .gapnote { display: flex; gap: 4mm; align-items: flex-start; background: var(--soft); border-radius: 5mm;
-             padding: 3.5mm 5mm; font-size: 28pt; line-height: 1.25; color: var(--ink2); margin-top: 4mm; }
-  .gapnote svg.ic { font-size: 36pt; color: var(--warn); margin-top: 1mm; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .stat { background: rgba(255,255,255,.07); border-radius: 6mm; padding: 4mm 4mm 4.5mm; }
+  .stat b { display: block; font-size: 60pt; line-height: 1; font-weight: 800; color: var(--darkNum); letter-spacing: -1pt; }
+  .stat span { display: block; font-size: 28pt; line-height: 1.15; color: var(--darkText); margin-top: 2mm; }
+  .res h4 { font-size: 30pt; font-weight: 700; margin: 6mm 0 2mm; color: #fff; }
+  .res h4 span { font-weight: 400; color: var(--darkText); }
+  .mkt { grid-area: mkt; }
+  .fun { display: flex; flex-direction: column; gap: 6mm; margin-top: 1mm; }
+  .fun .row { font-size: 30pt; line-height: 1.15; color: var(--ink2); }
+  .fun .row b { color: var(--ink); }
+  .fun .bar { height: 11mm; border-radius: 3mm; background: var(--accent); margin-top: 1.5mm; display: flex; align-items: center; }
+  .fun .bar.est { background: repeating-linear-gradient(135deg, var(--accent) 0 3mm, #3C8F82 3mm 6mm); }
+  .fun .row em { font-style: normal; float: right; font-weight: 800; color: var(--accent); font-size: 36pt; line-height: 1; }
+  .model { display: flex; flex-direction: column; gap: 5mm; margin-top: 8mm; padding-top: 6mm; border-top: .7mm dashed var(--line); }
+  .model div { display: flex; align-items: center; gap: 4mm; font-size: 29pt; line-height: 1.2; color: var(--ink2); }
+  .model svg.ic { font-size: 40pt; color: var(--accent); background: var(--accentSoft); border-radius: 5mm;
+                  padding: 2.5mm; width: 13mm; height: 13mm; box-sizing: content-box; }
+  .model b { color: var(--ink); }
+  .mkt .src { margin-top: auto; font-size: 25pt; color: var(--mute); line-height: 1.25; }
+  .gapnote { display: flex; gap: 4mm; align-items: flex-start; background: rgba(255,255,255,.09); border-radius: 5mm;
+             padding: 3mm 5mm; font-size: 28pt; line-height: 1.2; color: var(--darkText); margin-top: auto; }
+  .gapnote svg.ic { font-size: 36pt; color: #FFD27A; margin-top: 1mm; }
 
   /* 4 methodology */
   .meth { grid-area: meth; }
@@ -242,7 +258,7 @@
     <p class="lead">A business may claim tax credit only on invoices its supplier has reported.
       Each month the owner must check every invoice and act on it in the Invoice Management
       System. A mismatch left unnoticed is credit lost.</p>
-    <div class="big"><b>1.49 crore</b><span>businesses on the regular GST scheme, most of them sole proprietors</span></div>
+    <div class="due"><svg class="ic"><use href="#i-clock"/></svg><span>Credit missed by the November deadline of the next year cannot be claimed at all.</span></div>
   </section>
 
   <!-- 2 Objectives and hypothesis -->
@@ -280,45 +296,56 @@
     </div>
   </section>
 
-  <!-- 4 Results: headline numbers -->
+  <!-- 4 Results -->
   <section class="tile res">
     <h2><i>4</i>Results</h2>
     <div class="stats">
-      <div class="stat"><b>100%</b><span>of invoice fields read correctly</span></div>
-      <div class="stat"><b>&lt;2 s</b><span>typical time to read one invoice</span></div>
-      <div class="stat"><b>3 / 3</b><span>planted losses found to the rupee</span></div>
+      <div class="stat"><b>100%</b><span>invoice fields read correctly</span></div>
+      <div class="stat"><b>&lt;2 s</b><span>typical time per invoice</span></div>
       <div class="stat"><b>0</b><span>false alarms on a clean return</span></div>
     </div>
-  </section>
-
-  <!-- 4 Results: chart -->
-  <section class="tile chart">
-    <h2 style="font-size:38pt;margin-bottom:5mm">Credit found against credit planted</h2>
+    <h4>Credit found against credit planted <span>· exact in all three</span></h4>
     <!-- 1 unit = 1 mm. Bars: credit the app flagged. Ticks: credit we planted. -->
-    <svg viewBox="0 0 276 132" width="100%" xmlns="http://www.w3.org/2000/svg"
-         font-family="Segoe UI, Arial, sans-serif">
-      <g font-size="9.9" fill="var(--ink2)">
-        <text x="0" y="12">Supplier never filed</text>
-        <text x="0" y="54">Wrong HSN code</text>
-        <text x="0" y="96">Wrong tax rate</text>
+    <svg viewBox="0 0 276 96" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <g font-size="9.9" fill="var(--darkText)">
+        <text x="0" y="10">Supplier never filed</text>
+        <text x="0" y="42">Wrong HSN code</text>
+        <text x="0" y="74">Wrong tax rate</text>
       </g>
-      <g fill="var(--accent)">
-        <rect x="0" y="17" width="200" height="16" rx="4"/>
-        <rect x="0" y="59" width="177.8" height="16" rx="4"/>
-        <rect x="0" y="101" width="53.3" height="16" rx="4"/>
+      <g fill="var(--darkNum)">
+        <rect x="0" y="14" width="200" height="13" rx="4"/>
+        <rect x="0" y="46" width="177.8" height="13" rx="4"/>
+        <rect x="0" y="78" width="53.3" height="13" rx="4"/>
       </g>
-      <g stroke="var(--ink)" stroke-width="1.8">
-        <line x1="200" y1="13" x2="200" y2="37"/>
-        <line x1="177.8" y1="55" x2="177.8" y2="79"/>
-        <line x1="53.3" y1="97" x2="53.3" y2="121"/>
+      <g stroke="#fff" stroke-width="1.8">
+        <line x1="200" y1="11" x2="200" y2="30"/><line x1="177.8" y1="43" x2="177.8" y2="62"/>
+        <line x1="53.3" y1="75" x2="53.3" y2="94"/>
       </g>
-      <g font-size="9.9" font-weight="700" fill="var(--ink)">
-        <text x="205" y="29">₹2,700</text><text x="182.8" y="71">₹2,400</text><text x="58.3" y="113">₹720</text>
+      <g font-size="9.9" font-weight="700" fill="#fff">
+        <text x="205" y="24.5">₹2,700</text><text x="182.8" y="56.5">₹2,400</text><text x="58.3" y="88.5">₹720</text>
       </g>
     </svg>
     <div class="gapnote"><svg class="ic"><use href="#i-triangle-alert"/></svg>
-      <div>One gap surfaced: tax filed under a different head for the same total. It is the next rule to add.</div></div>
-    <div class="cap" style="margin-top:3mm">Bars show credit flagged by the app. Ticks mark the credit we planted.</div>
+      <div>One gap surfaced: tax filed under a different head. It is the next rule to add.</div></div>
+  </section>
+
+  <!-- 5 Market and model -->
+  <section class="tile mkt">
+    <h2><i>5</i>Market and model</h2>
+    <div class="fun">
+      <div class="row"><em>1.49 crore</em><b>Regular GST businesses</b>
+        <div class="bar" style="width:100%"></div></div>
+      <div class="row"><em>1.14 crore</em><b>Sole proprietors</b> among them
+        <div class="bar est" style="width:76.9%"></div></div>
+      <div class="row"><em>57,000</em><b>Our three year goal</b>
+        <div class="bar est" style="width:2.5mm"></div></div>
+    </div>
+    <div class="model">
+      <div><svg class="ic"><use href="#i-smartphone"/></svg><span>Free scans every month, then <b>₹199 a month</b>, well below a CA’s fee</span></div>
+      <div><svg class="ic"><use href="#i-landmark"/></svg><span>A partner plan for CAs who serve many small clients</span></div>
+      <div><svg class="ic"><use href="#i-message-circle"/></svg><span>WhatsApp as the front door, no install needed</span></div>
+    </div>
+    <div class="src">Source GSTN, 2026. Striped bars and the price are our estimates.</div>
   </section>
 
   <!-- 3 Methodology -->
@@ -348,9 +375,9 @@
       <span class="pill">6 GSTR-2B files, 5 with planted mismatches</span></div>
   </section>
 
-  <!-- 5 Conclusion -->
+  <!-- 6 Conclusion -->
   <section class="tile concl">
-    <h2><i>5</i>Conclusion</h2>
+    <h2><i>6</i>Conclusion</h2>
     <div class="ok"><svg class="ic"><use href="#i-badge-check"/></svg>Hypothesis supported</div>
     <p>On our test set a phone photo is enough to find the credit at risk
       and name the action that protects it.</p>
