@@ -62,17 +62,17 @@ def text(x, y, s, cls="b", anchor="start", extra=""):
 
 # ---------------------------------------------------------------- problem
 def problem() -> str:
-    b = [box(20, 40, 340, 200, "📄 Paper invoice", ["from supplier"]),
-         arrow(370, 140, 430, 140),
-         box(440, 40, 340, 200, "GSTR-2B", ["what supplier filed"]),
-         arrow(790, 140, 850, 140),
-         box(860, 40, 320, 200, "IMS", ["Accept · Reject", "· Pending"], fill=BLUE_BG, stroke=BLUE),
-         box(20, 300, 1160, 150, "Mismatch? Owner can't tell why.",
+    b = [box(20, 10, 340, 170, "📄 Paper invoice", ["from supplier"]),
+         arrow(370, 95, 430, 95),
+         box(440, 10, 340, 170, "GSTR-2B", ["what supplier filed"]),
+         arrow(790, 95, 850, 95),
+         box(860, 10, 320, 170, "IMS", ["Accept · Reject", "· Pending"], fill=BLUE_BG, stroke=BLUE),
+         box(20, 205, 1160, 135, "Mismatch? Owner can't tell why.",
              ["Wrong HSN · wrong rate · supplier never filed"], fill=RED_BG, stroke=RED),
-         arrow(600, 460, 600, 520, RED),
-         box(160, 530, 880, 130, "ITC lost after 30 Nov (s.16(4))",
+         arrow(600, 345, 600, 385, RED),
+         box(160, 390, 880, 130, "ITC lost after 30 Nov (s.16(4))",
              ["or pay a CA ₹500–₹5,000 / month"], fill=RED, stroke=RED, tcls="t w", scls="b w")]
-    return svg(690, "".join(b), "The problem: matching invoices to GSTR-2B")
+    return svg(530, "".join(b), "The problem: matching invoices to GSTR-2B")
 
 
 # ---------------------------------------------------------------- journey
@@ -136,12 +136,12 @@ def market() -> str:
     b, y = [], 20
     for name, val, what, src, w, fill, tc in tiers:
         x = 600 - w / 2
-        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="190" rx="24" fill="{fill}" '
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="165" rx="24" fill="{fill}" '
                  f'stroke="{BLUE}" stroke-width="3"/>')
-        b.append(text(600, y + 82, f"{name}  {val}", f"h {tc}", "middle"))
-        b.append(text(600, y + 130, what, f"b {tc}", "middle"))
-        b.append(text(600, y + 170, src, f"s {tc}", "middle"))
-        y += 215
+        b.append(text(600, y + 66, f"{name}  {val}", f"h {tc}", "middle"))
+        b.append(text(600, y + 110, what, f"b {tc}", "middle"))
+        b.append(text(600, y + 148, src, f"s {tc}", "middle"))
+        y += 180
     b.append(text(600, y + 30, "Home market: Maharashtra, 20.6 lakh active taxpayers (GSTN)",
                   "b", "middle"))
     return svg(y + 60, "".join(b), "Market sizing")
@@ -149,15 +149,13 @@ def market() -> str:
 
 # ---------------------------------------------------------------- business
 def business() -> str:
-    b = [box(20, 20, 370, 300, "Free", ["scans to start", "app + WhatsApp"], r=24),
-         box(415, 20, 370, 300, "₹199 / month", ["unlimited scans", "early warnings", "(assumption)"],
+    b = [box(20, 10, 370, 230, "Free", ["scans to start", "app + WhatsApp"], r=24),
+         box(415, 10, 370, 230, "₹199 / month", ["unlimited scans", "(assumption)"],
              fill=BLUE_BG, stroke=BLUE, tcls="m"),
-         box(810, 20, 370, 300, "CA partner", ["one dashboard", "many small clients"], r=24),
-         box(20, 350, 1160, 120, "vs a CA's fee: ₹500–₹5,000 / month for GST filing",
-             fill=BG),
-         box(20, 495, 1160, 120, "At SOM: ≈ ₹13.6 crore / year (assumption)",
-             fill=GREEN_BG, stroke=GREEN)]
-    return svg(640, "".join(b), "Business model")
+         box(810, 10, 370, 230, "CA partner", ["one dashboard", "many clients"], r=24),
+         box(20, 260, 1160, 140, "vs CA fee ₹500–₹5,000 / month",
+             ["At SOM ≈ ₹13.6 crore / year (assumption)"], fill=GREEN_BG, stroke=GREEN)]
+    return svg(415, "".join(b), "Business model")
 
 
 # ---------------------------------------------------------------- moats
@@ -169,18 +167,18 @@ def moats() -> str:
              ("📴", "Offline engine", "PaddleOCR → near-zero cost per scan")]
     b = []
     for i, (icon, t, s) in enumerate(items):
-        y = 15 + i * 135
-        b.append(f'<rect x="10" y="{y}" width="1180" height="115" rx="22" fill="#fff" '
+        y = 8 + i * 118
+        b.append(f'<rect x="10" y="{y}" width="1180" height="106" rx="22" fill="#fff" '
                  f'stroke="{BORDER}" stroke-width="3"/>')
-        b.append(f'<circle cx="80" cy="{y + 57}" r="44" fill="{BLUE_BG}"/>')
-        b.append(text(80, y + 74, icon, "t", "middle", 'style="font-size:46px"'))
-        b.append(text(150, y + 50, t, "t"))
-        b.append(text(150, y + 94, s, "b"))
-    return svg(15 + 5 * 135, "".join(b), "Moats")
+        b.append(f'<circle cx="80" cy="{y + 53}" r="42" fill="{BLUE_BG}"/>')
+        b.append(text(80, y + 70, icon, "t", "middle", 'style="font-size:46px"'))
+        b.append(text(150, y + 46, t, "t"))
+        b.append(text(150, y + 88, s, "b"))
+    return svg(8 + 5 * 118, "".join(b), "Moats")
 
 
 # ---------------------------------------------------------------- results
-def results() -> str:
+def results(chart: bool = True) -> str:
     r = json.loads(RESULTS.read_text(encoding="utf-8"))
     rd, mt = r["reading"], r["matching"]
     fields = len(rd["per_field_accuracy"])
@@ -196,15 +194,19 @@ def results() -> str:
              (str(clean["flagged"]), "false alarms on clean 2B")]
     b = []
     for i, (v, lbl) in enumerate(tiles):
-        x, y = 10 + (i % 2) * 595, 10 + (i // 2) * 235
-        b.append(f'<rect x="{x}" y="{y}" width="580" height="215" rx="24" fill="{BLUE_BG}"/>')
-        b.append(text(x + 40, y + 120, v, "big", extra=f'style="fill:{BLUE}"'))
-        b.append(text(x + 40, y + 175, lbl, "b"))
+        x, y = 10 + (i % 2) * 595, 5 + (i // 2) * 200
+        b.append(f'<rect x="{x}" y="{y}" width="580" height="185" rx="24" fill="{BLUE_BG}"/>')
+        b.append(text(x + 40, y + 105, v, "big", extra=f'style="fill:{BLUE}"'))
+        b.append(text(x + 40, y + 158, lbl, "b"))
 
+    if not chart:
+        b.append(text(10, 448, f"{rd['invoices']} invoices × {rd['runs_per_invoice']} reads · "
+                      f"{len(mt['scenarios'])} GSTR-2B test scenarios · clean renders", "s"))
+        return svg(470, "".join(b), "Research results")
     # planted vs detected: blue bar = detected, black tick = planted target
     names = {"missing-supplier": "Supplier never filed", "only-hsn": "Wrong HSN",
              "rate-only": "Wrong tax rate"}
-    top = 520
+    top = 470
     b.append(text(10, top, "ITC flagged vs amount planted in the test 2B", "t"))
     mx = max(s["expected_amount_in_filename"] for s in planted)
     for i, s in enumerate(planted):
@@ -230,7 +232,7 @@ def results() -> str:
 def main() -> None:
     for name, fn in [("problem", problem), ("journey", journey), ("architecture", architecture),
                      ("market", market), ("business", business), ("moats", moats),
-                     ("results", results)]:
+                     ("results", results), ("results_tiles", lambda: results(False))]:
         (HERE / f"{name}.svg").write_text(fn(), encoding="utf-8")
         print("wrote", name)
 
