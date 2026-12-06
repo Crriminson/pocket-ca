@@ -160,6 +160,8 @@ export function runDiagnosis(
         reason_en: `${invoice.supplierName} has not filed invoice ${invoice.invoiceNumber} on the GST portal yet.`,
         action_hi: `${invoice.supplierName} से कहें कि वो 14 तारीख से पहले यह invoice file करें।`,
         action_en: `Ask ${invoice.supplierName} to file this invoice before the 14th.`,
+        reason_mr: `${invoice.supplierName} यांनी हे invoice (${invoice.invoiceNumber}) अजून GST portal वर file केलेले नाही.`,
+        action_mr: `${invoice.supplierName} यांना 14 तारखेपूर्वी हे invoice file करायला सांगा.`,
         supplierName: invoice.supplierName,
         invoiceNumber: invoice.invoiceNumber,
         invoiceDate: invoice.invoiceDate,
@@ -188,6 +190,8 @@ export function runDiagnosis(
         reason_en: `Place of Supply mismatch — invoice shows ${invoice.placeOfSupply} but GSTR-2B shows ${entry.placeOfSupply}.`,
         action_hi: `${invoice.supplierName} से Place of Supply सही करवाएं।`,
         action_en: `Ask ${invoice.supplierName} to correct the Place of Supply.`,
+        reason_mr: `Place of Supply वेगळा आहे — invoice वर ${invoice.placeOfSupply} आहे, पण GSTR-2B मध्ये ${entry.placeOfSupply} आहे.`,
+        action_mr: `${invoice.supplierName} यांच्याकडून Place of Supply दुरुस्त करून घ्या.`,
         supplierName: invoice.supplierName,
         invoiceNumber: invoice.invoiceNumber,
         invoiceDate: invoice.invoiceDate,
@@ -216,6 +220,8 @@ export function runDiagnosis(
         reason_en: `${invoice.supplierName} filed the wrong HSN code — invoice shows ${invoiceHsn} but GSTR-2B shows ${entryHsn}.`,
         action_hi: `${invoice.supplierName} को बोलें कि HSN कोड ${invoiceHsn} में सही करें और amended return file करें।`,
         action_en: `Ask ${invoice.supplierName} to correct the HSN code to ${invoiceHsn} and file an amended return.`,
+        reason_mr: `${invoice.supplierName} यांनी चुकीचा HSN कोड file केला आहे — invoice वर ${invoiceHsn} आहे, पण GSTR-2B मध्ये ${entryHsn} दिसत आहे.`,
+        action_mr: `${invoice.supplierName} यांना HSN कोड ${invoiceHsn} असा दुरुस्त करून amended return file करायला सांगा.`,
         supplierName: invoice.supplierName,
         invoiceNumber: invoice.invoiceNumber,
         invoiceDate: invoice.invoiceDate,
@@ -246,6 +252,8 @@ export function runDiagnosis(
         reason_en: `Tax rate mismatch — invoice shows ${invoiceRate}% but GSTR-2B shows ${entryRate}%. ${formatRupee(difference)} ITC is affected.`,
         action_hi: `${invoice.supplierName} से invoice verify करवाएं और सही rate confirm करें।`,
         action_en: `Verify the invoice with ${invoice.supplierName} and confirm the correct tax rate.`,
+        reason_mr: `Tax rate जुळत नाही — invoice वर ${invoiceRate}% आहे, GSTR-2B मध्ये ${entryRate}% आहे. ${formatRupee(difference)} ITC वर परिणाम होत आहे.`,
+        action_mr: `${invoice.supplierName} यांच्याकडून invoice तपासून योग्य tax rate निश्चित करा.`,
         supplierName: invoice.supplierName,
         invoiceNumber: invoice.invoiceNumber,
         invoiceDate: invoice.invoiceDate,
@@ -268,6 +276,8 @@ export function runDiagnosis(
       reason_en: `${invoice.supplierName}'s invoice ${invoice.invoiceNumber} matched correctly.`,
       action_hi: 'कोई action नहीं चाहिए।',
       action_en: 'No action needed.',
+      reason_mr: `${invoice.supplierName} यांचे invoice (${invoice.invoiceNumber}) बरोबर जुळले आहे.`,
+      action_mr: 'कोणतीही कृती आवश्यक नाही.',
       supplierName: invoice.supplierName,
       invoiceNumber: invoice.invoiceNumber,
       invoiceDate: invoice.invoiceDate,
@@ -313,6 +323,24 @@ export function generateWhatsAppMessage(result: DiagnosisResult, lang: 'hi' | 'e
   }
   if (lang === 'en' && result.supplierMessageDraftEn) {
     return result.supplierMessageDraftEn;
+  }
+
+  if (lang === 'mr') {
+    switch (result.type) {
+      case 'missing_transaction':
+        return `नमस्कार, तुमचे invoice ${result.invoiceNumber} माझ्या GSTR-2B मध्ये आलेले नाही. कृपया या महिन्याच्या 14 तारखेपूर्वी ते file कराल का? माझे ${formatRupee(result.amount)} चे ITC अडकले आहे. धन्यवाद.`;
+      case 'hsn_mismatch':
+        return `नमस्कार, invoice ${result.invoiceNumber} चुकीच्या HSN कोडसह file झाले आहे. कृपया योग्य HSN कोड लावून amended return file करा. माझे ${formatRupee(result.amount)} चे ITC यामुळे अडकले आहे. धन्यवाद.`;
+      case 'rate_mismatch':
+        return `नमस्कार, invoice ${result.invoiceNumber} मध्ये tax rate मध्ये फरक दिसत आहे. कृपया तुमच्या बाजूने तपासा. ${formatRupee(result.amount)} ITC वर परिणाम होत आहे. धन्यवाद.`;
+      case 'pos_mismatch':
+      case 'pos_mismatch_igst':
+      case 'pos_mismatch_cgst_sgst':
+      case 'pos_unreadable':
+        return `नमस्कार, invoice ${result.invoiceNumber} चा Place of Supply चुकीचा file झाला आहे. कृपया तो amend करा. माझे ${formatRupee(result.amount)} चे ITC अडकले आहे. धन्यवाद.`;
+      default:
+        return '';
+    }
   }
 
   if (lang === 'hi') {

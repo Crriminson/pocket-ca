@@ -73,8 +73,11 @@ export interface DiagnosisResult {
   amount: number;
   reason_hi: string;
   reason_en: string;
+  /** Marathi; absent on backend-made results (callers fall back to Hindi). */
+  reason_mr?: string;
   action_hi: string;
   action_en: string;
+  action_mr?: string;
   supplierName: string;
   invoiceNumber: string;
   invoiceDate: string;

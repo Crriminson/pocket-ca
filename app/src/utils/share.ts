@@ -5,6 +5,7 @@ import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
 import { DiagnosisResult } from '../data/types';
 import { Language } from '../i18n/strings';
+import { localizedReason, localizedAction } from '../data/localize-result';
 
 function formatRupee(n: number): string {
   return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -80,8 +81,8 @@ export function buildReportCsv(results: DiagnosisResult[], lang: Language): stri
     r.type,
     r.severity,
     Math.round(r.amount),
-    lang === 'hi' ? r.reason_hi : r.reason_en,
-    lang === 'hi' ? r.action_hi : r.action_en,
+    localizedReason(r, lang),
+    localizedAction(r, lang),
   ]);
   return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n');
 }
@@ -124,8 +125,8 @@ export function buildReportHtml(
   const title = lang === 'hi' ? `ITC जाँच रिपोर्ट — ${displayPeriod}` : `ITC Diagnosis Report — ${displayPeriod}`;
   const cards = results
     .map((r) => {
-      const reason = lang === 'hi' ? r.reason_hi : r.reason_en;
-      const action = lang === 'hi' ? r.action_hi : r.action_en;
+      const reason = localizedReason(r, lang);
+      const action = localizedAction(r, lang);
       return `<div class="card" style="border-left:5px solid ${sevColor(r.severity)}">
         <div class="amt" style="color:${sevColor(r.severity)}">${formatRupee(r.amount)}</div>
         <div class="sup">${r.supplierName} · ${r.invoiceNumber}</div>

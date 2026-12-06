@@ -143,7 +143,7 @@
 
 <div class="title">
   <h1><b>Pocket CA:</b> Reading GST Invoices on a Phone to Protect the<br>Input Tax Credit of Small Businesses</h1>
-  <p>Invoice photo → GSTR-2B match → the right IMS action, explained in English or हिंदी</p>
+  <p>Invoice photo → GSTR-2B match → the right IMS action, explained in English, हिंदी or मराठी</p>
 </div>
 
 <main>
@@ -198,7 +198,7 @@
       <div><b>Starts from paper</b>the invoice in hand, not a typed register</div>
       <div><b>HSN-level matching</b>not just invoice totals</div>
       <div><b>Ends in an action</b>Accept / Reject / Pending, with ₹ at stake</div>
-      <div><b>In हिंदी</b>reason and next step in plain words; मराठी interface</div>
+      <div><b>हिंदी · मराठी</b>reason and next step in plain words</div>
       <div><b>WhatsApp bot</b>send a photo, get the verdict back</div>
       <div><b>Two-engine OCR</b>offline PaddleOCR + Gemini Vision</div>
     </div>
@@ -223,7 +223,7 @@
       <div class="step"><div class="num">5</div><div><b>Recommend</b>
         <span>IMS action + ITC amount at stake</span></div></div>
       <div class="step"><div class="num">6</div><div><b>Explain</b>
-        <span>English or हिंदी (app interface also in मराठी); ready message to the supplier</span></div></div>
+        <span>English, हिंदी or मराठी; ready message to the supplier</span></div></div>
     </div>
     <div class="cap"><b>Fig. 2</b> Pipeline. The same engine serves the app and the WhatsApp bot.</div>
   </section>
@@ -277,7 +277,7 @@
       <tr><td>HSN codes</td><td>24 / 24</td><td>100%</td></tr>
       <tr class="tot"><td>All fields</td><td>168 / 168</td><td>100%</td></tr>
     </table>
-    <figcaption class="cap"><b>Table 1</b> Reading accuracy, 8 invoices × 3 reads (Gemini Vision engine).</figcaption>
+    <figcaption class="cap"><b>Table 1</b> Reading accuracy, 24 reads (Gemini Vision).</figcaption>
   </figure>
 
   <figure>
@@ -312,13 +312,12 @@
     <div class="msg">
       <div><i>EN</i>Ramesh Traders filed the wrong HSN code: invoice shows 1006 but GSTR-2B shows 1905.</div>
       <div><i>हिं</i>Ramesh Traders ने गलत HSN कोड लगाया है: invoice में 1006 है लेकिन GSTR-2B में 1905 दिख रहा है।</div>
-      <div class="wa"><i>WA</i>Ready message to the supplier: “…सही HSN कोड लगाकर amended return file कर दीजिए। मेरी ₹2,400 की ITC अटकी है।”</div>
+      <div><i>मरा</i>Ramesh Traders यांनी चुकीचा HSN कोड file केला आहे: invoice वर 1006 आहे, पण GSTR-2B मध्ये 1905 दिसत आहे.</div>
     </div>
-    <figcaption class="cap"><b>Fig. 5</b> What the owner sees for the Fig. 3 invoice (app output).</figcaption>
+    <figcaption class="cap"><b>Fig. 5</b> The Fig. 3 result as the owner sees it.</figcaption>
   </figure>
 
-  <div class="note"><b>Miss found by the study:</b> tax filed as IGST in GSTR-2B but charged as
-    CGST + SGST on the invoice (same total) is not yet caught. Fix: a tax-head check.</div>
+  <div class="note"><b>Miss found by the study:</b> IGST in GSTR-2B vs CGST + SGST on the invoice (same total) is not yet caught.</div>
 
   <section>
     <h2><small>6</small>Conclusion</h2>

@@ -60,6 +60,7 @@ import { speak, stopSpeaking } from '../utils/speech';
 import { section16Deadline } from '../utils/gst-deadlines';
 import EInvoiceAlertCard from '../components/EInvoiceAlertCard';
 import { getEInvoiceAlert, EInvoiceAlertData } from '../api/ai';
+import { localizedReason, localizedAction } from '../data/localize-result';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -213,8 +214,8 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
   const [speaking, setSpeaking] = useState(false);
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  const reason = lang === 'hi' ? result.reason_hi : result.reason_en;
-  const action = lang === 'hi' ? result.action_hi : result.action_en;
+  const reason = localizedReason(result, lang);
+  const action = localizedAction(result, lang);
   const color = severityColor(result.severity);
   const badgeLabel =
     result.severity === 'blocked' ? t.diagnosis.itcBlocked
@@ -235,7 +236,13 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
   const buildSpoken = (l: 'hi' | 'en' | 'mr'): string => {
     const amt = formatRupee(result.amount);
     const phrase =
-      l === 'hi' || l === 'mr'
+      l === 'mr'
+        ? result.severity === 'blocked'
+          ? `${amt} चे ITC अडकले आहे.`
+          : result.severity === 'pending'
+            ? `${amt} चे ITC follow-up मध्ये आहे.`
+            : `${amt} चे ITC बरोबर आहे.`
+        : l === 'hi'
         ? result.severity === 'blocked'
           ? `${amt} की ITC अटकी है।`
           : result.severity === 'pending'
@@ -246,8 +253,8 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
           : result.severity === 'pending'
             ? `${amt} of ITC needs follow-up.`
             : `${amt} of ITC is fine.`;
-    const r = (l === 'hi' || l === 'mr') ? result.reason_hi : result.reason_en;
-    const a = (l === 'hi' || l === 'mr') ? result.action_hi : result.action_en;
+    const r = localizedReason(result, l);
+    const a = localizedAction(result, l);
     return `${phrase} ${r}${result.severity !== 'resolved' ? ' ' + a : ''}`;
   };
 
@@ -264,10 +271,10 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
       {
         onStart: () => setSpeaking(true),
         onDone: () => setSpeaking(false),
-        // No Hindi voice on this device — we read the English version instead.
+        // No Hindi/Marathi voice on this device — we read the English version instead.
         onUnavailable: () => setVoiceMissing(true),
       },
-      lang === 'hi' ? { text: buildSpoken('en'), lang: 'en' } : undefined,
+      lang !== 'en' ? { text: buildSpoken('en'), lang: 'en' } : undefined,
     );
   };
 
@@ -483,7 +490,7 @@ export default function DiagnosisScreen() {
       '',
     ].filter((l) => l !== undefined);
     for (const r of [...blocked, ...pending]) {
-      lines.push(`🔴 ${formatRupee(r.amount)} — ${lang === 'hi' ? r.reason_hi : r.reason_en}`);
+      lines.push(`🔴 ${formatRupee(r.amount)} — ${localizedReason(r, lang)}`);
     }
     if (resolved.length > 0) {
       lines.push('');

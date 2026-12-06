@@ -24,6 +24,7 @@ import { Invoice, DiagnosisResult } from '../data/types';
 import { speak, stopSpeaking } from '../utils/speech';
 import { notify } from '../utils/dialog';
 import { spacing, radii } from '../theme/tokens';
+import { localizedReason, localizedAction } from '../data/localize-result';
 
 // WhatsApp brand palette — this screen deliberately mimics the channel.
 const WA = {
@@ -102,8 +103,8 @@ export default function WhatsAppDemoScreen() {
           : sev === 'pending'
             ? 'needs follow-up'
             : 'matched';
-    const reason = lang === 'hi' ? r.reason_hi : r.reason_en;
-    const action = lang === 'hi' ? r.action_hi : r.action_en;
+    const reason = localizedReason(r, lang);
+    const action = localizedAction(r, lang);
     const disclaimer =
       lang === 'hi'
         ? '⚠️ यह सलाह है — action खुद IMS portal पर लें।'

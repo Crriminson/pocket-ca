@@ -21,6 +21,7 @@ import { Severity } from '../data/types';
 import { RootStackParamList } from '../navigation/types';
 import { sendWhatsApp } from '../utils/share';
 import { useProfile } from '../data/contexts/profile-context';
+import { localizedReason } from '../data/localize-result';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -73,7 +74,7 @@ export default function InvoiceDetailScreen() {
   const bg = severityBg(status);
 
   const entry = result.gstr2bEntry;
-  const reason = lang === 'hi' ? result.reason_hi : result.reason_en;
+  const reason = localizedReason(result, lang);
   
   const invItem = invoice.items[0];
   const entryItem = entry?.items[0];
