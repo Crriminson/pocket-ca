@@ -77,9 +77,9 @@ const LEARN_TOPICS: LearnTopic[] = [
     title_en: 'How does IMS work?',
     title_hi: 'IMS कैसे काम करता है?',
     body_en:
-      'Invoice Management System (IMS) is mandatory since April 2026. Every invoice your supplier files appears on your IMS dashboard. You must choose:\n\n• Accept — invoice is correct, claim the ITC\n• Reject — something is wrong, do not claim\n• Hold — unsure, decide later\n\nImportant: if you do nothing, the system auto-accepts. For wrong invoices, inaction means you accept incorrect data.',
+      'Invoice Management System (IMS) has been live on the GST portal since October 2024. Every invoice your supplier files appears on your IMS dashboard. You must choose:\n\n• Accept — invoice is correct, claim the ITC\n• Reject — something is wrong, do not claim\n• Hold — unsure, decide later\n\nImportant: if you do nothing, the system auto-accepts. For wrong invoices, inaction means you accept incorrect data.',
     body_hi:
-      'Invoice Management System (IMS) अप्रैल 2026 से अनिवार्य है। आपके supplier का हर बिल आपके IMS dashboard पर आता है। आपको चुनना होगा:\n\n• Accept — बिल सही है, ITC claim करें\n• Reject — कुछ गलत है, claim न करें\n• Hold — पक्का नहीं, बाद में decide करें\n\nध्यान दें: अगर कुछ नहीं करते, तो system खुद Accept कर लेता है। गलत बिल पर कुछ न करना = गलत data Accept करना।',
+      'Invoice Management System (IMS) अक्टूबर 2024 से GST portal पर लागू है। आपके supplier का हर बिल आपके IMS dashboard पर आता है। आपको चुनना होगा:\n\n• Accept — बिल सही है, ITC claim करें\n• Reject — कुछ गलत है, claim न करें\n• Hold — पक्का नहीं, बाद में decide करें\n\nध्यान दें: अगर कुछ नहीं करते, तो system खुद Accept कर लेता है। गलत बिल पर कुछ न करना = गलत data Accept करना।',
   },
   {
     id: 'hsn',

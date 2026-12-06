@@ -83,7 +83,7 @@ export default function ImsWalkthroughScreen() {
         <View style={styles.contextCard}>
           <ShieldCheck size={20} color={colors.primary} />
           <Text style={styles.contextText}>
-            {tr(lang, 'IMS (Invoice Management System) अप्रैल 2026 से अनिवार्य है। हर supplier invoice पर आपको Accept, Reject, या Hold करना होगा। यह app सिर्फ सलाह देता है — action आपको खुद GST portal पर लेना है।', 'IMS (Invoice Management System) is mandatory since April 2026. You must Accept, Reject, or Hold every supplier invoice. This app only recommends — you must take the action yourself on the GST portal.', 'IMS (Invoice Management System) एप्रिल 2026 पासून अनिवार्य आहे. प्रत्येक supplier invoice वर तुम्हाला Accept, Reject किंवा Hold करावे लागेल. हे app फक्त सल्ला देते — action तुम्हाला स्वतः GST portal वर घ्यायचा आहे.')}
+            {tr(lang, 'IMS (Invoice Management System) अक्टूबर 2024 से GST portal पर लागू है। हर supplier invoice पर आपको Accept, Reject, या Hold करना होगा। यह app सिर्फ सलाह देता है — action आपको खुद GST portal पर लेना है।', 'IMS (Invoice Management System) has been live on the GST portal since October 2024. You must Accept, Reject, or Hold every supplier invoice. This app only recommends — you must take the action yourself on the GST portal.', 'IMS (Invoice Management System) ऑक्टोबर 2024 पासून GST portal वर लागू आहे. प्रत्येक supplier invoice वर तुम्हाला Accept, Reject किंवा Hold करावे लागेल. हे app फक्त सल्ला देते — action तुम्हाला स्वतः GST portal वर घ्यायचा आहे.')}
           </Text>
         </View>
 
