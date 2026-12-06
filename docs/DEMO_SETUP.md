@@ -94,6 +94,66 @@ Key from dashboard.sarvam.ai → `EXPO_PUBLIC_SARVAM_KEY` in `app/.env`, for Hin
 
 ---
 
+## Moving the demo to another laptop
+
+The Meta setup doesn't need redoing: it points at the ngrok domain, not at a laptop. Copy the settings over and reinstall the software.
+
+### What to copy
+
+| File | What's in it | Notes |
+|---|---|---|
+| `backend/.env` | Gemini key, `KLEOS_API_KEY`, all `WHATSAPP_*` values incl. the PIN, `NGROK_DOMAIN` | Required |
+| `app/.env` | `EXPO_PUBLIC_API_KEY` (must equal `KLEOS_API_KEY`), Sarvam key | Required for the app |
+| `backend/kleos.db` | The loaded GSTR-2B data and saved verdicts | Optional: copy it, or reload the demo data (step 4) |
+
+**Not in these files:** the ngrok login. It lives in ngrok's own config, so add it again in step 3.
+
+**Move the `.env` files securely**, by USB or a password manager's secure sharing, not over WhatsApp, email or chat. The WhatsApp token never expires and lets anyone send messages as the bot. Never commit them: this repo is public.
+
+### Steps on the new laptop
+
+1. Install Git, Python 3.12+ and Node 20+, then clone the repo.
+2. Put the two `.env` files in place (`backend/.env`, `app/.env`), then install dependencies:
+   ```powershell
+   cd backend
+   python -m venv venv
+   venv\Scripts\python -m pip install -r requirements.txt
+   cd ..\app
+   npm install
+   ```
+   On Windows 11 with Smart App Control, some packages may fail to load. See the README's Troubleshooting section.
+3. Install ngrok and log in with **the same ngrok account**; the domain only works with that account's authtoken:
+   ```powershell
+   winget install Ngrok.Ngrok
+   ngrok update
+   ngrok config add-authtoken <token from dashboard.ngrok.com>
+   ```
+   Open a new PowerShell window after installing so `ngrok` is on PATH.
+4. If you didn't copy `kleos.db`, load the demo data:
+   ```powershell
+   cd backend
+   venv\Scripts\python scripts\load_dummy_dataset.py
+   ```
+5. Run `scripts\start-demo.ps1`. Three `[OK]`s means the new laptop is ready; send the demo invoice to the bot to confirm.
+
+### Only one laptop at a time
+
+The ngrok domain can be served by only one running tunnel. If ngrok is still running on the old laptop, the new one fails to start its tunnel. Close the **pocket-ca ngrok** window on the old laptop first, and the backend window too, since without the tunnel it's unreachable anyway.
+
+### If a secret leaks
+
+| Secret | How to replace it |
+|---|---|
+| WhatsApp token | Business Settings → System users → your system user → revoke the token, then generate a new one (setup step 4) |
+| App secret | App Settings → Basic → App Secret → **Reset** |
+| Gemini key | Google AI Studio → API keys → delete it and create a new one |
+| ngrok authtoken | dashboard.ngrok.com → Authtokens → revoke and create a new one; run `ngrok config add-authtoken` again |
+| `KLEOS_API_KEY` | Set a new random value in **both** `backend/.env` and `app/.env` (as `EXPO_PUBLIC_API_KEY`) |
+
+Restart `start-demo.ps1` after changing anything in `backend/.env`.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
