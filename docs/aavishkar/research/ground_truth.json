@@ -1,0 +1,98 @@
+[
+  {
+    "id": "inv_1",
+    "supplier_name": "Ramesh Traders",
+    "supplier_gstin": "09AAACR5055K1Z7",
+    "invoice_number": "RT/2026/0547",
+    "invoice_date": "08-05-2026",
+    "taxable_value": 48000.0,
+    "total_tax": 2400.0,
+    "hsn_codes": [
+      "1006"
+    ]
+  },
+  {
+    "id": "inv_2",
+    "supplier_name": "Sharma Supplies",
+    "supplier_gstin": "09BBBCS8888M1Z5",
+    "invoice_number": "SS/26-27/0412",
+    "invoice_date": "12-05-2026",
+    "taxable_value": 15000.0,
+    "total_tax": 2700.0,
+    "hsn_codes": [
+      "3401"
+    ]
+  },
+  {
+    "id": "inv_3",
+    "supplier_name": "Gupta Electronics",
+    "supplier_gstin": "09CCCPG7777N1Z3",
+    "invoice_number": "GE/26-27/1034",
+    "invoice_date": "15-05-2026",
+    "taxable_value": 12000.0,
+    "total_tax": 2160.0,
+    "hsn_codes": [
+      "8528"
+    ]
+  },
+  {
+    "id": "inv_4",
+    "supplier_name": "Patel Brothers",
+    "supplier_gstin": "09DDDPP6666L1Z1",
+    "invoice_number": "PB/2026/3321",
+    "invoice_date": "03-05-2026",
+    "taxable_value": 32000.0,
+    "total_tax": 1600.0,
+    "hsn_codes": [
+      "0402"
+    ]
+  },
+  {
+    "id": "inv_5",
+    "supplier_name": "Kumar General Store",
+    "supplier_gstin": "09EEEKK5555P1Z9",
+    "invoice_number": "KGS/26/0088",
+    "invoice_date": "11-05-2026",
+    "taxable_value": 18000.0,
+    "total_tax": 900.0,
+    "hsn_codes": [
+      "1701"
+    ]
+  },
+  {
+    "id": "inv_6",
+    "supplier_name": "Singh Oil Mills",
+    "supplier_gstin": "09FFFSS4444Q1Z7",
+    "invoice_number": "SOM/2026/0271",
+    "invoice_date": "19-05-2026",
+    "taxable_value": 25000.0,
+    "total_tax": 1250.0,
+    "hsn_codes": [
+      "1508"
+    ]
+  },
+  {
+    "id": "inv_7",
+    "supplier_name": "Delhi Spice Co.",
+    "supplier_gstin": "09GGGDS3333R1Z5",
+    "invoice_number": "DSC/26/0198",
+    "invoice_date": "22-05-2026",
+    "taxable_value": 20000.0,
+    "total_tax": 3600.0,
+    "hsn_codes": [
+      "0910"
+    ]
+  },
+  {
+    "id": "inv_8",
+    "supplier_name": "Royal Restaurant & Caterers",
+    "supplier_gstin": "09HHHRL2222S1Z3",
+    "invoice_number": "RRC/2026/0055",
+    "invoice_date": "25-05-2026",
+    "taxable_value": 10000.0,
+    "total_tax": 1800.0,
+    "hsn_codes": [
+      "9963"
+    ]
+  }
+]

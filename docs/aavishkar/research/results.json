@@ -1,0 +1,566 @@
+{
+  "reading": {
+    "engine": "Gemini Vision (production prompt and normaliser)",
+    "models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.6-flash"
+    ],
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": 20,
+      "gemini-3.6-flash": 4
+    },
+    "invoices": 8,
+    "runs_per_invoice": 3,
+    "calls": 24,
+    "failed_calls": 0,
+    "per_field_accuracy": {
+      "supplier_gstin": 1.0,
+      "supplier_name": 1.0,
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "taxable_value": 1.0,
+      "total_tax": 1.0,
+      "hsn_codes": 1.0
+    },
+    "field_accuracy_overall": 1.0,
+    "invoice_all_fields_correct": 1.0,
+    "latency_s": {
+      "median": 1.73,
+      "min": 0.97,
+      "max": 9.93
+    },
+    "input": "clean renders of demoData/invoices.html, 840x1000 PNG",
+    "measured_at": "2026-12-06T10:17:20"
+  },
+  "matching": {
+    "measured_at": "2026-12-06T10:18:07",
+    "engine": "core.matcher.match_invoice + core.recommender.recommend",
+    "input_invoices": "first successful Gemini Vision read of each invoice (reading_raw.json)",
+    "scenarios": [
+      {
+        "scenario": "gstr2b-all-blocked.csv",
+        "gstr2b_entries": 4,
+        "invoices_checked": 8,
+        "flagged": 7,
+        "itc_at_risk_total": 12810.0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 1,
+          "HSN_MISMATCH": 1,
+          "MISSING_TRANSACTION": 6
+        },
+        "expected_amount_in_filename": null,
+        "itc_at_risk_listed_only": 1800.0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 2400.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 2700.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 2160.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 1600.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 900.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 1250.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "HSN_MISMATCH",
+            "action": "HOLD",
+            "itc_at_risk": 1800.0,
+            "detail": "Invoice HSNs ['9963'] not in GSTR-2B HSNs ['4321']"
+          }
+        ]
+      },
+      {
+        "scenario": "gstr2b-all-clean.csv",
+        "gstr2b_entries": 8,
+        "invoices_checked": 8,
+        "flagged": 0,
+        "itc_at_risk_total": 0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 8
+        },
+        "expected_amount_in_filename": null,
+        "itc_at_risk_listed_only": 0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          }
+        ]
+      },
+      {
+        "scenario": "gstr2b-missing-supplier-2700.csv",
+        "gstr2b_entries": 7,
+        "invoices_checked": 8,
+        "flagged": 1,
+        "itc_at_risk_total": 2700.0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 7,
+          "MISSING_TRANSACTION": 1
+        },
+        "expected_amount_in_filename": 2700,
+        "itc_at_risk_listed_only": 0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 2700.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          }
+        ]
+      },
+      {
+        "scenario": "gstr2b-only-hsn-2400.csv",
+        "gstr2b_entries": 8,
+        "invoices_checked": 8,
+        "flagged": 1,
+        "itc_at_risk_total": 2400.0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 7,
+          "HSN_MISMATCH": 1
+        },
+        "expected_amount_in_filename": 2400,
+        "itc_at_risk_listed_only": 2400.0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "HSN_MISMATCH",
+            "action": "HOLD",
+            "itc_at_risk": 2400.0,
+            "detail": "Invoice HSNs ['1006'] not in GSTR-2B HSNs ['1905']"
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          }
+        ]
+      },
+      {
+        "scenario": "gstr2b-rate-only-720.csv",
+        "gstr2b_entries": 8,
+        "invoices_checked": 8,
+        "flagged": 1,
+        "itc_at_risk_total": 720.0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 7,
+          "RATE_MISMATCH": 1
+        },
+        "expected_amount_in_filename": 720,
+        "itc_at_risk_listed_only": 720.0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "RATE_MISMATCH",
+            "action": "HOLD",
+            "itc_at_risk": 720.0,
+            "detail": "Invoice effective rate 18.0% vs GSTR-2B 12.0%"
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          }
+        ]
+      },
+      {
+        "scenario": "gstr2b-realistic.csv",
+        "gstr2b_entries": 7,
+        "invoices_checked": 8,
+        "flagged": 3,
+        "itc_at_risk_total": 5820.0,
+        "mismatch_counts": {
+          "CLEAN_MATCH": 5,
+          "HSN_MISMATCH": 1,
+          "MISSING_TRANSACTION": 1,
+          "RATE_MISMATCH": 1
+        },
+        "expected_amount_in_filename": null,
+        "itc_at_risk_listed_only": 3120.0,
+        "rows": [
+          {
+            "invoice": "inv_1",
+            "supplier": "Ramesh Traders",
+            "invoice_number": "RT/2026/0547",
+            "mismatch": "HSN_MISMATCH",
+            "action": "HOLD",
+            "itc_at_risk": 2400.0,
+            "detail": "Invoice HSNs ['1006'] not in GSTR-2B HSNs ['1905']"
+          },
+          {
+            "invoice": "inv_2",
+            "supplier": "Sharma Supplies",
+            "invoice_number": "SS/26-27/0412",
+            "mismatch": "MISSING_TRANSACTION",
+            "action": "REJECT",
+            "itc_at_risk": 2700.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_3",
+            "supplier": "Gupta Electronics",
+            "invoice_number": "GE/26-27/1034",
+            "mismatch": "RATE_MISMATCH",
+            "action": "HOLD",
+            "itc_at_risk": 720.0,
+            "detail": "Invoice effective rate 18.0% vs GSTR-2B 12.0%"
+          },
+          {
+            "invoice": "inv_4",
+            "supplier": "Patel Brothers",
+            "invoice_number": "PB/2026/3321",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_5",
+            "supplier": "Kumar General Store",
+            "invoice_number": "KGS/26/0088",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_6",
+            "supplier": "Singh Oil Mills",
+            "invoice_number": "SOM/2026/0271",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_7",
+            "supplier": "Delhi Spice Co.",
+            "invoice_number": "DSC/26/0198",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          },
+          {
+            "invoice": "inv_8",
+            "supplier": "Royal Restaurant & Caterers",
+            "invoice_number": "RRC/2026/0055",
+            "mismatch": "CLEAN_MATCH",
+            "action": "ACCEPT",
+            "itc_at_risk": 0.0,
+            "detail": null
+          }
+        ]
+      }
+    ]
+  }
+}

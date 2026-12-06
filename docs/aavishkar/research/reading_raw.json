@@ -1,0 +1,1058 @@
+[
+  {
+    "ok": true,
+    "latency_s": 2.71,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09AAACR5055K1Z7",
+      "supplier_name": "Ramesh Traders",
+      "invoice_number": "RT/2026/0547",
+      "invoice_date": "2026-05-08",
+      "taxable_value": 48000.0,
+      "total_tax": 2400.0,
+      "hsn_codes": [
+        "1006"
+      ]
+    },
+    "raw": {
+      "supplierName": "Ramesh Traders",
+      "supplierGSTIN": "09AAACR5055K1Z7",
+      "invoiceNumber": "RT/2026/0547",
+      "invoiceDate": "2026-05-08",
+      "taxableValue": 48000,
+      "totalTax": 2400,
+      "items": [
+        {
+          "description": "Basmati Rice",
+          "hsnCode": "1006",
+          "taxableValue": 48000,
+          "taxRate": 5,
+          "taxAmount": 2400
+        }
+      ]
+    },
+    "id": "inv_1",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.42,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09AAACR5055K1Z7",
+      "supplier_name": "Ramesh Traders",
+      "invoice_number": "RT/2026/0547",
+      "invoice_date": "2026-05-08",
+      "taxable_value": 48000.0,
+      "total_tax": 2400.0,
+      "hsn_codes": [
+        "1006"
+      ]
+    },
+    "raw": {
+      "supplierName": "Ramesh Traders",
+      "supplierGSTIN": "09AAACR5055K1Z7",
+      "invoiceNumber": "RT/2026/0547",
+      "invoiceDate": "2026-05-08",
+      "taxableValue": 48000,
+      "totalTax": 2400,
+      "items": [
+        {
+          "description": "Basmati Rice",
+          "hsnCode": "1006",
+          "taxableValue": 48000,
+          "taxRate": 5,
+          "taxAmount": 2400
+        }
+      ]
+    },
+    "id": "inv_1",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.22,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09AAACR5055K1Z7",
+      "supplier_name": "Ramesh Traders",
+      "invoice_number": "RT/2026/0547",
+      "invoice_date": "2026-05-08",
+      "taxable_value": 48000.0,
+      "total_tax": 2400.0,
+      "hsn_codes": [
+        "1006"
+      ]
+    },
+    "raw": {
+      "supplierName": "Ramesh Traders",
+      "supplierGSTIN": "09AAACR5055K1Z7",
+      "invoiceNumber": "RT/2026/0547",
+      "invoiceDate": "2026-05-08",
+      "taxableValue": 48000,
+      "totalTax": 2400,
+      "items": [
+        {
+          "description": "Basmati Rice",
+          "hsnCode": "1006",
+          "taxableValue": 48000,
+          "taxRate": 5,
+          "taxAmount": 2400
+        }
+      ]
+    },
+    "id": "inv_1",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.79,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09BBBCS8888M1Z5",
+      "supplier_name": "Sharma Supplies",
+      "invoice_number": "SS/26-27/0412",
+      "invoice_date": "2026-05-12",
+      "taxable_value": 15000.0,
+      "total_tax": 2700.0,
+      "hsn_codes": [
+        "3401"
+      ]
+    },
+    "raw": {
+      "supplierName": "Sharma Supplies",
+      "supplierGSTIN": "09BBBCS8888M1Z5",
+      "invoiceNumber": "SS/26-27/0412",
+      "invoiceDate": "2026-05-12",
+      "taxableValue": 15000.0,
+      "totalTax": 2700.0,
+      "items": [
+        {
+          "description": "Soap Bars & Detergent Powder",
+          "hsnCode": "3401",
+          "taxableValue": 15000.0,
+          "taxRate": 18,
+          "taxAmount": 2700.0
+        }
+      ]
+    },
+    "id": "inv_2",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.02,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09BBBCS8888M1Z5",
+      "supplier_name": "Sharma Supplies",
+      "invoice_number": "SS/26-27/0412",
+      "invoice_date": "2026-05-12",
+      "taxable_value": 15000.0,
+      "total_tax": 2700.0,
+      "hsn_codes": [
+        "3401"
+      ]
+    },
+    "raw": {
+      "supplierName": "Sharma Supplies",
+      "supplierGSTIN": "09BBBCS8888M1Z5",
+      "invoiceNumber": "SS/26-27/0412",
+      "invoiceDate": "2026-05-12",
+      "taxableValue": 15000,
+      "totalTax": 2700,
+      "items": [
+        {
+          "description": "Soap Bars & Detergent Powder",
+          "hsnCode": "3401",
+          "taxableValue": 15000,
+          "taxRate": 18,
+          "taxAmount": 2700
+        }
+      ]
+    },
+    "id": "inv_2",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 2.9,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09BBBCS8888M1Z5",
+      "supplier_name": "Sharma Supplies",
+      "invoice_number": "SS/26-27/0412",
+      "invoice_date": "2026-05-12",
+      "taxable_value": 15000.0,
+      "total_tax": 2700.0,
+      "hsn_codes": [
+        "3401"
+      ]
+    },
+    "raw": {
+      "supplierName": "Sharma Supplies",
+      "supplierGSTIN": "09BBBCS8888M1Z5",
+      "invoiceNumber": "SS/26-27/0412",
+      "invoiceDate": "2026-05-12",
+      "taxableValue": 15000,
+      "totalTax": 2700,
+      "items": [
+        {
+          "description": "Soap Bars & Detergent Powder",
+          "hsnCode": "3401",
+          "taxableValue": 15000,
+          "taxRate": 18,
+          "taxAmount": 2700
+        }
+      ]
+    },
+    "id": "inv_2",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.68,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09CCCPG7777N1Z3",
+      "supplier_name": "Gupta Electronics",
+      "invoice_number": "GE/26-27/1034",
+      "invoice_date": "2026-05-15",
+      "taxable_value": 12000.0,
+      "total_tax": 2160.0,
+      "hsn_codes": [
+        "8528"
+      ]
+    },
+    "raw": {
+      "supplierName": "Gupta Electronics",
+      "supplierGSTIN": "09CCCPG7777N1Z3",
+      "invoiceNumber": "GE/26-27/1034",
+      "invoiceDate": "2026-05-15",
+      "taxableValue": 12000.0,
+      "totalTax": 2160.0,
+      "items": [
+        {
+          "description": "LED Display Unit",
+          "hsnCode": "8528",
+          "taxableValue": 12000.0,
+          "taxRate": 18,
+          "taxAmount": 2160.0
+        }
+      ]
+    },
+    "id": "inv_3",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 0.97,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09CCCPG7777N1Z3",
+      "supplier_name": "Gupta Electronics",
+      "invoice_number": "GE/26-27/1034",
+      "invoice_date": "2026-05-15",
+      "taxable_value": 12000.0,
+      "total_tax": 2160.0,
+      "hsn_codes": [
+        "8528"
+      ]
+    },
+    "raw": {
+      "supplierName": "Gupta Electronics",
+      "supplierGSTIN": "09CCCPG7777N1Z3",
+      "invoiceNumber": "GE/26-27/1034",
+      "invoiceDate": "2026-05-15",
+      "taxableValue": 12000.0,
+      "totalTax": 2160.0,
+      "items": [
+        {
+          "description": "LED Display Unit",
+          "hsnCode": "8528",
+          "taxableValue": 12000.0,
+          "taxRate": 18,
+          "taxAmount": 2160.0
+        }
+      ]
+    },
+    "id": "inv_3",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 0.98,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09CCCPG7777N1Z3",
+      "supplier_name": "Gupta Electronics",
+      "invoice_number": "GE/26-27/1034",
+      "invoice_date": "2026-05-15",
+      "taxable_value": 12000.0,
+      "total_tax": 2160.0,
+      "hsn_codes": [
+        "8528"
+      ]
+    },
+    "raw": {
+      "supplierName": "Gupta Electronics",
+      "supplierGSTIN": "09CCCPG7777N1Z3",
+      "invoiceNumber": "GE/26-27/1034",
+      "invoiceDate": "2026-05-15",
+      "taxableValue": 12000.0,
+      "totalTax": 2160.0,
+      "items": [
+        {
+          "description": "LED Display Unit",
+          "hsnCode": "8528",
+          "taxableValue": 12000.0,
+          "taxRate": 18,
+          "taxAmount": 2160.0
+        }
+      ]
+    },
+    "id": "inv_3",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.85,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09DDDPP6666L1Z1",
+      "supplier_name": "Patel Brothers",
+      "invoice_number": "PB/2026/3321",
+      "invoice_date": "2026-05-03",
+      "taxable_value": 32000.0,
+      "total_tax": 1600.0,
+      "hsn_codes": [
+        "0402"
+      ]
+    },
+    "raw": {
+      "supplierName": "Patel Brothers",
+      "supplierGSTIN": "09DDDPP6666L1Z1",
+      "invoiceNumber": "PB/2026/3321",
+      "invoiceDate": "2026-05-03",
+      "taxableValue": 32000,
+      "totalTax": 1600,
+      "items": [
+        {
+          "description": "Milk Powder & Dairy Products",
+          "hsnCode": "0402",
+          "taxableValue": 32000,
+          "taxRate": 5,
+          "taxAmount": 1600
+        }
+      ]
+    },
+    "id": "inv_4",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 2.77,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09DDDPP6666L1Z1",
+      "supplier_name": "Patel Brothers",
+      "invoice_number": "PB/2026/3321",
+      "invoice_date": "2026-05-03",
+      "taxable_value": 32000.0,
+      "total_tax": 1600.0,
+      "hsn_codes": [
+        "0402"
+      ]
+    },
+    "raw": {
+      "supplierName": "Patel Brothers",
+      "supplierGSTIN": "09DDDPP6666L1Z1",
+      "invoiceNumber": "PB/2026/3321",
+      "invoiceDate": "2026-05-03",
+      "taxableValue": 32000.0,
+      "totalTax": 1600.0,
+      "items": [
+        {
+          "description": "Milk Powder & Dairy Products",
+          "hsnCode": "0402",
+          "taxableValue": 32000.0,
+          "taxRate": 5,
+          "taxAmount": 1600.0
+        }
+      ]
+    },
+    "id": "inv_4",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.21,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09DDDPP6666L1Z1",
+      "supplier_name": "Patel Brothers",
+      "invoice_number": "PB/2026/3321",
+      "invoice_date": "2026-05-03",
+      "taxable_value": 32000.0,
+      "total_tax": 1600.0,
+      "hsn_codes": [
+        "0402"
+      ]
+    },
+    "raw": {
+      "supplierName": "Patel Brothers",
+      "supplierGSTIN": "09DDDPP6666L1Z1",
+      "invoiceNumber": "PB/2026/3321",
+      "invoiceDate": "2026-05-03",
+      "taxableValue": 32000,
+      "totalTax": 1600,
+      "items": [
+        {
+          "description": "Milk Powder & Dairy Products",
+          "hsnCode": "0402",
+          "taxableValue": 32000,
+          "taxRate": 5,
+          "taxAmount": 1600
+        }
+      ]
+    },
+    "id": "inv_4",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.44,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09EEEKK5555P1Z9",
+      "supplier_name": "Kumar General Store",
+      "invoice_number": "KGS/26/0088",
+      "invoice_date": "2026-05-11",
+      "taxable_value": 18000.0,
+      "total_tax": 900.0,
+      "hsn_codes": [
+        "1701"
+      ]
+    },
+    "raw": {
+      "supplierName": "Kumar General Store",
+      "supplierGSTIN": "09EEEKK5555P1Z9",
+      "invoiceNumber": "KGS/26/0088",
+      "invoiceDate": "2026-05-11",
+      "taxableValue": 18000,
+      "totalTax": 900,
+      "items": [
+        {
+          "description": "Cane Sugar",
+          "hsnCode": "1701",
+          "taxableValue": 18000,
+          "taxRate": 5,
+          "taxAmount": 900
+        }
+      ]
+    },
+    "id": "inv_5",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 3.05,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09EEEKK5555P1Z9",
+      "supplier_name": "Kumar General Store",
+      "invoice_number": "KGS/26/0088",
+      "invoice_date": "2026-05-11",
+      "taxable_value": 18000.0,
+      "total_tax": 900.0,
+      "hsn_codes": [
+        "1701"
+      ]
+    },
+    "raw": {
+      "supplierName": "Kumar General Store",
+      "supplierGSTIN": "09EEEKK5555P1Z9",
+      "invoiceNumber": "KGS/26/0088",
+      "invoiceDate": "2026-05-11",
+      "taxableValue": 18000,
+      "totalTax": 900,
+      "items": [
+        {
+          "description": "Cane Sugar",
+          "hsnCode": "1701",
+          "taxableValue": 18000,
+          "taxRate": 5,
+          "taxAmount": 900
+        }
+      ]
+    },
+    "id": "inv_5",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.0,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09EEEKK5555P1Z9",
+      "supplier_name": "Kumar General Store",
+      "invoice_number": "KGS/26/0088",
+      "invoice_date": "2026-05-11",
+      "taxable_value": 18000.0,
+      "total_tax": 900.0,
+      "hsn_codes": [
+        "1701"
+      ]
+    },
+    "raw": {
+      "supplierName": "Kumar General Store",
+      "supplierGSTIN": "09EEEKK5555P1Z9",
+      "invoiceNumber": "KGS/26/0088",
+      "invoiceDate": "2026-05-11",
+      "taxableValue": 18000,
+      "totalTax": 900,
+      "items": [
+        {
+          "description": "Cane Sugar",
+          "hsnCode": "1701",
+          "taxableValue": 18000,
+          "taxRate": 5,
+          "taxAmount": 900
+        }
+      ]
+    },
+    "id": "inv_5",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.66,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09FFFSS4444Q1Z7",
+      "supplier_name": "Singh Oil Mills",
+      "invoice_number": "SOM/2026/0271",
+      "invoice_date": "2026-05-19",
+      "taxable_value": 25000.0,
+      "total_tax": 1250.0,
+      "hsn_codes": [
+        "1508"
+      ]
+    },
+    "raw": {
+      "supplierName": "Singh Oil Mills",
+      "supplierGSTIN": "09FFFSS4444Q1Z7",
+      "invoiceNumber": "SOM/2026/0271",
+      "invoiceDate": "2026-05-19",
+      "taxableValue": 25000,
+      "totalTax": 1250,
+      "items": [
+        {
+          "description": "Groundnut Oil",
+          "hsnCode": "1508",
+          "taxableValue": 25000,
+          "taxRate": 5,
+          "taxAmount": 1250
+        }
+      ]
+    },
+    "id": "inv_6",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 8.06,
+    "model": "gemini-3.6-flash",
+    "fields": {
+      "supplier_gstin": "09FFFSS4444Q1Z7",
+      "supplier_name": "Singh Oil Mills",
+      "invoice_number": "SOM/2026/0271",
+      "invoice_date": "2026-05-19",
+      "taxable_value": 25000.0,
+      "total_tax": 1250.0,
+      "hsn_codes": [
+        "1508"
+      ]
+    },
+    "raw": {
+      "supplierName": "Singh Oil Mills",
+      "supplierGSTIN": "09FFFSS4444Q1Z7",
+      "invoiceNumber": "SOM/2026/0271",
+      "invoiceDate": "2026-05-19",
+      "taxableValue": 25000,
+      "totalTax": 1250,
+      "items": [
+        {
+          "description": "Groundnut Oil",
+          "hsnCode": "1508",
+          "taxableValue": 25000,
+          "taxRate": 5,
+          "taxAmount": 1250
+        }
+      ]
+    },
+    "id": "inv_6",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.14,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09FFFSS4444Q1Z7",
+      "supplier_name": "Singh Oil Mills",
+      "invoice_number": "SOM/2026/0271",
+      "invoice_date": "2026-05-19",
+      "taxable_value": 25000.0,
+      "total_tax": 1250.0,
+      "hsn_codes": [
+        "1508"
+      ]
+    },
+    "raw": {
+      "supplierName": "Singh Oil Mills",
+      "supplierGSTIN": "09FFFSS4444Q1Z7",
+      "invoiceNumber": "SOM/2026/0271",
+      "invoiceDate": "2026-05-19",
+      "taxableValue": 25000,
+      "totalTax": 1250,
+      "items": [
+        {
+          "description": "Groundnut Oil",
+          "hsnCode": "1508",
+          "taxableValue": 25000,
+          "taxRate": 5,
+          "taxAmount": 1250
+        }
+      ]
+    },
+    "id": "inv_6",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 2.77,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09GGGDS3333R1Z5",
+      "supplier_name": "Delhi Spice Co.",
+      "invoice_number": "DSC/26/0198",
+      "invoice_date": "2026-05-22",
+      "taxable_value": 20000.0,
+      "total_tax": 3600.0,
+      "hsn_codes": [
+        "0910"
+      ]
+    },
+    "raw": {
+      "supplierName": "Delhi Spice Co.",
+      "supplierGSTIN": "09GGGDS3333R1Z5",
+      "invoiceNumber": "DSC/26/0198",
+      "invoiceDate": "2026-05-22",
+      "taxableValue": 20000,
+      "totalTax": 3600,
+      "items": [
+        {
+          "description": "Turmeric Powder & Spices",
+          "hsnCode": "0910",
+          "taxableValue": 20000,
+          "taxRate": 18,
+          "taxAmount": 3600
+        }
+      ]
+    },
+    "id": "inv_7",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 8.35,
+    "model": "gemini-3.6-flash",
+    "fields": {
+      "supplier_gstin": "09GGGDS3333R1Z5",
+      "supplier_name": "Delhi Spice Co.",
+      "invoice_number": "DSC/26/0198",
+      "invoice_date": "2026-05-22",
+      "taxable_value": 20000.0,
+      "total_tax": 3600.0,
+      "hsn_codes": [
+        "0910"
+      ]
+    },
+    "raw": {
+      "supplierName": "Delhi Spice Co.",
+      "supplierGSTIN": "09GGGDS3333R1Z5",
+      "invoiceNumber": "DSC/26/0198",
+      "invoiceDate": "2026-05-22",
+      "taxableValue": 20000,
+      "totalTax": 3600,
+      "items": [
+        {
+          "description": "Turmeric Powder & Spices",
+          "hsnCode": "0910",
+          "taxableValue": 20000,
+          "taxRate": 18,
+          "taxAmount": 3600
+        }
+      ]
+    },
+    "id": "inv_7",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 5.58,
+    "model": "gemini-3.6-flash",
+    "fields": {
+      "supplier_gstin": "09GGGDS3333R1Z5",
+      "supplier_name": "Delhi Spice Co.",
+      "invoice_number": "DSC/26/0198",
+      "invoice_date": "2026-05-22",
+      "taxable_value": 20000.0,
+      "total_tax": 3600.0,
+      "hsn_codes": [
+        "0910"
+      ]
+    },
+    "raw": {
+      "supplierName": "Delhi Spice Co.",
+      "supplierGSTIN": "09GGGDS3333R1Z5",
+      "invoiceNumber": "DSC/26/0198",
+      "invoiceDate": "2026-05-22",
+      "taxableValue": 20000,
+      "totalTax": 3600,
+      "items": [
+        {
+          "description": "Turmeric Powder & Spices",
+          "hsnCode": "0910",
+          "taxableValue": 20000,
+          "taxRate": 18,
+          "taxAmount": 3600
+        }
+      ]
+    },
+    "id": "inv_7",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 9.93,
+    "model": "gemini-3.6-flash",
+    "fields": {
+      "supplier_gstin": "09HHHRL2222S1Z3",
+      "supplier_name": "Royal Restaurant & Caterers",
+      "invoice_number": "RRC/2026/0055",
+      "invoice_date": "2026-05-25",
+      "taxable_value": 10000.0,
+      "total_tax": 1800.0,
+      "hsn_codes": [
+        "9963"
+      ]
+    },
+    "raw": {
+      "supplierName": "Royal Restaurant & Caterers",
+      "supplierGSTIN": "09HHHRL2222S1Z3",
+      "invoiceNumber": "RRC/2026/0055",
+      "invoiceDate": "2026-05-25",
+      "taxableValue": 10000,
+      "totalTax": 1800,
+      "items": [
+        {
+          "description": "Catering Services for Shop Opening Event",
+          "hsnCode": "9963",
+          "taxableValue": 10000,
+          "taxRate": 18,
+          "taxAmount": 1800
+        }
+      ]
+    },
+    "id": "inv_8",
+    "run": 1,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 3.05,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09HHHRL2222S1Z3",
+      "supplier_name": "Royal Restaurant & Caterers",
+      "invoice_number": "RRC/2026/0055",
+      "invoice_date": "2026-05-25",
+      "taxable_value": 10000.0,
+      "total_tax": 1800.0,
+      "hsn_codes": [
+        "9963"
+      ]
+    },
+    "raw": {
+      "supplierName": "Royal Restaurant & Caterers",
+      "supplierGSTIN": "09HHHRL2222S1Z3",
+      "invoiceNumber": "RRC/2026/0055",
+      "invoiceDate": "2026-05-25",
+      "taxableValue": 10000.0,
+      "totalTax": 1800.0,
+      "items": [
+        {
+          "description": "Catering Services for Shop Opening Event",
+          "hsnCode": "9963",
+          "taxableValue": 10000.0,
+          "taxRate": 18,
+          "taxAmount": 1800.0
+        }
+      ]
+    },
+    "id": "inv_8",
+    "run": 2,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  },
+  {
+    "ok": true,
+    "latency_s": 1.56,
+    "model": "gemini-3.5-flash-lite",
+    "fields": {
+      "supplier_gstin": "09HHHRL2222S1Z3",
+      "supplier_name": "Royal Restaurant & Caterers",
+      "invoice_number": "RRC/2026/0055",
+      "invoice_date": "2026-05-25",
+      "taxable_value": 10000.0,
+      "total_tax": 1800.0,
+      "hsn_codes": [
+        "9963"
+      ]
+    },
+    "raw": {
+      "supplierName": "Royal Restaurant & Caterers",
+      "supplierGSTIN": "09HHHRL2222S1Z3",
+      "invoiceNumber": "RRC/2026/0055",
+      "invoiceDate": "2026-05-25",
+      "taxableValue": 10000.0,
+      "totalTax": 1800.0,
+      "items": [
+        {
+          "description": "Catering Services for Shop Opening Event",
+          "hsnCode": "9963",
+          "taxableValue": 10000.0,
+          "taxRate": 18,
+          "taxAmount": 1800.0
+        }
+      ]
+    },
+    "id": "inv_8",
+    "run": 3,
+    "match": {
+      "supplier_gstin": true,
+      "supplier_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "taxable_value": true,
+      "total_tax": true,
+      "hsn_codes": true
+    }
+  }
+]
