@@ -16,6 +16,7 @@ import {
 } from 'lucide-react-native';
 import { colors, typography, spacing, radii } from '../theme/tokens';
 import { useI18n } from '../i18n/context';
+import { tr } from '../i18n/tr';
 
 interface StepProps {
   num: number;
@@ -24,10 +25,12 @@ interface StepProps {
   title_hi: string;
   desc_en: string;
   desc_hi: string;
+  title_mr: string;
+  desc_mr: string;
   lang: 'hi' | 'en' | 'mr';
 }
 
-function WalkthroughStep({ num, icon, title_en, title_hi, desc_en, desc_hi, lang }: StepProps) {
+function WalkthroughStep({ num, icon, title_en, title_hi, desc_en, desc_hi, title_mr, desc_mr, lang }: StepProps) {
   return (
     <View style={styles.step}>
       <View style={styles.stepLeft}>
@@ -38,8 +41,8 @@ function WalkthroughStep({ num, icon, title_en, title_hi, desc_en, desc_hi, lang
       </View>
       <View style={styles.stepContent}>
         <View style={styles.stepIconWrap}>{icon}</View>
-        <Text style={styles.stepTitle}>{lang === 'hi' ? title_hi : title_en}</Text>
-        <Text style={styles.stepDesc}>{lang === 'hi' ? desc_hi : desc_en}</Text>
+        <Text style={styles.stepTitle}>{tr(lang, title_hi, title_en, title_mr)}</Text>
+        <Text style={styles.stepDesc}>{tr(lang, desc_hi, desc_en, desc_mr)}</Text>
       </View>
     </View>
   );
@@ -64,10 +67,10 @@ export default function ImsWalkthroughScreen() {
             </TouchableOpacity>
             <View style={{ flex: 1 }}>
               <Text style={styles.headerTitle}>
-                {lang === 'hi' ? 'IMS Portal Guide' : 'IMS Portal Guide'}
+                {tr(lang, 'IMS Portal Guide', 'IMS Portal Guide', 'IMS Portal मार्गदर्शक')}
               </Text>
               <Text style={styles.headerSub}>
-                {lang === 'hi' ? 'GST portal पर action कैसे लें' : 'How to take action on the GST portal'}
+                {tr(lang, 'GST portal पर action कैसे लें', 'How to take action on the GST portal', 'GST portal वर action कसा घ्यायचा')}
               </Text>
             </View>
           </View>
@@ -80,15 +83,13 @@ export default function ImsWalkthroughScreen() {
         <View style={styles.contextCard}>
           <ShieldCheck size={20} color={colors.primary} />
           <Text style={styles.contextText}>
-            {lang === 'hi'
-              ? 'IMS (Invoice Management System) अप्रैल 2026 से अनिवार्य है। हर supplier invoice पर आपको Accept, Reject, या Hold करना होगा। यह app सिर्फ सलाह देता है — action आपको खुद GST portal पर लेना है।'
-              : 'IMS (Invoice Management System) is mandatory since April 2026. You must Accept, Reject, or Hold every supplier invoice. This app only recommends — you must take the action yourself on the GST portal.'}
+            {tr(lang, 'IMS (Invoice Management System) अप्रैल 2026 से अनिवार्य है। हर supplier invoice पर आपको Accept, Reject, या Hold करना होगा। यह app सिर्फ सलाह देता है — action आपको खुद GST portal पर लेना है।', 'IMS (Invoice Management System) is mandatory since April 2026. You must Accept, Reject, or Hold every supplier invoice. This app only recommends — you must take the action yourself on the GST portal.', 'IMS (Invoice Management System) एप्रिल 2026 पासून अनिवार्य आहे. प्रत्येक supplier invoice वर तुम्हाला Accept, Reject किंवा Hold करावे लागेल. हे app फक्त सल्ला देते — action तुम्हाला स्वतः GST portal वर घ्यायचा आहे.')}
           </Text>
         </View>
 
         {/* Steps */}
         <Text style={styles.sectionLabel}>
-          {lang === 'hi' ? 'स्टेप बाई स्टेप' : 'STEP BY STEP'}
+          {tr(lang, 'स्टेप बाई स्टेप', 'STEP BY STEP', 'टप्प्याटप्प्याने')}
         </Text>
 
         <WalkthroughStep
@@ -96,6 +97,8 @@ export default function ImsWalkthroughScreen() {
           icon={<LogIn size={20} color={colors.primary} />}
           title_en="Log in to the GST portal"
           title_hi="GST portal पर login करें"
+          title_mr="GST portal वर login करा"
+          desc_mr="gst.gov.in वर जा → 'Login' वर click करा → Username, password आणि OTP टाका."
           desc_en="Go to gst.gov.in → Click 'Login' → Enter your username, password, and OTP."
           desc_hi="gst.gov.in पर जाएं → 'Login' पर click करें → Username, password, और OTP डालें।"
           lang={lang}
@@ -106,6 +109,8 @@ export default function ImsWalkthroughScreen() {
           icon={<Search size={20} color={colors.severity.pending} />}
           title_en="Navigate to IMS"
           title_hi="IMS पर जाएं"
+          title_mr="IMS वर जा"
+          desc_mr="Login नंतर: Services → Returns → Invoice Management System (IMS). तुमच्या suppliers नी file केलेल्या सर्व invoices ची यादी दिसेल."
           desc_en="After login: Services → Returns → Invoice Management System (IMS). You'll see a list of all invoices your suppliers have filed."
           desc_hi="Login के बाद: Services → Returns → Invoice Management System (IMS)। आपके suppliers के सभी filed invoices की list दिखेगी।"
           lang={lang}
@@ -116,6 +121,8 @@ export default function ImsWalkthroughScreen() {
           icon={<MousePointerClick size={20} color={colors.inkMuted} />}
           title_en="Find the invoice"
           title_hi="Invoice ढूँढें"
+          title_mr="Invoice शोधा"
+          desc_mr="Supplier GSTIN किंवा invoice number ने search करा. या app च्या सल्ल्याशी जुळवा."
           desc_en="Search by supplier GSTIN or invoice number. Match it with the recommendation from this app."
           desc_hi="Supplier GSTIN या invoice number से search करें। इस app की recommendation से match करें।"
           lang={lang}
@@ -126,6 +133,8 @@ export default function ImsWalkthroughScreen() {
           icon={<CheckCircle2 size={20} color={colors.severity.resolved} />}
           title_en="Take the action"
           title_hi="Action लें"
+          title_mr="Action घ्या"
+          desc_mr="Invoice निवडा → सुचवल्याप्रमाणे Accept, Reject किंवा Hold निवडा → Submit करा. GSTR-3B मुदतीपर्यंत निवड बदलता येते."
           desc_en="Select the invoice → Choose Accept, Reject, or Hold as recommended → Click Submit. You can change your choice until the GSTR-3B filing deadline."
           desc_hi="Invoice select करें → Accept, Reject, या Hold चुनें जैसा recommend किया → Submit करें। GSTR-3B deadline तक बदल सकते हैं।"
           lang={lang}
@@ -136,6 +145,8 @@ export default function ImsWalkthroughScreen() {
           icon={<ShieldCheck size={20} color={colors.primary} />}
           title_en="Confirm in GSTR-3B"
           title_hi="GSTR-3B में confirm करें"
+          title_mr="GSTR-3B मध्ये confirm करा"
+          desc_mr="GSTR-3B file करताना IMS actions आपोआप लागू होतात. Accept केलेल्या invoices चे ITC claim होते. Reject केलेल्या वगळल्या जातात."
           desc_en="When you file GSTR-3B, IMS actions are auto-applied. Accepted invoices become claimable ITC. Rejected ones are excluded."
           desc_hi="GSTR-3B file करते समय IMS actions अपने-आप apply हो जाते हैं। Accept की हुई invoices ITC में claim होंगी। Reject की हुई बाहर रहेंगी।"
           lang={lang}
@@ -146,12 +157,10 @@ export default function ImsWalkthroughScreen() {
           <AlertTriangle size={18} color={colors.severity.pending} />
           <View style={{ flex: 1 }}>
             <Text style={styles.warningTitle}>
-              {lang === 'hi' ? 'कुछ न करें = Auto-Accept' : 'No action = Auto-Accept'}
+              {tr(lang, 'कुछ न करें = Auto-Accept', 'No action = Auto-Accept', 'काहीच न केल्यास = Auto-Accept')}
             </Text>
             <Text style={styles.warningText}>
-              {lang === 'hi'
-                ? 'अगर आप IMS पर कोई action नहीं लेते, तो सभी invoices automatically Accept हो जाती हैं। गलत invoices के लिए Reject/Hold ज़रूर करें — वरना गलत ITC claim हो जाएगा।'
-                : "If you take no action on IMS, all invoices are automatically accepted. Make sure to Reject/Hold incorrect invoices — otherwise you'll end up claiming wrong ITC."}
+              {tr(lang, 'अगर आप IMS पर कोई action नहीं लेते, तो सभी invoices automatically Accept हो जाती हैं। गलत invoices के लिए Reject/Hold ज़रूर करें — वरना गलत ITC claim हो जाएगा।', "If you take no action on IMS, all invoices are automatically accepted. Make sure to Reject/Hold incorrect invoices — otherwise you'll end up claiming wrong ITC.", 'तुम्ही IMS वर कोणताही action न घेतल्यास सर्व invoices आपोआप Accept होतात. चुकीच्या invoices साठी Reject/Hold नक्की करा — नाहीतर चुकीचे ITC claim होईल.')}
             </Text>
           </View>
         </View>
@@ -160,14 +169,12 @@ export default function ImsWalkthroughScreen() {
         <TouchableOpacity style={styles.portalButton} onPress={openPortal} activeOpacity={0.85}>
           <ExternalLink size={18} color="#FFFFFF" />
           <Text style={styles.portalButtonText}>
-            {lang === 'hi' ? 'GST Portal खोलें' : 'Open GST Portal'}
+            {tr(lang, 'GST Portal खोलें', 'Open GST Portal', 'GST Portal उघडा')}
           </Text>
         </TouchableOpacity>
 
         <Text style={styles.disclaimer}>
-          {lang === 'hi'
-            ? 'यह app कोई action खुद नहीं लेता — सभी IMS actions आपको manually करने हैं।'
-            : 'This app does not take any action automatically — all IMS actions must be done by you manually.'}
+          {tr(lang, 'यह app कोई action खुद नहीं लेता — सभी IMS actions आपको manually करने हैं।', 'This app does not take any action automatically — all IMS actions must be done by you manually.', 'हे app स्वतः कोणताही action घेत नाही — सर्व IMS actions तुम्हाला स्वतः करायचे आहेत.')}
         </Text>
       </ScrollView>
     </View>

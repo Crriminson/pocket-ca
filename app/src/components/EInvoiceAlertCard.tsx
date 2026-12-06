@@ -27,11 +27,11 @@ export default function EInvoiceAlertCard({ alert, lang, onDismiss }: EInvoiceAl
     bgColor = colors.surface;
   }
 
-  const headline = lang === 'hi' ? alert.headline_hi : alert.headline_en;
-  const body = lang === 'hi' ? alert.body_hi : alert.body_en;
-  const actionLabel = lang === 'hi' ? alert.action_label_hi : alert.action_label_en;
-  const caNudge = lang === 'hi' ? alert.ca_nudge_hi : alert.ca_nudge_en;
-  const disclaimer = lang === 'hi' ? alert.disclaimer_hi : alert.disclaimer_en;
+  const headline = lang === 'en' ? alert.headline_en : alert.headline_hi;
+  const body = lang === 'en' ? alert.body_en : alert.body_hi;
+  const actionLabel = lang === 'en' ? alert.action_label_en : alert.action_label_hi;
+  const caNudge = lang === 'en' ? alert.ca_nudge_en : alert.ca_nudge_hi;
+  const disclaimer = lang === 'en' ? alert.disclaimer_en : alert.disclaimer_hi;
 
   const handlePressAction = async () => {
     try {

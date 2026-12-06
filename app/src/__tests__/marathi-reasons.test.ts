@@ -40,6 +40,17 @@ describe('Marathi reasons from the matching engine', () => {
   });
 });
 
+describe('Section 17(5) blocked-credit copy', () => {
+  it('the demo restaurant invoice carries Marathi warning text', () => {
+    const v = results.find((r) => r.s17_5?.s17_5_flag === 'FLAGGED')!.s17_5!.verdict_copy;
+    for (const t of [v.caution_strip_mr, v.expanded_explanation_mr, v.ca_verify_prompt_mr]) {
+      expect(t).toMatch(DEVANAGARI);
+    }
+    expect(v.caution_strip_mr).not.toBe(v.caution_strip_hi);
+    expect(v.caution_strip_mr).toContain('17(5)');
+  });
+});
+
 describe('localizedReason / localizedAction', () => {
   const r = byId('inv-001');
 

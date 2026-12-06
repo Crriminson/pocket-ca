@@ -11,6 +11,7 @@ import { useSession, SessionRecord } from '../data/contexts/session-context';
 import { RootStackParamList } from '../navigation/types';
 import InvoiceCard from '../components/InvoiceCard';
 import DiagnosisScreen from './DiagnosisScreen';
+import { tr } from '../i18n/tr';
 
 function formatRupee(n: number): string {
   return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -42,10 +43,10 @@ function HistoryGroup({ record, lang }: { record: SessionRecord; lang: 'hi' | 'e
           {record.issueCount > 0 ? (
             <Text style={styles.groupBlocked}>{formatRupee(record.totalBlocked)}</Text>
           ) : (
-            <Text style={styles.groupClean}>{lang === 'hi' ? 'सब ठीक' : 'All clear'}</Text>
+            <Text style={styles.groupClean}>{tr(lang, 'सब ठीक', 'All clear', 'सर्व ठीक')}</Text>
           )}
           <Text style={styles.groupCount}>
-            {record.invoiceCount} invoices · {record.issueCount} {lang === 'hi' ? 'समस्या' : 'issues'}
+            {record.invoiceCount} invoices · {record.issueCount} {tr(lang, 'समस्या', 'issues', 'समस्या')}
           </Text>
         </View>
         {expanded ? <ChevronUp size={18} color={colors.inkMuted} /> : <ChevronDown size={18} color={colors.inkMuted} />}
@@ -92,12 +93,10 @@ export default function ReportsScreen() {
             <IndianRupee size={36} color={colors.primary} />
           </View>
           <Text style={styles.emptyTitle}>
-            {lang === 'hi' ? 'अभी कोई रिपोर्ट नहीं' : 'No reports yet'}
+            {tr(lang, 'अभी कोई रिपोर्ट नहीं', 'No reports yet', 'अजून कोणताही अहवाल नाही')}
           </Text>
           <Text style={styles.emptyText}>
-            {lang === 'hi'
-              ? 'Home tab से GSTR-2B और invoices अपलोड करें — ITC जाँच की रिपोर्ट यहाँ दिखेगी।'
-              : 'Upload GSTR-2B and invoices from the Home tab — your ITC diagnosis reports will appear here.'}
+            {tr(lang, 'Home tab से GSTR-2B और invoices अपलोड करें — ITC जाँच की रिपोर्ट यहाँ दिखेगी।', 'Upload GSTR-2B and invoices from the Home tab — your ITC diagnosis reports will appear here.', 'Home tab वरून GSTR-2B आणि invoices अपलोड करा — ITC तपासणीचे अहवाल इथे दिसतील.')}
           </Text>
           <TouchableOpacity
             style={styles.emptyCta}
@@ -106,7 +105,7 @@ export default function ReportsScreen() {
           >
             <ScanSearch size={16} color="#FFFFFF" />
             <Text style={styles.emptyCtaText}>
-              {lang === 'hi' ? 'जाँच शुरू करें' : 'Start a check'}
+              {tr(lang, 'जाँच शुरू करें', 'Start a check', 'तपासणी सुरू करा')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -119,10 +118,10 @@ export default function ReportsScreen() {
       <SafeAreaView edges={['top']}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>
-            {lang === 'hi' ? 'रिपोर्ट' : 'Reports'}
+            {tr(lang, 'रिपोर्ट', 'Reports', 'अहवाल')}
           </Text>
           <Text style={styles.headerSub}>
-            {history.length} {lang === 'hi' ? 'जाँचें पूरी हुईं' : 'checks completed'}
+            {history.length} {tr(lang, 'जाँचें पूरी हुईं', 'checks completed', 'तपासण्या पूर्ण')}
           </Text>
         </View>
       </SafeAreaView>
@@ -131,16 +130,16 @@ export default function ReportsScreen() {
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.severity.resolved }]}>{formatRupee(totalSaved)}</Text>
-            <Text style={styles.statLabel}>{lang === 'hi' ? 'ITC सुरक्षित' : 'ITC SAFE'}</Text>
+            <Text style={styles.statLabel}>{tr(lang, 'ITC सुरक्षित', 'ITC SAFE', 'ITC सुरक्षित')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.severity.blocked }]}>{formatRupee(totalBlocked)}</Text>
-            <Text style={styles.statLabel}>{lang === 'hi' ? 'ITC अटकी' : 'ITC BLOCKED'}</Text>
+            <Text style={styles.statLabel}>{tr(lang, 'ITC अटकी', 'ITC BLOCKED', 'ITC अडकलेले')}</Text>
           </View>
         </View>
 
         <Text style={styles.sectionLabel}>
-          {lang === 'hi' ? 'पिछली जाँचें' : 'PAST CHECKS'}
+          {tr(lang, 'पिछली जाँचें', 'PAST CHECKS', 'मागील तपासण्या')}
         </Text>
         {history.map((record) => (
           <HistoryGroup key={record.id} record={record} lang={lang} />

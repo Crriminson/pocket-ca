@@ -61,6 +61,7 @@ import { section16Deadline } from '../utils/gst-deadlines';
 import EInvoiceAlertCard from '../components/EInvoiceAlertCard';
 import { getEInvoiceAlert, EInvoiceAlertData } from '../api/ai';
 import { localizedReason, localizedAction } from '../data/localize-result';
+import { tr } from '../i18n/tr';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -130,8 +131,8 @@ function ActionBadge({ action, lang }: { action: ImsAction; lang: 'hi' | 'en' | 
   const label =
     action === 'ACCEPT'         ? t.diagnosis.imsAccept
     : action === 'HOLD'         ? t.diagnosis.imsHold
-    : action === 'REJECT'       ? (lang === 'hi' ? 'REJECT करें' : 'REJECT')
-    : action === 'VERIFY'       ? (lang === 'hi' ? 'जाँच करें' : 'Verify')
+    : action === 'REJECT'       ? (tr(lang, 'REJECT करें', 'REJECT', 'REJECT करा'))
+    : action === 'VERIFY'       ? (tr(lang, 'जाँच करें', 'Verify', 'तपासा'))
     : t.diagnosis.imsNotYet;
 
   return (
@@ -177,9 +178,12 @@ function S17CautionStrip({ s17 }: { s17: NonNullable<DiagnosisResult['s17_5']> }
   const { lang } = useI18n();
   const [expanded, setExpanded] = useState(false);
 
-  const stripText = lang === 'hi' ? s17.verdict_copy.caution_strip_hi : s17.verdict_copy.caution_strip_en;
-  const expText = lang === 'hi' ? s17.verdict_copy.expanded_explanation_hi : s17.verdict_copy.expanded_explanation_en;
-  const caText = lang === 'hi' ? s17.verdict_copy.ca_verify_prompt_hi : s17.verdict_copy.ca_verify_prompt_en;
+  const v = s17.verdict_copy;
+  const pick = (en: string | null, hi: string | null, mr?: string | null) =>
+    lang === 'en' ? en : lang === 'mr' ? (mr ?? hi) : hi;
+  const stripText = pick(v.caution_strip_en, v.caution_strip_hi, v.caution_strip_mr);
+  const expText = pick(v.expanded_explanation_en, v.expanded_explanation_hi, v.expanded_explanation_mr);
+  const caText = pick(v.ca_verify_prompt_en, v.ca_verify_prompt_hi, v.ca_verify_prompt_mr);
 
   if (s17.s17_5_flag !== 'FLAGGED' || !stripText) return null;
 
@@ -310,7 +314,7 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
           onPress={handleSpeak}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={lang === 'hi' ? 'पढ़कर सुनाएं' : 'Read aloud'}
+          accessibilityLabel={tr(lang, 'पढ़कर सुनाएं', 'Read aloud', 'वाचून दाखवा')}
         >
           {speaking ? <VolumeX size={18} color={colors.ink} /> : <Volume2 size={18} color={colors.primary} />}
         </TouchableOpacity>
@@ -333,8 +337,8 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
               { color: result.is_recoverable ? colors.severity.pending : colors.severity.blocked },
             ]}>
               {result.is_recoverable
-                ? (lang === 'hi' ? 'सुधार सम्भव' : 'Recoverable')
-                : (lang === 'hi' ? 'स्थायी नुकसान' : 'Permanent')}
+                ? (tr(lang, 'सुधार सम्भव', 'Recoverable', 'दुरुस्त होऊ शकते'))
+                : (tr(lang, 'स्थायी नुकसान', 'Permanent', 'कायमचे नुकसान'))}
             </Text>
           </View>
         )}
@@ -352,12 +356,8 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
           <CalendarClock size={13} color={deadline.expired ? colors.severity.blocked : colors.inkMuted} />
           <Text style={[styles.deadlineText, deadline.expired && { color: colors.severity.blocked }]}>
             {deadline.expired
-              ? (lang === 'hi'
-                  ? `ITC claim की समय सीमा निकल गई (${deadline.label})`
-                  : `ITC claim deadline passed (${deadline.label})`)
-              : (lang === 'hi'
-                  ? `${deadline.label} तक ITC claim करें · ${deadline.daysLeft} दिन बाकी`
-                  : `Claim ITC by ${deadline.label} · ${deadline.daysLeft} days left`)}
+              ? (tr(lang, `ITC claim की समय सीमा निकल गई (${deadline.label})`, `ITC claim deadline passed (${deadline.label})`, `ITC claim ची मुदत संपली (${deadline.label})`))
+              : (tr(lang, `${deadline.label} तक ITC claim करें · ${deadline.daysLeft} दिन बाकी`, `Claim ITC by ${deadline.label} · ${deadline.daysLeft} days left`, `${deadline.label} पर्यंत ITC claim करा · ${deadline.daysLeft} दिवस बाकी`))}
           </Text>
         </View>
       )}
@@ -365,9 +365,7 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
       {/* Hindi voice not installed on this device — explain the English fallback */}
       {voiceMissing && (
         <Text style={styles.voiceHint}>
-          {lang === 'hi'
-            ? 'इस फ़ोन में Hindi आवाज़ नहीं है — अंग्रेज़ी में सुनाया। फ़ोन की Text-to-speech settings में Hindi voice install करें।'
-            : "No Hindi voice on this device — played in English. Install Hindi in your phone's text-to-speech settings."}
+          {tr(lang, 'इस फ़ोन में Hindi आवाज़ नहीं है — अंग्रेज़ी में सुनाया। फ़ोन की Text-to-speech settings में Hindi voice install करें।', "No Hindi voice on this device — played in English. Install Hindi in your phone's text-to-speech settings.", 'या फोनमध्ये मराठी आवाज नाही — इंग्रजीत ऐकवले. फोनच्या Text-to-speech settings मध्ये मराठी voice install करा.')}
         </Text>
       )}
 
@@ -389,7 +387,7 @@ function IssueCard({ result, lang }: { result: DiagnosisResult; lang: 'hi' | 'en
           <TouchableOpacity style={styles.whatsappButton} onPress={handleWhatsApp}>
             <MessageCircle size={16} color='#FFFFFF' />
             <Text style={styles.solidButtonText}>
-              {copied ? t.diagnosis.copied : (lang === 'hi' ? 'WhatsApp भेजें' : 'WhatsApp')}
+              {copied ? t.diagnosis.copied : (tr(lang, 'WhatsApp भेजें', 'WhatsApp', 'WhatsApp करा'))}
             </Text>
           </TouchableOpacity>
         </View>
@@ -415,7 +413,7 @@ export default function DiagnosisScreen() {
   const results = session.results;
   const summary = session.summary;
   // Derive period from most recent history record (set by session after processing)
-  const period = session.history[0]?.period ?? (lang === 'hi' ? 'यह महीना' : 'This month');
+  const period = session.history[0]?.period ?? (tr(lang, 'यह महीना', 'This month', 'हा महिना'));
 
   const blockedCount = results.filter((r) => r.severity === 'blocked').length;
   const pendingCount = results.filter((r) => r.severity === 'pending').length;
@@ -480,13 +478,13 @@ export default function DiagnosisScreen() {
     const resolved = results.filter((r) => r.severity === 'resolved');
 
     const lines = [
-      lang === 'hi' ? `📋 ITC जाँच रिपोर्ट — ${period}` : `📋 ITC Diagnosis Report — ${period}`,
+      tr(lang, `📋 ITC जाँच रिपोर्ट — ${period}`, `📋 ITC Diagnosis Report — ${period}`, `📋 ITC तपासणी अहवाल — ${period}`),
       '',
-      `${formatRupee(summary.totalBlocked)} ${lang === 'hi' ? 'ITC अटकी है' : 'ITC blocked'}`,
+      `${formatRupee(summary.totalBlocked)} ${tr(lang, 'ITC अटकी है', 'ITC blocked', 'ITC अडकले आहे')}`,
       summary.totalPending > 0
-        ? `${formatRupee(summary.totalPending)} ${lang === 'hi' ? 'follow-up में' : 'needs follow-up'}`
+        ? `${formatRupee(summary.totalPending)} ${tr(lang, 'follow-up में', 'needs follow-up', 'follow-up आवश्यक')}`
         : '',
-      `${summary.issueCount} ${lang === 'hi' ? 'समस्याएं' : 'issues'} · ${summary.resolvedCount} ${lang === 'hi' ? 'सही match' : 'matched'}`,
+      `${summary.issueCount} ${tr(lang, 'समस्याएं', 'issues', 'समस्या')} · ${summary.resolvedCount} ${tr(lang, 'सही match', 'matched', 'बरोबर जुळले')}`,
       '',
     ].filter((l) => l !== undefined);
     for (const r of [...blocked, ...pending]) {
@@ -494,7 +492,7 @@ export default function DiagnosisScreen() {
     }
     if (resolved.length > 0) {
       lines.push('');
-      lines.push(`✅ ${resolved.length} ${lang === 'hi' ? 'invoices सही match हुईं' : 'invoices matched'} (${formatRupee(summary.totalResolved)})`);
+      lines.push(`✅ ${resolved.length} ${tr(lang, 'invoices सही match हुईं', 'invoices matched', 'invoices बरोबर जुळले')} (${formatRupee(summary.totalResolved)})`);
     }
     lines.push('', '— CA in Your Pocket');
     const text = lines.join('\n');
@@ -552,22 +550,22 @@ export default function DiagnosisScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
             <TouchableOpacity onPress={() => setFilter('all')} style={[styles.filterTab, filter === 'all' && styles.filterTabActive]}>
               <Text style={[styles.filterTabText, filter === 'all' && styles.filterTabTextActive]}>
-                {lang === 'hi' ? 'सभी' : 'All'} {results.length}
+                {tr(lang, 'सभी', 'All', 'सर्व')} {results.length}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setFilter('blocked')} style={[styles.filterTab, filter === 'blocked' && { backgroundColor: colors.severity.blockedBg, borderColor: colors.severity.blocked }]}>
               <Text style={[styles.filterTabText, filter === 'blocked' && { color: colors.severity.blocked }]}>
-                {lang === 'hi' ? 'अस्वीकार' : 'Reject'} {blockedCount}
+                {tr(lang, 'अस्वीकार', 'Reject', 'नाकारा')} {blockedCount}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setFilter('pending')} style={[styles.filterTab, filter === 'pending' && { backgroundColor: colors.severity.pendingBg, borderColor: colors.severity.pending }]}>
               <Text style={[styles.filterTabText, filter === 'pending' && { color: colors.severity.pending }]}>
-                {lang === 'hi' ? 'होल्ड' : 'Hold'} {pendingCount}
+                {tr(lang, 'होल्ड', 'Hold', 'होल्ड')} {pendingCount}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setFilter('resolved')} style={[styles.filterTab, filter === 'resolved' && { backgroundColor: colors.severity.resolvedBg, borderColor: colors.severity.resolved }]}>
               <Text style={[styles.filterTabText, filter === 'resolved' && { color: colors.severity.resolved }]}>
-                {lang === 'hi' ? 'स्वीकार' : 'Accept'} {summary.resolvedCount}
+                {tr(lang, 'स्वीकार', 'Accept', 'स्वीकारा')} {summary.resolvedCount}
               </Text>
             </TouchableOpacity>
           </ScrollView>
@@ -600,7 +598,7 @@ export default function DiagnosisScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.aiButtonTitle}>{t.aiInsights.openButton}</Text>
               <Text style={styles.aiButtonSub}>
-                {lang === 'hi' ? 'सलाह + टैक्स बचत रणनीतियाँ' : 'Advisory + tax-saving strategies'}
+                {tr(lang, 'सलाह + टैक्स बचत रणनीतियाँ', 'Advisory + tax-saving strategies', 'सल्ला + कर बचतीचे उपाय')}
               </Text>
             </View>
             <ChevronRight size={20} color={colors.inkMuted} />
@@ -616,10 +614,10 @@ export default function DiagnosisScreen() {
           <ShieldAlert size={18} color={colors.primary} />
           <View style={{ flex: 1 }}>
             <Text style={styles.imsGuideTitle}>
-              {lang === 'hi' ? 'IMS Portal पर action कैसे लें?' : 'How to take action on IMS Portal?'}
+              {tr(lang, 'IMS Portal पर action कैसे लें?', 'How to take action on IMS Portal?', 'IMS Portal वर action कसा घ्यायचा?')}
             </Text>
             <Text style={styles.imsGuideSub}>
-              {lang === 'hi' ? '5-step guide — Accept, Reject, Hold' : '5-step guide — Accept, Reject, Hold'}
+              {tr(lang, '5-step guide — Accept, Reject, Hold', '5-step guide — Accept, Reject, Hold', '5-step guide — Accept, Reject, Hold')}
             </Text>
           </View>
           <ChevronRight size={18} color={colors.inkMuted} />
@@ -658,7 +656,7 @@ export default function DiagnosisScreen() {
         {filteredResults.length === 0 ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyCardText}>
-              {lang === 'hi' ? 'इस फ़िल्टर में कोई इनवॉइस नहीं' : 'No invoices in this filter'}
+              {tr(lang, 'इस फ़िल्टर में कोई इनवॉइस नहीं', 'No invoices in this filter', 'या फिल्टरमध्ये एकही invoice नाही')}
             </Text>
           </View>
         ) : filteredResults.map((result, idx) => (
@@ -669,23 +667,23 @@ export default function DiagnosisScreen() {
 
         <TouchableOpacity style={styles.newCheckButton} onPress={handleNewCheck} activeOpacity={0.8}>
           <RotateCcw size={16} color={colors.primary} />
-          <Text style={styles.newCheckText}>{lang === 'hi' ? 'नई जाँच करें' : 'New Check'}</Text>
+          <Text style={styles.newCheckText}>{tr(lang, 'नई जाँच करें', 'New Check', 'नवीन तपासणी')}</Text>
         </TouchableOpacity>
 
         {/* ITC summary + filing CTA — inline, not sticky */}
         <View style={styles.inlineSummary}>
           <View style={styles.inlineSummaryRow}>
             <View style={[styles.inlineSummaryBox, { backgroundColor: colors.severity.resolvedBg }]}>
-              <Text style={[styles.inlineSummaryLabel, { color: colors.severity.resolved }]}>{lang === 'hi' ? 'सुरक्षित' : 'Safe'}</Text>
+              <Text style={[styles.inlineSummaryLabel, { color: colors.severity.resolved }]}>{tr(lang, 'सुरक्षित', 'Safe', 'सुरक्षित')}</Text>
               <Text style={[styles.inlineSummaryValue, { color: colors.severity.resolved }]}>{formatRupee(summary.totalResolved)}</Text>
             </View>
             <View style={[styles.inlineSummaryBox, { backgroundColor: colors.severity.blockedBg }]}>
-              <Text style={[styles.inlineSummaryLabel, { color: colors.severity.blocked }]}>{lang === 'hi' ? 'जोखिम' : 'At risk'}</Text>
+              <Text style={[styles.inlineSummaryLabel, { color: colors.severity.blocked }]}>{tr(lang, 'जोखिम', 'At risk', 'धोका')}</Text>
               <Text style={[styles.inlineSummaryValue, { color: colors.severity.blocked }]}>{formatRupee(summary.totalBlocked + summary.totalPending)}</Text>
             </View>
           </View>
           <GradientButton
-            label={lang === 'hi' ? 'GST फाइलिंग के लिए आगे बढ़ें' : 'Proceed to GST Filing'}
+            label={tr(lang, 'GST फाइलिंग के लिए आगे बढ़ें', 'Proceed to GST Filing', 'GST filing कडे पुढे चला')}
             onPress={() => Linking.openURL('https://gst.gov.in')}
             style={{ width: '100%' }}
           />
@@ -711,15 +709,15 @@ export default function DiagnosisScreen() {
           <View style={styles.sheet}>
             <View style={styles.sheetHandle} />
             <Text style={styles.sheetTitle}>
-              {lang === 'hi' ? 'रिपोर्ट एक्सपोर्ट करें' : 'Export report'}
+              {tr(lang, 'रिपोर्ट एक्सपोर्ट करें', 'Export report', 'अहवाल export करा')}
             </Text>
 
             <TouchableOpacity style={styles.sheetRow} activeOpacity={0.7} onPress={() => runExport(handleShare)}>
               <View style={styles.sheetIcon}><Share2 size={20} color={colors.primary} /></View>
               <Text style={styles.sheetRowText}>
                 {Platform.OS === 'web'
-                  ? (lang === 'hi' ? 'टेक्स्ट कॉपी करें' : 'Copy report text')
-                  : (lang === 'hi' ? 'टेक्स्ट शेयर करें' : 'Share as text')}
+                  ? (tr(lang, 'टेक्स्ट कॉपी करें', 'Copy report text', 'मजकूर कॉपी करा'))
+                  : (tr(lang, 'टेक्स्ट शेयर करें', 'Share as text', 'मजकूर शेअर करा'))}
               </Text>
             </TouchableOpacity>
 
@@ -727,8 +725,8 @@ export default function DiagnosisScreen() {
               <View style={styles.sheetIcon}><Download size={20} color={colors.primary} /></View>
               <Text style={styles.sheetRowText}>
                 {Platform.OS === 'web'
-                  ? (lang === 'hi' ? 'CSV डाउनलोड करें' : 'Download CSV')
-                  : (lang === 'hi' ? 'CSV एक्सपोर्ट करें' : 'Export CSV')}
+                  ? (tr(lang, 'CSV डाउनलोड करें', 'Download CSV', 'CSV डाउनलोड करा'))
+                  : (tr(lang, 'CSV एक्सपोर्ट करें', 'Export CSV', 'CSV export करा'))}
               </Text>
             </TouchableOpacity>
 
@@ -736,13 +734,13 @@ export default function DiagnosisScreen() {
               <View style={styles.sheetIcon}><FileText size={20} color={colors.primary} /></View>
               <Text style={styles.sheetRowText}>
                 {Platform.OS === 'web'
-                  ? (lang === 'hi' ? 'PDF के रूप में सेव करें' : 'Save as PDF')
-                  : (lang === 'hi' ? 'PDF एक्सपोर्ट करें' : 'Export PDF')}
+                  ? (tr(lang, 'PDF के रूप में सेव करें', 'Save as PDF', 'PDF म्हणून सेव्ह करा'))
+                  : (tr(lang, 'PDF एक्सपोर्ट करें', 'Export PDF', 'PDF export करा'))}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.sheetCancel} activeOpacity={0.7} onPress={() => setExportVisible(false)}>
-              <Text style={styles.sheetCancelText}>{lang === 'hi' ? 'रद्द करें' : 'Cancel'}</Text>
+              <Text style={styles.sheetCancelText}>{tr(lang, 'रद्द करें', 'Cancel', 'रद्द करा')}</Text>
             </TouchableOpacity>
           </View>
         </View>

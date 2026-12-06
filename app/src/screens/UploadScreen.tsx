@@ -43,6 +43,7 @@ import { useSession } from '../data/contexts/session-context';
 import { parseGstr2bCsv } from '../data/parse-gstr2b-csv';
 import { RootStackParamList } from '../navigation/types';
 import GradientButton from '../components/GradientButton';
+import { tr } from '../i18n/tr';
 
 function formatRupee(n: number) {
   return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -75,10 +76,10 @@ export default function UploadScreen() {
     !f.uri.startsWith('demo://');
 
   const missingHint = !hasGstr2b && !hasInvoices
-    ? (lang === 'hi' ? 'Step 1 और Step 2 दोनों पूरे करें' : 'Complete both Step 1 and Step 2')
+    ? (tr(lang, 'Step 1 और Step 2 दोनों पूरे करें', 'Complete both Step 1 and Step 2', 'Step 1 आणि Step 2 दोन्ही पूर्ण करा'))
     : !hasGstr2b
-      ? (lang === 'hi' ? 'पहले GSTR-2B फ़ाइल अपलोड करें (Step 1)' : 'Upload your GSTR-2B file first (Step 1)')
-      : (lang === 'hi' ? 'कम से कम एक invoice जोड़ें (Step 2)' : 'Add at least one invoice (Step 2)');
+      ? (tr(lang, 'पहले GSTR-2B फ़ाइल अपलोड करें (Step 1)', 'Upload your GSTR-2B file first (Step 1)', 'आधी GSTR-2B फाइल अपलोड करा (Step 1)'))
+      : (tr(lang, 'कम से कम एक invoice जोड़ें (Step 2)', 'Add at least one invoice (Step 2)', 'किमान एक invoice जोडा (Step 2)'));
 
   const pickGstr2b = async () => {
     try {
@@ -97,10 +98,8 @@ export default function UploadScreen() {
       const entries = csvText ? parseGstr2bCsv(csvText) : [];
       if (entries.length === 0) {
         notify(
-          lang === 'hi' ? 'फ़ाइल पढ़ी नहीं गई' : 'Could not read entries',
-          lang === 'hi'
-            ? 'CSV में कोई entry नहीं मिली। सही GSTR-2B CSV चुनें।'
-            : 'No entries found. Please pick a valid GSTR-2B CSV.',
+          tr(lang, 'फ़ाइल पढ़ी नहीं गई', 'Could not read entries', 'फाइल वाचता आली नाही'),
+          tr(lang, 'CSV में कोई entry नहीं मिली। सही GSTR-2B CSV चुनें।', 'No entries found. Please pick a valid GSTR-2B CSV.', 'CSV मध्ये एकही entry सापडली नाही. योग्य GSTR-2B CSV निवडा.'),
         );
         return;
       }
@@ -138,8 +137,8 @@ export default function UploadScreen() {
   };
 
   const greeting = profile?.shopName
-    ? (lang === 'hi' ? `नमस्ते, ${profile.shopName}` : `Hello, ${profile.shopName}`)
-    : (lang === 'hi' ? 'नमस्ते' : 'Hello');
+    ? (tr(lang, `नमस्ते, ${profile.shopName}`, `Hello, ${profile.shopName}`, `नमस्कार, ${profile.shopName}`))
+    : (tr(lang, 'नमस्ते', 'Hello', 'नमस्कार'));
 
   const lastRun = session.history[0];
   const totalChecks = session.history.length;
@@ -167,9 +166,7 @@ export default function UploadScreen() {
                 </View>
               </View>
               <Text style={styles.heroSub}>
-                {lang === 'hi'
-                  ? 'GST फाइलिंग से पहले अपने इनवॉइस जांचें।'
-                  : "Let's check your invoices before filing GST."}
+                {tr(lang, 'GST फाइलिंग से पहले अपने इनवॉइस जांचें।', "Let's check your invoices before filing GST.", 'GST filing आधी तुमचे invoices तपासूया.')}
               </Text>
             </View>
 
@@ -192,19 +189,15 @@ export default function UploadScreen() {
                       {daysLeft}
                     </Text>
                     <Text style={styles.deadlineDaysLabel}>
-                      {lang === 'hi' ? 'दिन' : 'days'}
+                      {tr(lang, 'दिन', 'days', 'दिवस')}
                     </Text>
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.deadlineTitle}>
-                      {lang === 'hi'
-                        ? `GSTR-3B deadline: ${deadlineLabel}`
-                        : `GSTR-3B due: ${deadlineLabel}`}
+                      {tr(lang, `GSTR-3B deadline: ${deadlineLabel}`, `GSTR-3B due: ${deadlineLabel}`, `GSTR-3B मुदत: ${deadlineLabel}`)}
                     </Text>
                     <Text style={styles.deadlineSub}>
-                      {lang === 'hi'
-                        ? 'IMS actions इससे पहले पूरे करें'
-                        : 'Complete IMS actions before this date'}
+                      {tr(lang, 'IMS actions इससे पहले पूरे करें', 'Complete IMS actions before this date', 'या तारखेपूर्वी IMS actions पूर्ण करा')}
                     </Text>
                   </View>
                 </View>
@@ -218,10 +211,10 @@ export default function UploadScreen() {
                   <TrendingUp size={16} color={colors.severity.resolved} strokeWidth={2.5} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.itcNudgeLabel}>{lang === 'hi' ? 'पिछले महीने' : 'Last month'}</Text>
+                  <Text style={styles.itcNudgeLabel}>{tr(lang, 'पिछले महीने', 'Last month', 'मागील महिना')}</Text>
                   <Text style={styles.itcNudgeValue}>
                     {formatRupee(totalSaved)}{' '}
-                    <Text style={styles.itcNudgeValueSub}>{lang === 'hi' ? 'गलतियों से बचाया गया ITC' : 'ITC saved from errors'}</Text>
+                    <Text style={styles.itcNudgeValueSub}>{tr(lang, 'गलतियों से बचाया गया ITC', 'ITC saved from errors', 'चुकांपासून वाचवलेले ITC')}</Text>
                   </Text>
                 </View>
               </View>
@@ -234,17 +227,17 @@ export default function UploadScreen() {
                   {[
                     {
                       num: '1',
-                      text: lang === 'hi' ? 'GSTR-2B CSV अपलोड करें' : 'Upload your GSTR-2B CSV',
+                      text: tr(lang, 'GSTR-2B CSV अपलोड करें', 'Upload your GSTR-2B CSV', 'GSTR-2B CSV अपलोड करा'),
                       icon: <FileSpreadsheet size={14} color={colors.primary} />,
                     },
                     {
                       num: '2',
-                      text: lang === 'hi' ? 'Invoices जोड़ें (photo/file)' : 'Add invoices (photo/file)',
+                      text: tr(lang, 'Invoices जोड़ें (photo/file)', 'Add invoices (photo/file)', 'Invoices जोडा (photo/file)'),
                       icon: <Camera size={14} color={colors.severity.pending} />,
                     },
                     {
                       num: '3',
-                      text: lang === 'hi' ? 'ITC कितनी अटकी, तुरंत पता' : 'Instantly see blocked ITC',
+                      text: tr(lang, 'ITC कितनी अटकी, तुरंत पता', 'Instantly see blocked ITC', 'किती ITC अडकले, लगेच कळेल'),
                       icon: <Zap size={14} color={colors.severity.resolved} />,
                     },
                   ].map((step) => (
@@ -265,10 +258,10 @@ export default function UploadScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.demoButtonTitle}>
-                    {lang === 'hi' ? 'Demo data से देखें' : 'Try with demo data'}
+                    {tr(lang, 'Demo data से देखें', 'Try with demo data', 'Demo data वापरून पाहा')}
                   </Text>
                   <Text style={styles.demoButtonSub}>
-                    {lang === 'hi' ? '8 invoices · तुरंत results' : '8 invoices · instant results'}
+                    {tr(lang, '8 invoices · तुरंत results', '8 invoices · instant results', '8 invoices · लगेच निकाल')}
                   </Text>
                 </View>
                 <ArrowRight size={16} color={colors.inkMuted} />
@@ -302,7 +295,7 @@ export default function UploadScreen() {
                   {hasGstr2b ? <CheckCircle size={14} color="#FFF" /> : <Text style={[styles.progressDotNum, hasGstr2b ? { color: '#FFF' } : {}]}>1</Text>}
                 </View>
                 <Text style={[styles.progressLabel, hasGstr2b ? styles.progressLabelDone : styles.progressLabelActive]}>
-                  {lang === 'hi' ? 'GSTR-2B' : 'GSTR-2B'}
+                  {tr(lang, 'GSTR-2B', 'GSTR-2B', 'GSTR-2B')}
                 </Text>
               </View>
               <View style={styles.progressTrack}>
@@ -313,7 +306,7 @@ export default function UploadScreen() {
                   {hasInvoices ? <CheckCircle size={14} color="#FFF" /> : <Text style={[styles.progressDotNum, (!hasInvoices && !hasGstr2b) ? { color: colors.inkMuted } : {}]}>2</Text>}
                 </View>
                 <Text style={[styles.progressLabel, hasInvoices ? styles.progressLabelDone : hasGstr2b ? styles.progressLabelActive : styles.progressLabelMuted]}>
-                  {lang === 'hi' ? 'इनवॉइस' : 'Invoices'}
+                  {tr(lang, 'इनवॉइस', 'Invoices', 'Invoices')}
                 </Text>
               </View>
             </View>
@@ -326,10 +319,10 @@ export default function UploadScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.stepTitleInner, hasGstr2b && {color: colors.severity.resolved}]}>
-                    {lang === 'hi' ? 'अपना GSTR-2B अपलोड करें' : 'Upload your GSTR-2B'}
+                    {tr(lang, 'अपना GSTR-2B अपलोड करें', 'Upload your GSTR-2B', 'तुमचा GSTR-2B अपलोड करा')}
                   </Text>
                   <Text style={styles.stepSubInner}>
-                    {lang === 'hi' ? 'GST पोर्टल से CSV या Excel फ़ाइल' : 'CSV or Excel from the GST portal'}
+                    {tr(lang, 'GST पोर्टल से CSV या Excel फ़ाइल', 'CSV or Excel from the GST portal', 'GST पोर्टलवरून CSV किंवा Excel फाइल')}
                   </Text>
                 </View>
               </View>
@@ -342,7 +335,7 @@ export default function UploadScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.fileAcceptedName} numberOfLines={1}>{session.gstr2bFile.name}</Text>
                   <Text style={styles.fileAcceptedDetail}>
-                    {session.gstr2bEntries.length} {lang === 'hi' ? 'entries मिलीं' : 'entries found'}
+                    {session.gstr2bEntries.length} {tr(lang, 'entries मिलीं', 'entries found', 'entries सापडल्या')}
                   </Text>
                 </View>
                 <TouchableOpacity onPress={() => session.reset()} hitSlop={8} style={styles.removeBtn}>
@@ -353,7 +346,7 @@ export default function UploadScreen() {
               <TouchableOpacity style={styles.uploadZone} activeOpacity={0.8} onPress={pickGstr2b}>
                 <View style={{ alignItems: 'center' }}>
                   <FileSpreadsheet size={24} color={colors.inkMuted} style={{ marginBottom: 8 }} />
-                  <Text style={styles.zoneHint}>{lang === 'hi' ? 'यहाँ टैप करके अपलोड करें' : 'Tap to upload CSV'}</Text>
+                  <Text style={styles.zoneHint}>{tr(lang, 'यहाँ टैप करके अपलोड करें', 'Tap to upload CSV', 'इथे टॅप करून अपलोड करा')}</Text>
                 </View>
               </TouchableOpacity>
             )}
@@ -367,10 +360,10 @@ export default function UploadScreen() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.stepTitleInner, hasInvoices && {color: colors.severity.resolved}]}>
-                    {lang === 'hi' ? 'इनवॉइस फोटो या PDF जोड़ें' : 'Add invoice photos or PDFs'}
+                    {tr(lang, 'इनवॉइस फोटो या PDF जोड़ें', 'Add invoice photos or PDFs', 'Invoice फोटो किंवा PDF जोडा')}
                   </Text>
                   <Text style={styles.stepSubInner}>
-                    {lang === 'hi' ? 'एक साथ कई फ़ाइलें अपलोड करें' : 'Upload multiple files at once'}
+                    {tr(lang, 'एक साथ कई फ़ाइलें अपलोड करें', 'Upload multiple files at once', 'एकाच वेळी अनेक फाइल्स अपलोड करा')}
                   </Text>
                 </View>
               </View>
@@ -378,13 +371,13 @@ export default function UploadScreen() {
             <TouchableOpacity style={styles.uploadZone} activeOpacity={0.8} onPress={pickInvoices}>
               <View style={{ alignItems: 'center' }}>
                 <FolderOpen size={24} color={colors.inkMuted} style={{ marginBottom: 8 }} />
-                <Text style={styles.zoneHint}>{lang === 'hi' ? 'यहाँ टैप करके अपलोड करें' : 'Tap to upload PDFs or Images'}</Text>
+                <Text style={styles.zoneHint}>{tr(lang, 'यहाँ टैप करके अपलोड करें', 'Tap to upload PDFs or Images', 'इथे टॅप करून अपलोड करा')}</Text>
               </View>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.scanBtn} activeOpacity={0.8} onPress={() => navigation.navigate('Camera')}>
               <Camera size={18} color={colors.ink} />
-              <Text style={styles.scanBtnText}>{lang === 'hi' ? 'कैमरे से स्कैन करें' : 'Scan with camera'}</Text>
+              <Text style={styles.scanBtnText}>{tr(lang, 'कैमरे से स्कैन करें', 'Scan with camera', 'कॅमेऱ्याने स्कॅन करा')}</Text>
             </TouchableOpacity>
 
             {/* Uploaded invoices preview */}
@@ -401,14 +394,14 @@ export default function UploadScreen() {
                     </View>
                     <Text style={styles.previewTitle}>
                       {session.invoiceFiles.length}{' '}
-                      {lang === 'hi' ? 'invoices जोड़ी गईं' : 'invoices added'}
+                      {tr(lang, 'invoices जोड़ी गईं', 'invoices added', 'invoices जोडले')}
                     </Text>
                   </View>
                   <View style={styles.previewToggle}>
                     <Text style={styles.previewToggleText}>
                       {showImages
-                        ? (lang === 'hi' ? 'छुपाएं' : 'Hide')
-                        : (lang === 'hi' ? 'देखें' : 'View')}
+                        ? (tr(lang, 'छुपाएं', 'Hide', 'लपवा'))
+                        : (tr(lang, 'देखें', 'View', 'पाहा'))}
                     </Text>
                     {showImages ? (
                       <ChevronUp size={16} color={colors.primary} />

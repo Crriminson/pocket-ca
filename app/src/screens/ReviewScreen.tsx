@@ -11,6 +11,7 @@ import { useSession } from '../data/contexts/session-context';
 import { RootStackParamList } from '../navigation/types';
 import GradientButton from '../components/GradientButton';
 import GradientHeader from '../components/GradientHeader';
+import { tr } from '../i18n/tr';
 
 function InvoiceFileCard({ name, uri, mimeType }: { name: string; uri: string; mimeType?: string }) {
   const { t } = useI18n();
@@ -47,7 +48,7 @@ export default function ReviewScreen() {
     <View style={styles.root}>
       <GradientHeader
         title={t.review.title}
-        subtitle={lang === 'hi' ? 'पक्का करें और जाँच शुरू करें' : 'Confirm and start checking'}
+        subtitle={tr(lang, 'पक्का करें और जाँच शुरू करें', 'Confirm and start checking', 'खात्री करा आणि तपासणी सुरू करा')}
         onBack={() => navigation.goBack()}
       />
 
@@ -71,7 +72,7 @@ export default function ReviewScreen() {
 
         {/* Invoice files */}
         <Text style={styles.sectionLabel}>
-          {session.invoiceFiles.length} {lang === 'hi' ? 'invoices' : 'invoices'}
+          {session.invoiceFiles.length} {tr(lang, 'invoices', 'invoices', 'invoices')}
         </Text>
         {session.invoiceFiles.map((file) => (
           <InvoiceFileCard key={file.uri} name={file.name} uri={file.uri} mimeType={file.mimeType} />
@@ -81,7 +82,7 @@ export default function ReviewScreen() {
           <View style={styles.emptyInvoices}>
             <AlertTriangle size={20} color={colors.severity.pending} />
             <Text style={styles.emptyInvoicesText}>
-              {lang === 'hi' ? 'कोई invoice नहीं' : 'No invoice files uploaded'}
+              {tr(lang, 'कोई invoice नहीं', 'No invoice files uploaded', 'एकही invoice नाही')}
             </Text>
           </View>
         )}

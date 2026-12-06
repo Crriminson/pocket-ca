@@ -22,6 +22,7 @@ import { RootStackParamList } from '../navigation/types';
 import { sendWhatsApp } from '../utils/share';
 import { useProfile } from '../data/contexts/profile-context';
 import { localizedReason } from '../data/localize-result';
+import { tr } from '../i18n/tr';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -40,9 +41,9 @@ function severityBg(s: Severity) {
 }
 
 function severityLabel(s: Severity, lang: 'hi' | 'en' | 'mr') {
-  return s === 'blocked' ? (lang === 'hi' ? 'अस्वीकार' : 'Reject')
-    : s === 'pending' ? (lang === 'hi' ? 'होल्ड' : 'Hold')
-    : (lang === 'hi' ? 'स्वीकार' : 'Accept');
+  return s === 'blocked' ? (tr(lang, 'अस्वीकार', 'Reject', 'नाकारा'))
+    : s === 'pending' ? (tr(lang, 'होल्ड', 'Hold', 'होल्ड'))
+    : (tr(lang, 'स्वीकार', 'Accept', 'स्वीकारा'));
 }
 
 export default function InvoiceDetailScreen() {
@@ -85,6 +86,7 @@ export default function InvoiceDetailScreen() {
     {
       label: 'GSTIN',
       labelHi: 'GSTIN',
+      labelMr: 'GSTIN',
       invoiceValue: invoice.supplierGstin,
       gstr2bValue: entry?.gstin ?? null,
       mismatch: entry ? invoice.supplierGstin !== entry.gstin : false,
@@ -92,6 +94,7 @@ export default function InvoiceDetailScreen() {
     {
       label: 'Taxable Value',
       labelHi: 'कर योग्य मूल्य',
+      labelMr: 'करपात्र मूल्य',
       invoiceValue: formatRupee(invoice.taxableValue),
       gstr2bValue: entry ? formatRupee(entry.taxableValue) : null,
       mismatch: entry ? invoice.taxableValue !== entry.taxableValue : false,
@@ -99,6 +102,7 @@ export default function InvoiceDetailScreen() {
     {
       label: 'Tax Amount',
       labelHi: 'कर राशि',
+      labelMr: 'कर रक्कम',
       invoiceValue: formatRupee(invTax),
       gstr2bValue: entry ? formatRupee(entryTax) : null,
       mismatch: entry ? invTax !== entryTax : false,
@@ -106,6 +110,7 @@ export default function InvoiceDetailScreen() {
     {
       label: 'Invoice Date',
       labelHi: 'तारीख',
+      labelMr: 'तारीख',
       invoiceValue: invoice.invoiceDate,
       gstr2bValue: entry?.invoiceDate ?? null,
       mismatch: entry ? invoice.invoiceDate !== entry.invoiceDate : false,
@@ -141,34 +146,34 @@ export default function InvoiceDetailScreen() {
         {/* Amount summary */}
         <View style={styles.amountRow}>
           <View style={styles.amountBox}>
-            <Text style={styles.amountBoxLabel}>{lang === 'hi' ? 'इनवॉइस राशि' : 'Invoice Amount'}</Text>
+            <Text style={styles.amountBoxLabel}>{tr(lang, 'इनवॉइस राशि', 'Invoice Amount', 'Invoice रक्कम')}</Text>
             <Text style={styles.amountBoxValue}>{formatRupee(invoice.invoiceValue)}</Text>
           </View>
           <View style={[styles.amountBox, { backgroundColor: bg, borderColor: accent }]}>
-            <Text style={[styles.amountBoxLabel, { color: accent }]}>{lang === 'hi' ? 'ITC राशि' : 'ITC Amount'}</Text>
+            <Text style={[styles.amountBoxLabel, { color: accent }]}>{tr(lang, 'ITC राशि', 'ITC Amount', 'ITC रक्कम')}</Text>
             <Text style={[styles.amountBoxValue, { color: accent }]}>{formatRupee(result.amount)}</Text>
           </View>
         </View>
 
         {/* Compare block */}
         <View style={styles.sectionHeaderRow}>
-          <Text style={styles.sectionHeading}>{lang === 'hi' ? 'इनवॉइस vs GSTR-2B' : 'Invoice vs GSTR-2B'}</Text>
+          <Text style={styles.sectionHeading}>{tr(lang, 'इनवॉइस vs GSTR-2B', 'Invoice vs GSTR-2B', 'Invoice vs GSTR-2B')}</Text>
           {hasMismatch && (
             <View style={styles.mismatchBadge}>
-              <Text style={styles.mismatchBadgeText}>{lang === 'hi' ? 'मिसमैच' : 'Mismatch found'}</Text>
+              <Text style={styles.mismatchBadgeText}>{tr(lang, 'मिसमैच', 'Mismatch found', 'तफावत आढळली')}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.compareTable}>
           <View style={styles.compareTableHeader}>
-            <Text style={[styles.compareColName, { flex: 1 }]}>{lang === 'hi' ? 'फ़ील्ड' : 'Field'}</Text>
-            <Text style={[styles.compareColName, { flex: 1, textAlign: 'center' }]}>{lang === 'hi' ? 'आपका इनवॉइस' : 'Your Invoice'}</Text>
+            <Text style={[styles.compareColName, { flex: 1 }]}>{tr(lang, 'फ़ील्ड', 'Field', 'तपशील')}</Text>
+            <Text style={[styles.compareColName, { flex: 1, textAlign: 'center' }]}>{tr(lang, 'आपका इनवॉइस', 'Your Invoice', 'तुमचे invoice')}</Text>
             <Text style={[styles.compareColName, { flex: 1, textAlign: 'center' }]}>GSTR-2B</Text>
           </View>
           {fields.map((f, idx) => (
             <View key={f.label} style={[styles.compareTableRow, idx < fields.length - 1 && styles.compareTableRowBorder, f.mismatch && styles.compareTableRowMismatch]}>
-              <Text style={[styles.compareTableCell, { flex: 1, color: colors.inkMuted }]}>{lang === 'hi' ? f.labelHi : f.label}</Text>
+              <Text style={[styles.compareTableCell, { flex: 1, color: colors.inkMuted }]}>{tr(lang, f.labelHi, f.label, f.labelMr ?? f.labelHi)}</Text>
               <Text style={[styles.compareTableCell, { flex: 1, textAlign: 'center' }, f.mismatch && styles.compareTableCellMismatch]}>{f.invoiceValue}</Text>
               <Text style={[styles.compareTableCell, { flex: 1, textAlign: 'center', color: f.mismatch ? colors.severity.blocked : colors.inkMuted }]}>{f.gstr2bValue ?? '—'}</Text>
             </View>
@@ -176,12 +181,12 @@ export default function InvoiceDetailScreen() {
         </View>
         {hasMismatch && (
           <Text style={styles.mismatchHint}>
-            {lang === 'hi' ? '* रेखांकित मान GSTR-2B से मेल नहीं खाते' : '* Underlined values do not match GSTR-2B'}
+            {tr(lang, '* रेखांकित मान GSTR-2B से मेल नहीं खाते', '* Underlined values do not match GSTR-2B', '* अधोरेखित मूल्ये GSTR-2B शी जुळत नाहीत')}
           </Text>
         )}
 
         {/* Scanned invoice thumbnail */}
-        <Text style={[styles.sectionHeading, { marginTop: spacing.xl }]}>{lang === 'hi' ? 'स्कैन की गई इनवॉइस' : 'Scanned Invoice'}</Text>
+        <Text style={[styles.sectionHeading, { marginTop: spacing.xl }]}>{tr(lang, 'स्कैन की गई इनवॉइस', 'Scanned Invoice', 'स्कॅन केलेले invoice')}</Text>
         <TouchableOpacity style={styles.thumbCard} activeOpacity={0.8} onPress={() => setShowImageFull(true)}>
           <View style={styles.thumbIconWrap}>
             <FileText size={24} color={colors.inkMuted} />
@@ -202,21 +207,21 @@ export default function InvoiceDetailScreen() {
       <View style={styles.bottomControls}>
         <View style={styles.segmentedControl}>
           <TouchableOpacity style={[styles.segmentBtn, status === 'resolved' ? {backgroundColor: colors.severity.resolvedBg} : {}]} onPress={() => setOverrideStatus('resolved')}>
-            <Text style={[styles.segmentBtnText, status === 'resolved' ? {color: colors.severity.resolved} : {}]}>{lang === 'hi' ? 'स्वीकार' : 'Accept'}</Text>
+            <Text style={[styles.segmentBtnText, status === 'resolved' ? {color: colors.severity.resolved} : {}]}>{tr(lang, 'स्वीकार', 'Accept', 'स्वीकारा')}</Text>
           </TouchableOpacity>
           <View style={styles.segmentDivider} />
           <TouchableOpacity style={[styles.segmentBtn, status === 'pending' ? {backgroundColor: colors.severity.pendingBg} : {}]} onPress={() => setOverrideStatus('pending')}>
-            <Text style={[styles.segmentBtnText, status === 'pending' ? {color: colors.severity.pending} : {}]}>{lang === 'hi' ? 'होल्ड' : 'Hold'}</Text>
+            <Text style={[styles.segmentBtnText, status === 'pending' ? {color: colors.severity.pending} : {}]}>{tr(lang, 'होल्ड', 'Hold', 'होल्ड')}</Text>
           </TouchableOpacity>
           <View style={styles.segmentDivider} />
           <TouchableOpacity style={[styles.segmentBtn, status === 'blocked' ? {backgroundColor: colors.severity.blockedBg} : {}]} onPress={() => setOverrideStatus('blocked')}>
-            <Text style={[styles.segmentBtnText, status === 'blocked' ? {color: colors.severity.blocked} : {}]}>{lang === 'hi' ? 'अस्वीकार' : 'Reject'}</Text>
+            <Text style={[styles.segmentBtnText, status === 'blocked' ? {color: colors.severity.blocked} : {}]}>{tr(lang, 'अस्वीकार', 'Reject', 'नाकारा')}</Text>
           </TouchableOpacity>
         </View>
 
         <TouchableOpacity style={styles.askCaBtn} onPress={() => (navigation as any).navigate('AskCa')}>
           <MessageCircle size={16} color={colors.ink} />
-          <Text style={styles.askCaBtnText}>{lang === 'hi' ? 'इस बारे में CA से पूछें' : 'Ask your CA about this'}</Text>
+          <Text style={styles.askCaBtnText}>{tr(lang, 'इस बारे में CA से पूछें', 'Ask your CA about this', 'याबद्दल CA ला विचारा')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -236,7 +241,7 @@ export default function InvoiceDetailScreen() {
             <Text style={styles.modalTitle}>{invoice.invoiceNumber}</Text>
             <Text style={styles.modalSub}>{invoice.supplierName} · {invoice.invoiceDate}</Text>
             <TouchableOpacity style={styles.modalBtn} onPress={() => setShowImageFull(false)}>
-              <Text style={styles.modalBtnText}>{lang === 'hi' ? 'बंद करें' : 'Close'}</Text>
+              <Text style={styles.modalBtnText}>{tr(lang, 'बंद करें', 'Close', 'बंद करा')}</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>

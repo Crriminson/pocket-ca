@@ -7,6 +7,7 @@ import { colors, typography, spacing, radii, elevation } from '../theme/tokens';
 import { useI18n } from '../i18n/context';
 import { getEarlyWarningList, EarlyWarningSupplier } from '../api/ai';
 import GradientHeader from '../components/GradientHeader';
+import { tr } from '../i18n/tr';
 
 export default function EarlyWarningScreen() {
   const { lang } = useI18n();
@@ -38,7 +39,7 @@ export default function EarlyWarningScreen() {
   return (
     <View style={styles.root}>
       <GradientHeader 
-        title={lang === 'hi' ? 'GSTR-2A अर्ली वार्निंग' : 'GSTR-2A Early Warning'} 
+        title={tr(lang, 'GSTR-2A अर्ली वार्निंग', 'GSTR-2A Early Warning', 'GSTR-2A पूर्वसूचना')} 
         onBack={() => navigation.goBack()} 
       />
 
@@ -46,18 +47,18 @@ export default function EarlyWarningScreen() {
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.loadingText}>
-            {lang === 'hi' ? 'सप्लायर फाइलिंग चेक कर रहे हैं...' : 'Checking supplier filings...'}
+            {tr(lang, 'सप्लायर फाइलिंग चेक कर रहे हैं...', 'Checking supplier filings...', 'सप्लायर filing तपासत आहोत...')}
           </Text>
         </View>
       ) : error ? (
         <View style={styles.centered}>
           <AlertTriangle size={48} color={colors.severity.blocked} />
           <Text style={styles.errorText}>
-            {lang === 'hi' ? 'डेटा लोड नहीं हो पाया।' : 'Could not load early warnings.'}
+            {tr(lang, 'डेटा लोड नहीं हो पाया।', 'Could not load early warnings.', 'माहिती लोड झाली नाही.')}
           </Text>
           <TouchableOpacity style={styles.retryBtn} onPress={fetchWarnings}>
             <RefreshCcw size={16} color="#fff" />
-            <Text style={styles.retryBtnText}>{lang === 'hi' ? 'फिर से कोशिश करें' : 'Retry'}</Text>
+            <Text style={styles.retryBtnText}>{tr(lang, 'फिर से कोशिश करें', 'Retry', 'पुन्हा प्रयत्न करा')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -66,24 +67,22 @@ export default function EarlyWarningScreen() {
             <View style={styles.summaryHeader}>
               <Clock size={24} color={colors.severity.blocked} />
               <Text style={styles.summaryTitle}>
-                {lang === 'hi' ? '14 तारीख की डेडलाइन से पहले' : 'Before the 14th Deadline'}
+                {tr(lang, '14 तारीख की डेडलाइन से पहले', 'Before the 14th Deadline', '14 तारखेच्या मुदतीपूर्वी')}
               </Text>
             </View>
             <Text style={styles.summaryBody}>
-              {lang === 'hi' 
-                ? `${suppliers.length} सप्लायर्स ने अभी तक फाइल नहीं किया है। अगर वे फाइल नहीं करते हैं, तो आपका ₹${totalRisk.toFixed(2)} का ITC ब्लॉक हो सकता है।` 
-                : `${suppliers.length} suppliers haven't filed yet. If left unresolved, ₹${totalRisk.toFixed(2)} in ITC could be blocked.`}
+              {tr(lang, `${suppliers.length} सप्लायर्स ने अभी तक फाइल नहीं किया है। अगर वे फाइल नहीं करते हैं, तो आपका ₹${totalRisk.toFixed(2)} का ITC ब्लॉक हो सकता है।`, `${suppliers.length} suppliers haven't filed yet. If left unresolved, ₹${totalRisk.toFixed(2)} in ITC could be blocked.`, `${suppliers.length} सप्लायर्सनी अजून file केलेले नाही. त्यांनी file न केल्यास तुमचे ₹${totalRisk.toFixed(2)} चे ITC अडकू शकते.`)}
             </Text>
           </View>
 
           <Text style={styles.sectionTitle}>
-            {lang === 'hi' ? 'पेंडिंग सप्लायर्स' : 'Pending Suppliers'}
+            {tr(lang, 'पेंडिंग सप्लायर्स', 'Pending Suppliers', 'Pending सप्लायर्स')}
           </Text>
 
           {suppliers.length === 0 ? (
             <View style={styles.emptyState}>
               <Text style={styles.emptyText}>
-                {lang === 'hi' ? 'सभी सप्लायर्स ने फाइल कर दिया है।' : 'All suppliers appear to have filed.'}
+                {tr(lang, 'सभी सप्लायर्स ने फाइल कर दिया है।', 'All suppliers appear to have filed.', 'सर्व सप्लायर्सनी file केले आहे.')}
               </Text>
             </View>
           ) : (
@@ -93,12 +92,12 @@ export default function EarlyWarningScreen() {
                   <Text style={styles.supplierName} numberOfLines={1}>{s.supplier_name}</Text>
                   <Text style={styles.supplierGstin}>{s.supplier_gstin}</Text>
                   <Text style={styles.invoiceCount}>
-                    {lang === 'hi' ? `${s.unfiled_count} इनवॉइस पेंडिंग` : `${s.unfiled_count} invoices pending`}
+                    {tr(lang, `${s.unfiled_count} इनवॉइस पेंडिंग`, `${s.unfiled_count} invoices pending`, `${s.unfiled_count} invoices pending`)}
                   </Text>
                 </View>
                 <View style={styles.riskBadge}>
                   <Text style={styles.riskAmount}>₹{s.estimated_itc_at_risk.toFixed(2)}</Text>
-                  <Text style={styles.riskLabel}>{lang === 'hi' ? 'ITC रिस्क' : 'ITC Risk'}</Text>
+                  <Text style={styles.riskLabel}>{tr(lang, 'ITC रिस्क', 'ITC Risk', 'ITC धोका')}</Text>
                 </View>
               </View>
             ))

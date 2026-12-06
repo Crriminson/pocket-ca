@@ -32,6 +32,7 @@ import { colors, typography, spacing, radii, elevation } from '../theme/tokens';
 import { useI18n } from '../i18n/context';
 import { askGstDoubt } from '../api/ai';
 import { startRecording, stopRecordingAndTranscribe, isSttAvailable, translateToMarathi } from '../api/sarvam';
+import { tr } from '../i18n/tr';
 
 interface Msg {
   id: string;
@@ -140,7 +141,7 @@ function LearnCard({ topic, lang }: { topic: LearnTopic; lang: 'hi' | 'en' | 'mr
       >
         <View style={styles.learnCardIcon}>{topic.icon}</View>
         <Text style={styles.learnCardTitle}>
-          {lang === 'hi' ? topic.title_hi : topic.title_en}
+          {lang === 'en' ? topic.title_en : topic.title_hi}
         </Text>
         <Animated.View style={{ transform: [{ rotate }] }}>
           <ChevronDown size={18} color={colors.inkMuted} />
@@ -149,7 +150,7 @@ function LearnCard({ topic, lang }: { topic: LearnTopic; lang: 'hi' | 'en' | 'mr
       {expanded && (
         <View style={styles.learnCardBody}>
           <Text style={styles.learnCardText}>
-            {lang === 'hi' ? topic.body_hi : topic.body_en}
+            {lang === 'en' ? topic.body_en : topic.body_hi}
           </Text>
         </View>
       )}
@@ -251,7 +252,7 @@ export default function AskCaScreen() {
               >
                 <BookOpen size={14} color={activeTab === 'learn' ? colors.primary : colors.inkMuted} />
                 <Text style={[styles.tabText, activeTab === 'learn' && styles.tabTextActive]}>
-                  {lang === 'hi' ? 'सीखें' : 'Learn'}
+                  {tr(lang, 'सीखें', 'Learn', 'शिका')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -261,7 +262,7 @@ export default function AskCaScreen() {
               >
                 <MessageCircleQuestion size={14} color={activeTab === 'ask' ? colors.primary : colors.inkMuted} />
                 <Text style={[styles.tabText, activeTab === 'ask' && styles.tabTextActive]}>
-                  {lang === 'hi' ? 'सवाल पूछें' : 'Ask'}
+                  {tr(lang, 'सवाल पूछें', 'Ask', 'प्रश्न विचारा')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -286,12 +287,10 @@ export default function AskCaScreen() {
               <View style={styles.learnHero}>
                 <BookOpen size={24} color={colors.primary} />
                 <Text style={styles.learnHeroTitle}>
-                  {lang === 'hi' ? 'GST की बुनियादी बातें' : 'GST Basics'}
+                  {tr(lang, 'GST की बुनियादी बातें', 'GST Basics', 'GST च्या मूलभूत गोष्टी')}
                 </Text>
                 <Text style={styles.learnHeroSub}>
-                  {lang === 'hi'
-                    ? 'ITC, GSTR-2B, IMS — सब कुछ आसान भाषा में समझें'
-                    : 'Understand ITC, GSTR-2B, IMS — explained simply'}
+                  {tr(lang, 'ITC, GSTR-2B, IMS — सब कुछ आसान भाषा में समझें', 'Understand ITC, GSTR-2B, IMS — explained simply', 'ITC, GSTR-2B, IMS — सगळं सोप्या भाषेत समजून घ्या')}
                 </Text>
               </View>
 
@@ -301,9 +300,7 @@ export default function AskCaScreen() {
 
               <View style={styles.learnFooter}>
                 <Text style={styles.learnFooterText}>
-                  {lang === 'hi'
-                    ? 'कोई और सवाल है? "सवाल पूछें" tab पर जाएं'
-                    : 'Have more questions? Switch to the "Ask" tab'}
+                  {tr(lang, 'कोई और सवाल है? "सवाल पूछें" tab पर जाएं', 'Have more questions? Switch to the "Ask" tab', 'अजून प्रश्न आहेत? "प्रश्न विचारा" tab वर जा')}
                 </Text>
               </View>
             </>

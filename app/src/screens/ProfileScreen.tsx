@@ -25,6 +25,7 @@ import { useProfile } from '../data/contexts/profile-context';
 import { useLock } from '../data/contexts/lock-context';
 import { confirmAction } from '../utils/dialog';
 import { RootStackParamList } from '../navigation/types';
+import { tr } from '../i18n/tr';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -40,41 +41,41 @@ export default function ProfileScreen() {
   const isHi = lang === 'hi';
   
   const tx = {
-    title: isHi ? 'प्रोफाइल' : 'Profile',
-    businessName: profile?.shopName || (isHi ? 'शर्मा किराना स्टोर' : 'Sharma Kirana Store'),
+    title: tr(lang, 'प्रोफाइल', 'Profile', 'प्रोफाइल'),
+    businessName: profile?.shopName || (tr(lang, 'शर्मा किराना स्टोर', 'Sharma Kirana Store', 'शर्मा किराणा स्टोअर')),
     gstin: profile?.gstin || '07ABCDS1234E1Z5',
     gstinLabel: 'GSTIN',
-    filingCycle: isHi ? 'मासिक फाइलर' : 'Monthly filer',
+    filingCycle: tr(lang, 'मासिक फाइलर', 'Monthly filer', 'मासिक filer'),
     filingType: 'GSTR-3B',
-    editProfile: isHi ? 'संपादित करें' : 'Edit',
-    statsTitle: isHi ? 'इस तिमाही' : 'This Quarter',
-    invoicesReconciled: isHi ? 'सुलह किए' : 'Reconciled',
-    itcAccepted: isHi ? 'स्वीकृत' : 'Accepted',
-    onHold: isHi ? 'होल्ड पर' : 'On hold',
-    rejected: isHi ? 'अस्वीकृत' : 'Rejected',
-    safeItcLabel: isHi ? 'इस तिमाही सुरक्षित ITC' : 'Safe ITC this quarter',
-    settingsTitle: isHi ? 'सेटिंग्स और गोपनीयता' : 'Settings & Privacy',
-    notifLabel: isHi ? 'सूचनाएं' : 'Notifications',
-    notifSub: isHi ? 'फाइलिंग रिमाइंडर और ITC अलर्ट' : 'Filing reminders & ITC alerts',
-    pinLabel: isHi ? 'PIN लॉक' : 'PIN Lock',
-    pinSub: isHi ? '4-अंकीय PIN से ऐप सुरक्षित करें' : 'Secure app with a 4-digit PIN',
+    editProfile: tr(lang, 'संपादित करें', 'Edit', 'संपादित करा'),
+    statsTitle: tr(lang, 'इस तिमाही', 'This Quarter', 'या तिमाहीत'),
+    invoicesReconciled: tr(lang, 'सुलह किए', 'Reconciled', 'जुळवलेले'),
+    itcAccepted: tr(lang, 'स्वीकृत', 'Accepted', 'स्वीकारलेले'),
+    onHold: tr(lang, 'होल्ड पर', 'On hold', 'होल्डवर'),
+    rejected: tr(lang, 'अस्वीकृत', 'Rejected', 'नाकारलेले'),
+    safeItcLabel: tr(lang, 'इस तिमाही सुरक्षित ITC', 'Safe ITC this quarter', 'या तिमाहीत सुरक्षित ITC'),
+    settingsTitle: tr(lang, 'सेटिंग्स और गोपनीयता', 'Settings & Privacy', 'सेटिंग्स आणि गोपनीयता'),
+    notifLabel: tr(lang, 'सूचनाएं', 'Notifications', 'सूचना'),
+    notifSub: tr(lang, 'फाइलिंग रिमाइंडर और ITC अलर्ट', 'Filing reminders & ITC alerts', 'Filing स्मरणपत्रे आणि ITC अलर्ट'),
+    pinLabel: tr(lang, 'PIN लॉक', 'PIN Lock', 'PIN लॉक'),
+    pinSub: tr(lang, '4-अंकीय PIN से ऐप सुरक्षित करें', 'Secure app with a 4-digit PIN', '4-अंकी PIN ने app सुरक्षित करा'),
     langLabel: isHi ? 'भाषा' : lang === 'mr' ? 'भाषा' : 'Language',
     langSub: lang === 'hi' ? 'हिंदी → English' : lang === 'mr' ? 'मराठी → हिंदी' : 'English → मराठी',
-    privacyLabel: isHi ? 'गोपनीयता और डेटा' : 'Privacy & Data',
-    privacySub: isHi ? 'अपना डेटा एक्सपोर्ट या डिलीट करें' : 'Export or delete your data',
-    historyTitle: isHi ? 'फाइलिंग इतिहास' : 'Filing History',
-    mar24: isHi ? 'मार्च 2024' : 'March 2024',
-    mar24Status: isHi ? 'लंबित' : 'Pending',
-    feb24: isHi ? 'फरवरी 2024' : 'February 2024',
-    feb24Status: isHi ? 'दाखिल' : 'Filed',
-    helpTitle: isHi ? 'सहायता' : 'Help & Support',
-    faqLabel: isHi ? 'FAQ और गाइड' : 'FAQ & Guides',
-    faqSub: isHi ? 'GST मूल बातें, ITC नियम, GSTR-2B गाइड' : 'GST basics, ITC rules, GSTR-2B guide',
-    supportLabel: isHi ? 'सहायता से संपर्क करें' : 'Contact Support',
-    supportSub: isHi ? 'कोई समस्या रिपोर्ट करें' : 'Report a bug or ask a question',
-    exportLabel: isHi ? 'रिपोर्ट एक्सपोर्ट करें' : 'Export Report',
-    exportSub: isHi ? 'PDF के रूप में डाउनलोड करें' : 'Download reconciliation as PDF',
-    logout: isHi ? 'साइन आउट / डेटा डिलीट करें' : 'Sign out / Clear data',
+    privacyLabel: tr(lang, 'गोपनीयता और डेटा', 'Privacy & Data', 'गोपनीयता आणि डेटा'),
+    privacySub: tr(lang, 'अपना डेटा एक्सपोर्ट या डिलीट करें', 'Export or delete your data', 'तुमचा डेटा export किंवा delete करा'),
+    historyTitle: tr(lang, 'फाइलिंग इतिहास', 'Filing History', 'Filing इतिहास'),
+    mar24: tr(lang, 'मार्च 2024', 'March 2024', 'मार्च 2024'),
+    mar24Status: tr(lang, 'लंबित', 'Pending', 'प्रलंबित'),
+    feb24: tr(lang, 'फरवरी 2024', 'February 2024', 'फेब्रुवारी 2024'),
+    feb24Status: tr(lang, 'दाखिल', 'Filed', 'दाखल'),
+    helpTitle: tr(lang, 'सहायता', 'Help & Support', 'मदत'),
+    faqLabel: tr(lang, 'FAQ और गाइड', 'FAQ & Guides', 'FAQ आणि मार्गदर्शक'),
+    faqSub: tr(lang, 'GST मूल बातें, ITC नियम, GSTR-2B गाइड', 'GST basics, ITC rules, GSTR-2B guide', 'GST मूलभूत गोष्टी, ITC नियम, GSTR-2B मार्गदर्शक'),
+    supportLabel: tr(lang, 'सहायता से संपर्क करें', 'Contact Support', 'मदतीसाठी संपर्क करा'),
+    supportSub: tr(lang, 'कोई समस्या रिपोर्ट करें', 'Report a bug or ask a question', 'समस्या कळवा किंवा प्रश्न विचारा'),
+    exportLabel: tr(lang, 'रिपोर्ट एक्सपोर्ट करें', 'Export Report', 'अहवाल export करा'),
+    exportSub: tr(lang, 'PDF के रूप में डाउनलोड करें', 'Download reconciliation as PDF', 'जुळवणी PDF म्हणून डाउनलोड करा'),
+    logout: tr(lang, 'साइन आउट / डेटा डिलीट करें', 'Sign out / Clear data', 'Sign out / डेटा हटवा'),
   };
 
   const initials = tx.businessName.trim().slice(0, 2).toUpperCase();
@@ -82,11 +83,11 @@ export default function ProfileScreen() {
   const handleClearData = () => {
     confirmAction(
       t.profile.clearData,
-      isHi ? 'सारा local data हट जाएगा। पक्का?' : 'All local data will be removed. Are you sure?',
+      tr(lang, 'सारा local data हट जाएगा। पक्का?', 'All local data will be removed. Are you sure?', 'सर्व local डेटा हटवला जाईल. नक्की?'),
       () => session.clearAll(),
       {
         confirmLabel: t.profile.clearData,
-        cancelLabel: isHi ? 'रद्द करें' : 'Cancel',
+        cancelLabel: tr(lang, 'रद्द करें', 'Cancel', 'रद्द करा'),
         destructive: true,
       },
     );

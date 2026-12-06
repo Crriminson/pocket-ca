@@ -13,6 +13,7 @@ import { useI18n } from '../i18n/context';
 import { useSession, SessionRecord } from '../data/contexts/session-context';
 import InvoiceCard from '../components/InvoiceCard';
 import GradientHeader from '../components/GradientHeader';
+import { tr } from '../i18n/tr';
 
 function formatRupee(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
@@ -49,11 +50,11 @@ function HistoryGroup({ record, lang }: { record: SessionRecord; lang: 'hi' | 'e
             </Text>
           ) : (
             <Text style={styles.groupClean}>
-              {lang === 'hi' ? 'सब ठीक' : 'All clear'}
+              {tr(lang, 'सब ठीक', 'All clear', 'सर्व ठीक')}
             </Text>
           )}
           <Text style={styles.groupCount}>
-            {record.invoiceCount} {lang === 'hi' ? 'invoices' : 'invoices'} ·{' '}
+            {record.invoiceCount} {tr(lang, 'invoices', 'invoices', 'invoices')} ·{' '}
             {record.issueCount} {t.diagnosis.issues}
           </Text>
         </View>
@@ -115,7 +116,7 @@ export default function HistoryScreen() {
     <View style={styles.safeArea}>
       <GradientHeader
         title={t.history.title}
-        subtitle={`${session.history.length} ${lang === 'hi' ? 'जाँच' : 'checks'}`}
+        subtitle={`${session.history.length} ${tr(lang, 'जाँच', 'checks', 'तपासण्या')}`}
         onBack={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>

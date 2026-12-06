@@ -133,5 +133,8 @@ export interface BlockedCreditVerdict {
     expanded_explanation_en: string | null;
     ca_verify_prompt_hi: string | null;
     ca_verify_prompt_en: string | null;
+    caution_strip_mr?: string | null;
+    expanded_explanation_mr?: string | null;
+    ca_verify_prompt_mr?: string | null;
   };
 }

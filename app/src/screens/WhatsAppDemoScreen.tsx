@@ -25,6 +25,7 @@ import { speak, stopSpeaking } from '../utils/speech';
 import { notify } from '../utils/dialog';
 import { spacing, radii } from '../theme/tokens';
 import { localizedReason, localizedAction } from '../data/localize-result';
+import { tr } from '../i18n/tr';
 
 // WhatsApp brand palette — this screen deliberately mimics the channel.
 const WA = {
@@ -75,9 +76,7 @@ export default function WhatsAppDemoScreen() {
         from: 'bot',
         kind: 'text',
         text:
-          lang === 'hi'
-            ? 'नमस्ते! 👋 किसी भी invoice की फोटो यहाँ भेजें — मैं उसकी GST जाँच करके बताऊँगा कि ITC अटकी तो नहीं।'
-            : "Namaste! 👋 Send a photo of any invoice here and I'll check its GST and tell you if any ITC is blocked.",
+          tr(lang, 'नमस्ते! 👋 किसी भी invoice की फोटो यहाँ भेजें — मैं उसकी GST जाँच करके बताऊँगा कि ITC अटकी तो नहीं।', "Namaste! 👋 Send a photo of any invoice here and I'll check its GST and tell you if any ITC is blocked.", 'नमस्कार! 👋 कोणत्याही invoice चा फोटो इथे पाठवा — मी त्याची GST तपासणी करून ITC अडकले आहे का ते सांगेन.'),
       },
     ]);
     return () => stopSpeaking();
@@ -92,7 +91,7 @@ export default function WhatsAppDemoScreen() {
     const sev = r.severity;
     const emoji = sev === 'blocked' ? '🔴' : sev === 'pending' ? '🟡' : '🟢';
     const word =
-      lang === 'hi'
+      lang === 'mr' ? sev === 'blocked' ? 'ITC अडकले आहे' : sev === 'pending' ? 'follow-up आवश्यक' : 'बरोबर जुळले' : lang === 'hi'
         ? sev === 'blocked'
           ? 'ITC अटकी है'
           : sev === 'pending'
@@ -106,9 +105,7 @@ export default function WhatsAppDemoScreen() {
     const reason = localizedReason(r, lang);
     const action = localizedAction(r, lang);
     const disclaimer =
-      lang === 'hi'
-        ? '⚠️ यह सलाह है — action खुद IMS portal पर लें।'
-        : '⚠️ This is a recommendation — take the action yourself on the IMS portal.';
+      tr(lang, '⚠️ यह सलाह है — action खुद IMS portal पर लें।', '⚠️ This is a recommendation — take the action yourself on the IMS portal.', '⚠️ हा सल्ला आहे — action स्वतः IMS portal वर घ्या.');
 
     const text =
       `🧾 ${r.supplierName} · ${r.invoiceNumber}\n` +
@@ -155,9 +152,7 @@ export default function WhatsAppDemoScreen() {
     if (result) {
       const { text, speakText } = buildVerdict(result);
       const prefix = usedFallback
-        ? (lang === 'hi'
-            ? '⚠️ अभी server से connect नहीं हो पाया — demo invoice दिखा रहा हूँ:\n\n'
-            : "⚠️ Couldn't reach the server right now — showing a demo invoice:\n\n")
+        ? (tr(lang, '⚠️ अभी server से connect नहीं हो पाया — demo invoice दिखा रहा हूँ:\n\n', "⚠️ Couldn't reach the server right now — showing a demo invoice:\n\n", '⚠️ आत्ता server शी connect होता आले नाही — demo invoice दाखवत आहे:\n\n'))
         : '';
       setMessages((m) => [...m, { id: nid(), from: 'bot', kind: 'verdict', text: prefix + text, speakText }]);
     }
@@ -177,7 +172,7 @@ export default function WhatsAppDemoScreen() {
       const a = result.assets[0];
       await sendInvoice({ uri: a.uri, name: a.name ?? 'invoice.jpg', mimeType: a.mimeType ?? undefined });
     } catch {
-      notify(lang === 'hi' ? 'फ़ाइल नहीं चुनी जा सकी' : 'Could not pick a file');
+      notify(tr(lang, 'फ़ाइल नहीं चुनी जा सकी', 'Could not pick a file', 'फाइल निवडता आली नाही'));
     }
   };
 
@@ -187,7 +182,7 @@ export default function WhatsAppDemoScreen() {
       await asset.downloadAsync();
       await sendInvoice({ uri: asset.localUri ?? asset.uri, name: 'sample-invoice.png', mimeType: 'image/png' });
     } catch {
-      notify(lang === 'hi' ? 'sample invoice load नहीं हुआ' : 'Could not load the sample invoice');
+      notify(tr(lang, 'sample invoice load नहीं हुआ', 'Could not load the sample invoice', 'sample invoice लोड झाले नाही'));
     }
   };
 
@@ -216,7 +211,7 @@ export default function WhatsAppDemoScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.headerName}>CA in Your Pocket</Text>
-            <Text style={styles.headerStatus}>{lang === 'hi' ? 'ऑनलाइन' : 'online'}</Text>
+            <Text style={styles.headerStatus}>{tr(lang, 'ऑनलाइन', 'online', 'ऑनलाइन')}</Text>
           </View>
         </View>
       </SafeAreaView>
@@ -225,9 +220,7 @@ export default function WhatsAppDemoScreen() {
       <View style={styles.disclosure}>
         <Info size={13} color={WA.inkMuted} />
         <Text style={styles.disclosureText}>
-          {lang === 'hi'
-            ? 'प्रोटोटाइप — असली WhatsApp Business API नहीं। यह channel का demo है।'
-            : 'Prototype — not a live WhatsApp Business API. A demo of the ingestion channel.'}
+          {tr(lang, 'प्रोटोटाइप — असली WhatsApp Business API नहीं। यह channel का demo है।', 'Prototype — not a live WhatsApp Business API. A demo of the ingestion channel.', 'प्रोटोटाइप — खरा WhatsApp Business API नाही. हा channel चा demo आहे.')}
         </Text>
       </View>
 
@@ -237,7 +230,7 @@ export default function WhatsAppDemoScreen() {
             return (
               <View key={m.id} style={[styles.bubble, styles.botBubble, styles.typingBubble]}>
                 <ActivityIndicator size="small" color={WA.inkMuted} />
-                <Text style={styles.typingText}>{lang === 'hi' ? 'invoice पढ़ रहा हूँ…' : 'Reading invoice…'}</Text>
+                <Text style={styles.typingText}>{tr(lang, 'invoice पढ़ रहा हूँ…', 'Reading invoice…', 'invoice वाचत आहे…')}</Text>
               </View>
             );
           }
@@ -266,8 +259,8 @@ export default function WhatsAppDemoScreen() {
                   )}
                   <Text style={styles.speakText}>
                     {speakingId === m.id
-                      ? (lang === 'hi' ? 'रोकें' : 'Stop')
-                      : (lang === 'hi' ? 'सुनें' : 'Listen')}
+                      ? (tr(lang, 'रोकें', 'Stop', 'थांबवा'))
+                      : (tr(lang, 'सुनें', 'Listen', 'ऐका'))}
                   </Text>
                 </TouchableOpacity>
               )}
@@ -285,7 +278,7 @@ export default function WhatsAppDemoScreen() {
             disabled={busy}
             activeOpacity={0.85}
           >
-            <Text style={styles.sampleBtnText}>{lang === 'hi' ? 'Sample' : 'Sample'}</Text>
+            <Text style={styles.sampleBtnText}>{tr(lang, 'Sample', 'Sample', 'Sample')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.sendBtn, busy && styles.btnDisabled]}
@@ -300,8 +293,8 @@ export default function WhatsAppDemoScreen() {
             )}
             <Text style={styles.sendBtnText}>
               {busy
-                ? (lang === 'hi' ? 'जाँच हो रही है…' : 'Checking…')
-                : (lang === 'hi' ? 'invoice भेजें' : 'Send an invoice')}
+                ? (tr(lang, 'जाँच हो रही है…', 'Checking…', 'तपासत आहे…'))
+                : (tr(lang, 'invoice भेजें', 'Send an invoice', 'invoice पाठवा'))}
             </Text>
           </TouchableOpacity>
         </View>

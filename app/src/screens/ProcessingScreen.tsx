@@ -8,6 +8,7 @@ import { colors, typography, spacing, radii } from '../theme/tokens';
 import { useI18n } from '../i18n/context';
 import { useSession } from '../data/contexts/session-context';
 import { RootStackParamList } from '../navigation/types';
+import { tr } from '../i18n/tr';
 
 const STATUS_HI = [
   'Invoices पढ़ी जा रही हैं...',
@@ -22,6 +23,13 @@ const STATUS_EN = [
   'Checking HSN codes...',
   'Calculating ITC impact...',
   'Almost done...',
+];
+const STATUS_MR = [
+  'Invoices वाचत आहे...',
+  'GSTR-2B शी जुळवत आहे...',
+  'HSN codes तपासत आहे...',
+  'ITC मोजत आहे...',
+  'जवळजवळ झाले...',
 ];
 
 // Short, true GST/ITC facts rotated while the scan runs — keeps the user
@@ -41,6 +49,14 @@ const TIPS_HI = [
   'सप्लायर को 180 दिनों में भुगतान करें, वरना नियम 37 के तहत ITC वापस करना होगा।',
   'नए IMS में किसी बिल पर कोई कार्रवाई न करना उसे स्वीकार करना माना जाता है।',
   'GSTR-2B एक लॉक मासिक स्नैपशॉट है — कोई लाइव फीड नहीं।',
+];
+const TIPS_MR = [
+  'GSTR-2B दर महिन्याच्या 14 तारखेला लॉक होतो — त्याआधी जुळवणी करा.',
+  'जे बिल GSTR-2B मध्ये नाही, त्याचे ITC सप्लायर file करेपर्यंत अडकलेले राहते.',
+  'चुकीचा HSN कोड हे ITC अडकण्याचे सर्वात सामान्य कारण आहे.',
+  'सप्लायरला 180 दिवसांत पैसे द्या, नाहीतर नियम 37 नुसार ITC परत करावे लागते.',
+  'नवीन IMS मध्ये एखाद्या बिलावर काहीच action न घेणे म्हणजे ते स्वीकारणे.',
+  'GSTR-2B हा लॉक केलेला मासिक स्नॅपशॉट आहे — live feed नाही.',
 ];
 
 // Rough expectation used only to pace the animated %. The real result drives
@@ -108,7 +124,7 @@ export default function ProcessingScreen() {
 
   // Rotate the tip every few seconds with a cross-fade.
   useEffect(() => {
-    const tips = lang === 'hi' ? TIPS_HI : TIPS_EN;
+    const tips = lang === 'mr' ? TIPS_MR : lang === 'hi' ? TIPS_HI : TIPS_EN;
     const id = setInterval(() => {
       Animated.timing(tipFade, { toValue: 0, duration: 350, useNativeDriver: true }).start(() => {
         setTipIndex((i) => (i + 1) % tips.length);
@@ -118,8 +134,8 @@ export default function ProcessingScreen() {
     return () => clearInterval(id);
   }, [lang, tipFade]);
 
-  const messages = lang === 'hi' ? STATUS_HI : STATUS_EN;
-  const tips = lang === 'hi' ? TIPS_HI : TIPS_EN;
+  const messages = lang === 'mr' ? STATUS_MR : lang === 'hi' ? STATUS_HI : STATUS_EN;
+  const tips = lang === 'mr' ? TIPS_MR : lang === 'hi' ? TIPS_HI : TIPS_EN;
   const display = Math.round(pct);
   const msgIndex = Math.min(Math.floor((pct / 100) * messages.length), messages.length - 1);
   const { current, total } = session.processingProgress;
@@ -146,9 +162,7 @@ export default function ProcessingScreen() {
         </View>
         {total > 0 && (
           <Text style={styles.count}>
-            {lang === 'hi'
-              ? `Invoice ${scanning} / ${total} स्कैन हो रही है`
-              : `Scanning invoice ${scanning} of ${total}`}
+            {tr(lang, `Invoice ${scanning} / ${total} स्कैन हो रही है`, `Scanning invoice ${scanning} of ${total}`, `Invoice ${scanning} / ${total} स्कॅन होत आहे`)}
           </Text>
         )}
 
@@ -156,7 +170,7 @@ export default function ProcessingScreen() {
         <Animated.View style={[styles.tipCard, { opacity: tipFade }]}>
           <View style={styles.tipHeader}>
             <Lightbulb size={15} color={colors.primary} />
-            <Text style={styles.tipLabel}>{lang === 'hi' ? 'जानकारी' : 'Did you know'}</Text>
+            <Text style={styles.tipLabel}>{tr(lang, 'जानकारी', 'Did you know', 'तुम्हाला माहीत आहे का')}</Text>
           </View>
           <Text style={styles.tipText}>{tips[tipIndex]}</Text>
         </Animated.View>

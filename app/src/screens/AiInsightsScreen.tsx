@@ -9,6 +9,7 @@ import { useSession } from '../data/contexts/session-context';
 import { getAiAdvice, getTaxStrategies, AdvisoryData, Strategy, AiMethod } from '../api/ai';
 import GradientHeader from '../components/GradientHeader';
 import Markdown from '../components/Markdown';
+import { tr } from '../i18n/tr';
 
 export default function AiInsightsScreen() {
   const { t, lang } = useI18n();
@@ -49,7 +50,7 @@ export default function AiInsightsScreen() {
     };
   }, []);
 
-  const adviceText = advisory ? (lang === 'hi' ? advisory.adviceHi : advisory.adviceEn) : '';
+  const adviceText = advisory ? (lang === 'en' ? advisory.adviceEn : advisory.adviceHi) : '';
 
   return (
     <View style={styles.root}>
@@ -88,12 +89,10 @@ export default function AiInsightsScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.earlyWarningTitle}>
-                {lang === 'hi' ? 'GSTR-2A अर्ली वार्निंग' : 'GSTR-2A Early Warning'}
+                {tr(lang, 'GSTR-2A अर्ली वार्निंग', 'GSTR-2A Early Warning', 'GSTR-2A पूर्वसूचना')}
               </Text>
               <Text style={styles.earlyWarningSub}>
-                {lang === 'hi' 
-                  ? 'पेंडिंग सप्लायर्स चेक करें जिनकी वजह से ITC ब्लॉक हो सकता है' 
-                  : 'Check pending suppliers that could block your ITC'}
+                {tr(lang, 'पेंडिंग सप्लायर्स चेक करें जिनकी वजह से ITC ब्लॉक हो सकता है', 'Check pending suppliers that could block your ITC', 'ज्यांच्यामुळे ITC अडकू शकते ते pending सप्लायर्स तपासा')}
               </Text>
             </View>
             <ArrowRight size={20} color={colors.severity.blocked} />

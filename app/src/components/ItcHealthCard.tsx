@@ -4,6 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { Text } from './AppText';
 import { colors, typography, spacing, radii, elevation } from '../theme/tokens';
 import { useI18n } from '../i18n/context';
+import { tr } from '../i18n/tr';
 
 interface Props {
   totalBlocked: number;
@@ -33,9 +34,9 @@ export default function ItcHealthCard({ totalBlocked, totalMatched, issueCount, 
   const dashOffset = CIRC * (1 - score / 100);
 
   const label =
-    score >= 70 ? (lang === 'hi' ? 'अच्छा' : 'Healthy')
-    : score >= 40 ? (lang === 'hi' ? 'ध्यान दें' : 'Needs care')
-    : (lang === 'hi' ? 'जोखिम' : 'At risk');
+    score >= 70 ? (tr(lang, 'अच्छा', 'Healthy', 'चांगले'))
+    : score >= 40 ? (tr(lang, 'ध्यान दें', 'Needs care', 'लक्ष द्या'))
+    : (tr(lang, 'जोखिम', 'At risk', 'धोका'));
 
   return (
     <View style={styles.card}>
@@ -66,18 +67,18 @@ export default function ItcHealthCard({ totalBlocked, totalMatched, issueCount, 
         {/* Legend */}
         <View style={styles.legend}>
           <Text style={styles.legendTitle}>
-            {lang === 'hi' ? 'ITC सेहत' : 'ITC Health'}
+            {tr(lang, 'ITC सेहत', 'ITC Health', 'ITC आरोग्य')}
           </Text>
           <View style={styles.legendRow}>
             <View style={[styles.dot, { backgroundColor: colors.severity.resolved }]} />
             <Text style={styles.legendText}>
-              {formatRupee(totalMatched)} {lang === 'hi' ? 'सुरक्षित' : 'safe'} · {resolvedCount}
+              {formatRupee(totalMatched)} {tr(lang, 'सुरक्षित', 'safe', 'सुरक्षित')} · {resolvedCount}
             </Text>
           </View>
           <View style={styles.legendRow}>
             <View style={[styles.dot, { backgroundColor: colors.severity.blocked }]} />
             <Text style={styles.legendText}>
-              {formatRupee(totalBlocked)} {lang === 'hi' ? 'अटकी' : 'blocked'} · {issueCount}
+              {formatRupee(totalBlocked)} {tr(lang, 'अटकी', 'blocked', 'अडकलेले')} · {issueCount}
             </Text>
           </View>
         </View>
