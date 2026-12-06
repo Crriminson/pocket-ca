@@ -14,13 +14,44 @@
   @page { size: 1000mm 1000mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --coral: #E8432A; --coral2: #C93820; --deep: #A12A15; --ink: #221E1A; --ink2: #4A3F35;
-    --mute: #7A6E63; --line: #E8DFD2; --cream: #FBF7F0; --sand: #F7EEDF; --blush: #FBE7E1;
-    --sage: #E3EFDF; --green: #2A5C32;
+    /* THEME */
+    --band1: #0B2545;
+    --band2: #13315C;
+    --band3: #134074;
+    --bandText: #D6E4F5;
+    --accent: #0B6B5F;
+    --accentSoft: #DFF1EC;
+    --ink: #14213D;
+    --ink2: #3A4A63;
+    --mute: #5F6E84;
+    --line: #DCE3ED;
+    --bg: #F5F8FC;
+    --soft: #EAF0F7;
+    --arrow: #C3CEDC;
+    --warn: #8A5E00;
+    --dark: #0B2545;
+    --darkNum: #6ED3B9;
+    --darkText: #D6E4F5;
+    --hypLabel: #6ED3B9;
+    --concl1: #0B6458;
+    --concl2: #084A41;
+    --conclIcon: #B6EEDC;
+    --conclText: #D9F3EA;
+    --hero1: #E4EEF9;
+    --hero2: #F7FAFD;
+    --hero3: #DCF1EA;
+    --shadow: rgba(11,37,69,.22);
+    --okBg: #E3F1E6;
+    --okFg: #23663A;
+    --noBg: #FBE4E1;
+    --noFg: #A1291B;
+    --waitBg: #FBF0D9;
+    --waitFg: #7A5200;
+    /* /THEME */
   }
   html, body { width: 1000mm; height: 1000mm; }
   body { font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif; color: var(--ink);
-         background: var(--cream); overflow: hidden; font-size: 30pt; line-height: 1.3;
+         background: var(--bg); overflow: hidden; font-size: 30pt; line-height: 1.3;
          -webkit-print-color-adjust: exact; print-color-adjust: exact;
          display: flex; flex-direction: column; }
   svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2;
@@ -38,12 +69,12 @@
   .annex span.v { font-weight: 400; }
 
   /* ---------- title band ---------- */
-  .title { background: linear-gradient(100deg, var(--coral) 0%, var(--coral2) 60%, var(--deep) 100%);
+  .title { background: linear-gradient(100deg, var(--band1) 0%, var(--band2) 60%, var(--band3) 100%);
            color: #fff; padding: 9mm 26mm 10mm; display: flex; align-items: center; gap: 14mm; }
-  .title .mark { width: 50mm; height: 50mm; border-radius: 14mm; background: #fff; color: var(--coral);
+  .title .mark { width: 50mm; height: 50mm; border-radius: 14mm; background: #fff; color: var(--band2);
                  display: grid; place-items: center; flex: none; font-size: 120pt; }
   .title h1 { font-size: 104pt; line-height: 1; font-weight: 800; letter-spacing: -1pt; }
-  .title p { font-size: 44pt; line-height: 1.2; font-weight: 400; margin-top: 3mm; color: #FFE9E3; }
+  .title p { font-size: 44pt; line-height: 1.2; font-weight: 400; margin-top: 3mm; color: var(--bandText); }
 
   /* ---------- bento body ---------- */
   main { flex: 1; min-height: 0; padding: 12mm 18mm 0;
@@ -58,7 +89,7 @@
           display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   h2 { display: flex; align-items: center; gap: 4mm; font-size: 46pt; font-weight: 800;
        line-height: 1; margin-bottom: 6mm; color: var(--ink); }
-  h2 i { font-style: normal; width: 15mm; height: 15mm; border-radius: 50%; background: var(--coral);
+  h2 i { font-style: normal; width: 15mm; height: 15mm; border-radius: 50%; background: var(--accent);
          color: #fff; font-size: 30pt; display: grid; place-items: center; flex: none; }
   p.lead { font-size: 32pt; color: var(--ink2); line-height: 1.3; }
 
@@ -66,10 +97,10 @@
   .intro { grid-area: intro; }
   .match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3mm;
            margin: 1mm 0 5mm; }
-  .doc { background: var(--sand); border-radius: 6mm; padding: 5mm 3mm 4mm; text-align: center; }
-  .doc svg.ic { font-size: 62pt; color: var(--deep); stroke-width: 1.6; }
+  .doc { background: var(--soft); border-radius: 6mm; padding: 5mm 3mm 4mm; text-align: center; }
+  .doc svg.ic { font-size: 62pt; color: var(--band2); stroke-width: 1.6; }
   .doc b { display: block; font-size: 31pt; line-height: 1.1; margin-top: 2mm; }
-  .vs { font-size: 30pt; font-weight: 700; color: var(--coral); text-align: center; line-height: 1.05; }
+  .vs { font-size: 30pt; font-weight: 700; color: var(--accent); text-align: center; line-height: 1.05; }
   .vs span { display: block; font-size: 60pt; }
   .acts { display: flex; gap: 3mm; margin-bottom: 5mm; }
   .acts div { flex: 1; text-align: center; border-radius: 20mm; padding: 2mm 0; font-size: 29pt;
@@ -77,29 +108,29 @@
 
   .big { margin-top: auto; display: flex; align-items: center; gap: 5mm; border-top: .7mm dashed var(--line);
          padding-top: 4mm; }
-  .big b { font-size: 60pt; color: var(--coral); font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -1pt; }
+  .big b { font-size: 60pt; color: var(--accent); font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -1pt; }
   .big span { font-size: 28pt; line-height: 1.2; color: var(--ink2); }
 
   /* 2 objectives and hypothesis */
   .obj { grid-area: obj; }
   .objs { display: flex; flex-direction: column; gap: 9mm; margin: 3mm 0 auto; }
   .objs div { display: flex; align-items: center; gap: 6mm; font-size: 33pt; line-height: 1.2; }
-  .objs svg.ic { font-size: 50pt; color: var(--coral); padding: 3mm; background: var(--blush);
+  .objs svg.ic { font-size: 50pt; color: var(--accent); padding: 3mm; background: var(--accentSoft);
                  border-radius: 6mm; width: 20mm; height: 20mm; box-sizing: content-box; }
-  .hyp { margin-top: auto; background: var(--ink); color: #fff; border-radius: 6mm; padding: 5mm 7mm;
+  .hyp { margin-top: auto; background: var(--dark); color: #fff; border-radius: 6mm; padding: 5mm 7mm;
          font-size: 31pt; line-height: 1.3; }
-  .hyp b { display: block; color: #FFB4A6; font-size: 28pt; letter-spacing: 1.5pt; text-transform: uppercase;
+  .hyp b { display: block; color: var(--hypLabel); font-size: 28pt; letter-spacing: 1.5pt; text-transform: uppercase;
            margin-bottom: 1mm; }
 
   /* hero */
-  .hero { grid-area: hero; background: linear-gradient(170deg, #FDEDE8 0%, #FFF8F2 55%, var(--sage) 140%);
+  .hero { grid-area: hero; background: linear-gradient(170deg, var(--hero1) 0%, var(--hero2) 55%, var(--hero3) 140%);
           border: none; align-items: center; padding: 11mm 10mm 9mm; }
   .hero h3 { font-size: 52pt; line-height: 1.1; text-align: center; font-weight: 800; letter-spacing: -.5pt; }
-  .hero h3 em { font-style: normal; color: var(--coral); }
+  .hero h3 em { font-style: normal; color: var(--accent); }
   .hero .sub { font-size: 32pt; color: var(--ink2); text-align: center; margin-top: 3mm; }
   .phones { display: flex; gap: 14mm; margin-top: 8mm; align-items: flex-start; }
   .phone { width: 164mm; }
-  .phone .frame { background: #1B1715; border-radius: 17mm; padding: 3.6mm; box-shadow: 0 6mm 14mm rgba(122,36,25,.22); }
+  .phone .frame { background: #1B1715; border-radius: 17mm; padding: 3.6mm; box-shadow: 0 6mm 14mm var(--shadow); }
   .phone .screen { border-radius: 13.6mm; overflow: hidden; height: 350mm; background: #fff; }
   .phone img { width: 100%; display: block; }
   .phone .lab { text-align: center; margin-top: 5mm; font-size: 32pt; font-weight: 700; }
@@ -108,48 +139,48 @@
   .feat { display: flex; flex-wrap: wrap; justify-content: center; gap: 3.5mm 4mm; margin-top: auto; }
   .feat span { display: inline-flex; align-items: center; gap: 2.5mm; background: #fff; border-radius: 20mm;
                padding: 2mm 6mm; font-size: 29pt; color: var(--ink2); border: .7mm solid var(--line); }
-  .feat svg.ic { color: var(--coral); font-size: 32pt; }
+  .feat svg.ic { color: var(--accent); font-size: 32pt; }
 
   /* 5 results */
-  .res { grid-area: res; background: var(--ink); color: #fff; border: none; }
+  .res { grid-area: res; background: var(--dark); color: #fff; border: none; }
   .res h2 { color: #fff; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: 1; }
   .stat { background: rgba(255,255,255,.07); border-radius: 6mm; padding: 4mm 5mm;
           display: flex; flex-direction: column; justify-content: center; }
-  .stat b { font-size: 72pt; line-height: 1; font-weight: 800; color: #FF8A73; letter-spacing: -1pt; }
-  .stat span { font-size: 28pt; line-height: 1.2; color: #EDE3D9; margin-top: 2mm; }
+  .stat b { font-size: 72pt; line-height: 1; font-weight: 800; color: var(--darkNum); letter-spacing: -1pt; }
+  .stat span { font-size: 28pt; line-height: 1.2; color: var(--darkText); margin-top: 2mm; }
   .chart { grid-area: chart; }
   .chart .cap { font-size: 28pt; color: var(--mute); margin-top: auto; line-height: 1.25; }
-  .gapnote { display: flex; gap: 4mm; align-items: flex-start; background: var(--sand); border-radius: 5mm;
+  .gapnote { display: flex; gap: 4mm; align-items: flex-start; background: var(--soft); border-radius: 5mm;
              padding: 3.5mm 5mm; font-size: 28pt; line-height: 1.25; color: var(--ink2); margin-top: 4mm; }
-  .gapnote svg.ic { font-size: 36pt; color: #8A5A12; margin-top: 1mm; }
+  .gapnote svg.ic { font-size: 36pt; color: var(--warn); margin-top: 1mm; }
 
   /* 4 methodology */
   .meth { grid-area: meth; }
   .flow { display: flex; align-items: flex-start; flex: 1; padding-top: 2mm; }
   .st { flex: 1; text-align: center; padding: 0 1mm; }
   .st .ring { width: 48mm; height: 48mm; border-radius: 50%; margin: 0 auto 4mm; display: grid; place-items: center;
-              background: var(--blush); color: var(--coral); }
+              background: var(--accentSoft); color: var(--accent); }
   .st .ring svg.ic { font-size: 78pt; stroke-width: 1.8; }
   .st b { display: block; font-size: 40pt; line-height: 1.1; }
   .st span { display: block; font-size: 30pt; line-height: 1.2; color: var(--ink2); margin-top: 1.5mm; }
-  .arr { color: #D9C9B6; font-size: 48pt; margin-top: 16mm; flex: none; }
+  .arr { color: var(--arrow); font-size: 48pt; margin-top: 16mm; flex: none; }
   .arr svg.ic { stroke-width: 2.4; }
   .data { display: flex; gap: 4mm; align-items: center; border-top: .7mm dashed var(--line); padding-top: 5mm;
           font-size: 28pt; color: var(--ink2); }
   .data b { color: var(--ink); }
-  .data .pill { background: var(--sand); border-radius: 20mm; padding: 1.5mm 6mm; }
+  .data .pill { background: var(--soft); border-radius: 20mm; padding: 1.5mm 6mm; }
 
   /* 6 conclusion */
-  .concl { grid-area: concl; background: linear-gradient(160deg, var(--green) 0%, #1E4224 100%); color: #fff; border: none; }
+  .concl { grid-area: concl; background: linear-gradient(160deg, var(--concl1) 0%, var(--concl2) 100%); color: #fff; border: none; }
   .concl h2 { color: #fff; }
-  .concl h2 i { background: #fff; color: var(--green); }
+  .concl h2 i { background: #fff; color: var(--concl1); }
   .concl p { font-size: 35pt; line-height: 1.3; }
   .concl .ok { display: inline-flex; align-items: center; gap: 4mm; align-self: flex-start;
                background: rgba(255,255,255,.14); border-radius: 20mm; padding: 2.5mm 7mm 2.5mm 4mm;
                font-size: 34pt; font-weight: 700; margin-bottom: 5mm; }
-  .concl .ok svg.ic { font-size: 46pt; color: #B5E3B0; }
-  .concl .next { margin-top: auto; font-size: 28pt; color: #D8EAD6; line-height: 1.3; }
+  .concl .ok svg.ic { font-size: 46pt; color: var(--conclIcon); }
+  .concl .next { margin-top: auto; font-size: 28pt; color: var(--conclText); line-height: 1.3; }
   .concl .next b { color: #fff; }
 
   footer { padding: 6mm 18mm 6mm; font-size: 25pt; color: var(--mute); line-height: 1.3; }
@@ -204,9 +235,9 @@
       <div class="doc"><svg class="ic"><use href="#i-landmark"/></svg><b>GSTR-2B</b></div>
     </div>
     <div class="acts">
-      <div style="background:var(--sage);color:var(--green)">Accept</div>
-      <div style="background:var(--blush);color:var(--deep)">Reject</div>
-      <div style="background:var(--sand);color:#6B4020">Pending</div>
+      <div style="background:var(--okBg);color:var(--okFg)">Accept</div>
+      <div style="background:var(--noBg);color:var(--noFg)">Reject</div>
+      <div style="background:var(--waitBg);color:var(--waitFg)">Pending</div>
     </div>
     <p class="lead">A business may claim tax credit only on invoices its supplier has reported.
       Each month the owner must check every invoice and act on it in the Invoice Management
@@ -266,22 +297,22 @@
     <!-- 1 unit = 1 mm. Bars: credit the app flagged. Ticks: credit we planted. -->
     <svg viewBox="0 0 276 132" width="100%" xmlns="http://www.w3.org/2000/svg"
          font-family="Segoe UI, Arial, sans-serif">
-      <g font-size="9.9" fill="#4A3F35">
+      <g font-size="9.9" fill="var(--ink2)">
         <text x="0" y="12">Supplier never filed</text>
         <text x="0" y="54">Wrong HSN code</text>
         <text x="0" y="96">Wrong tax rate</text>
       </g>
-      <g fill="#E8432A">
+      <g fill="var(--accent)">
         <rect x="0" y="17" width="200" height="16" rx="4"/>
         <rect x="0" y="59" width="177.8" height="16" rx="4"/>
         <rect x="0" y="101" width="53.3" height="16" rx="4"/>
       </g>
-      <g stroke="#221E1A" stroke-width="1.8">
+      <g stroke="var(--ink)" stroke-width="1.8">
         <line x1="200" y1="13" x2="200" y2="37"/>
         <line x1="177.8" y1="55" x2="177.8" y2="79"/>
         <line x1="53.3" y1="97" x2="53.3" y2="121"/>
       </g>
-      <g font-size="9.9" font-weight="700" fill="#221E1A">
+      <g font-size="9.9" font-weight="700" fill="var(--ink)">
         <text x="205" y="29">₹2,700</text><text x="182.8" y="71">₹2,400</text><text x="58.3" y="113">₹720</text>
       </g>
     </svg>
