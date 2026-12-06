@@ -58,3 +58,6 @@ app_apk/
 # Local data
 *.db
 *.code-workspace
+
+# Aavishkar generated binaries (repo is public)
+docs/aavishkar/out/
