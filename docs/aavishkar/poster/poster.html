@@ -4,134 +4,178 @@
 <meta charset="utf-8">
 <title>Aavishkar poster</title>
 <!--
-  1000 x 1000 mm research poster, Annexure-1 header.
-  Numbers: research/results.json (our run) and facts.md (sourced).
+  1000 x 1000 mm research poster, Annexure-1 header, bento layout.
+  Numbers: research/results.json (our test run) and facts.md (sourced).
+  App screens: real screenshots of the app running on demo data.
+  Icons: Lucide (ISC licence), the icon set the app itself uses.
   Render: msedge --headless=new --no-pdf-header-footer --print-to-pdf=out/poster.pdf poster.html
 -->
 <style>
   @page { size: 1000mm 1000mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --blue: #045EFE; --navy: #0B1F44; --ink: #111; --ink2: #3D4350; --line: #C9D2E3;
-          --soft: #F2F5FB; --red: #C62828; --amber: #E65100; --green: #2E7D32; }
+  :root {
+    --coral: #E8432A; --coral2: #C93820; --deep: #A12A15; --ink: #221E1A; --ink2: #4A3F35;
+    --mute: #7A6E63; --line: #E8DFD2; --cream: #FBF7F0; --sand: #F7EEDF; --blush: #FBE7E1;
+    --sage: #E3EFDF; --green: #2A5C32;
+  }
   html, body { width: 1000mm; height: 1000mm; }
   body { font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif; color: var(--ink);
-         background: #fff; overflow: hidden; font-size: 30pt; line-height: 1.3;
+         background: var(--cream); overflow: hidden; font-size: 30pt; line-height: 1.3;
          -webkit-print-color-adjust: exact; print-color-adjust: exact;
-         border: 2.5mm solid var(--navy); display: flex; flex-direction: column; }
+         display: flex; flex-direction: column; }
+  svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2;
+           stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* ---------- Annexure-1 header, laid out as the template ---------- */
+  /* ---------- Annexure-1 header, exactly as the template lays it out ---------- */
   .annex { font-family: 'Times New Roman', Times, serif; font-weight: 700; color: #000;
-           padding: 9mm 24mm 6mm; border-bottom: 1.2mm solid var(--navy); }
+           background: #fff; padding: 8mm 26mm 5mm; }
   .annex .c { text-align: center; }
-  .annex .a1 { font-size: 92pt; line-height: 1.05; }
-  .annex .a2 { font-size: 46pt; line-height: 1.2; }
-  .annex .row { display: flex; justify-content: space-between; font-size: 42pt; margin-top: 7mm; }
-  .annex .slot { font-size: 42pt; text-align: center; margin-top: 2mm; }
-  .annex .blank { display: inline-block; width: 110mm; border-bottom: 1mm solid #000;
-                  height: 13mm; vertical-align: baseline; }
+  .annex .a1 { font-size: 88pt; line-height: 1.05; }
+  .annex .a2 { font-size: 44pt; line-height: 1.2; }
+  .annex .row { display: flex; justify-content: space-between; font-size: 40pt; margin-top: 5mm; }
+  .annex .slot { font-size: 40pt; text-align: center; margin-top: 1mm; }
+  .annex .blank { display: inline-block; width: 110mm; border-bottom: 1mm solid #000; height: 12mm; }
   .annex span.v { font-weight: 400; }
 
-  /* ---------- title ---------- */
-  .title { background: var(--navy); color: #fff; text-align: center; padding: 7mm 24mm 8mm; }
-  .title h1 { font-size: 74pt; line-height: 1.12; font-weight: 800; letter-spacing: -.3pt; }
-  .title h1 b { color: #8FB4FF; }
-  .title p { font-size: 36pt; font-weight: 400; color: #D6E2FF; margin-top: 2mm; }
+  /* ---------- title band ---------- */
+  .title { background: linear-gradient(100deg, var(--coral) 0%, var(--coral2) 60%, var(--deep) 100%);
+           color: #fff; padding: 9mm 26mm 10mm; display: flex; align-items: center; gap: 14mm; }
+  .title .mark { width: 50mm; height: 50mm; border-radius: 14mm; background: #fff; color: var(--coral);
+                 display: grid; place-items: center; flex: none; font-size: 120pt; }
+  .title h1 { font-size: 104pt; line-height: 1; font-weight: 800; letter-spacing: -1pt; }
+  .title p { font-size: 44pt; line-height: 1.2; font-weight: 400; margin-top: 3mm; color: #FFE9E3; }
 
-  /* ---------- body ---------- */
-  main { flex: 1; display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 0 14mm;
-         padding: 9mm 18mm 0; min-height: 0; }
-  .col { display: flex; flex-direction: column; gap: 8mm; min-height: 0; }
-  h2 { font-size: 62pt; font-weight: 800; color: var(--navy); line-height: 1;
-       padding-bottom: 2.5mm; border-bottom: 1.2mm solid var(--blue); margin-bottom: 4mm; }
-  h2 small { color: var(--blue); font-size: 62pt; margin-right: 4mm; }
-  ul { list-style: none; }
-  li { padding-left: 9mm; position: relative; margin-bottom: 2mm; color: var(--ink2); }
-  li::before { content: ""; position: absolute; left: 0; top: 4.2mm; width: 3.6mm; height: 3.6mm;
-               background: var(--blue); border-radius: 50%; }
-  b, strong { color: var(--ink); }
-  .cap { font-size: 30pt; color: #5A6273; margin-top: 2.5mm; }
-  .cap b { color: var(--navy); }
-  ol.obj { list-style: none; counter-reset: o; }
-  ol.obj li::before { counter-increment: o; content: counter(o); width: 9mm; height: 9mm;
-                      top: 1.4mm; left: 0; color: #fff; font-size: 25pt; font-weight: 700;
-                      display: grid; place-items: center; }
-  ol.obj li { padding-left: 13mm; }
+  /* ---------- bento body ---------- */
+  main { flex: 1; min-height: 0; padding: 12mm 18mm 0;
+         display: grid; gap: 11mm;
+         grid-template-columns: 296mm 1fr 296mm;
+         grid-template-rows: 1fr 1fr 206mm;
+         grid-template-areas:
+           "intro hero res"
+           "obj   hero chart"
+           "meth  meth concl"; }
+  .tile { background: #fff; border: .7mm solid var(--line); border-radius: 9mm; padding: 9mm 10mm;
+          display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  h2 { display: flex; align-items: center; gap: 4mm; font-size: 46pt; font-weight: 800;
+       line-height: 1; margin-bottom: 6mm; color: var(--ink); }
+  h2 i { font-style: normal; width: 15mm; height: 15mm; border-radius: 50%; background: var(--coral);
+         color: #fff; font-size: 30pt; display: grid; place-items: center; flex: none; }
+  p.lead { font-size: 32pt; color: var(--ink2); line-height: 1.3; }
 
-  /* figure 1: the gap */
-  .gap { border: .8mm solid var(--line); border-radius: 4mm; padding: 5mm; background: var(--soft); }
-  .gap .docs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4mm; }
-  .doc { background: #fff; border: .8mm solid var(--line); border-radius: 3mm; padding: 4mm;
-         text-align: center; }
-  .doc b { display: block; font-size: 37pt; }
-  .doc span { font-size: 30pt; color: var(--ink2); }
-  .neq { font-size: 74pt; font-weight: 800; color: var(--red); line-height: 1; }
-  .down { text-align: center; color: var(--ink2); font-size: 41pt; line-height: 1.1; }
-  .ims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .ims div { text-align: center; padding: 3mm 1mm; border-radius: 3mm; font-weight: 700;
-             font-size: 32pt; color: #fff; }
-  .loss { margin-top: 4mm; text-align: center; color: var(--red); font-weight: 700; font-size: 34pt; }
+  /* 1 introduction */
+  .intro { grid-area: intro; }
+  .match { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3mm;
+           margin: 1mm 0 5mm; }
+  .doc { background: var(--sand); border-radius: 6mm; padding: 5mm 3mm 4mm; text-align: center; }
+  .doc svg.ic { font-size: 62pt; color: var(--deep); stroke-width: 1.6; }
+  .doc b { display: block; font-size: 31pt; line-height: 1.1; margin-top: 2mm; }
+  .vs { font-size: 30pt; font-weight: 700; color: var(--coral); text-align: center; line-height: 1.05; }
+  .vs span { display: block; font-size: 60pt; }
+  .acts { display: flex; gap: 3mm; margin-bottom: 5mm; }
+  .acts div { flex: 1; text-align: center; border-radius: 20mm; padding: 2mm 0; font-size: 29pt;
+              font-weight: 700; }
 
-  /* figure 2: pipeline */
-  .pipe { position: relative; padding-left: 2mm; }
-  .pipe::before { content: ""; position: absolute; left: 10.5mm; top: 8mm; bottom: 10mm;
-                  width: .9mm; background: var(--line); }
-  .step { display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; margin-bottom: 4.5mm;
-          position: relative; }
-  .num { width: 17mm; height: 17mm; border-radius: 50%; background: #fff; border: 1mm solid var(--blue);
-         color: var(--blue); font-weight: 800; font-size: 34pt; display: grid; place-items: center; }
-  .step b { display: block; font-size: 37pt; line-height: 1.15; }
-  .step span { font-size: 31pt; color: var(--ink2); }
-  .chips { display: flex; gap: 3mm; margin-top: 2mm; }
-  .chip { border: .8mm solid var(--blue); border-radius: 10mm; padding: 1mm 4mm; font-size: 30pt;
-          color: var(--navy); background: #EEF4FF; }
-  .chip.dim { border-color: var(--line); background: #fff; }
+  .big { margin-top: auto; display: flex; align-items: center; gap: 5mm; border-top: .7mm dashed var(--line);
+         padding-top: 4mm; }
+  .big b { font-size: 60pt; color: var(--coral); font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -1pt; }
+  .big span { font-size: 28pt; line-height: 1.2; color: var(--ink2); }
 
-  /* figure 3: worked example */
-  .ex { border: .8mm solid var(--line); border-radius: 4mm; overflow: hidden; }
-  .ex .inv { height: 150mm; overflow: hidden; background: #fff; border-bottom: .8mm solid var(--line); }
-  .ex .inv img { width: 100%; display: block; margin-top: -2mm; }
-  table { border-collapse: collapse; width: 100%; }
-  .cmp td, .cmp th { padding: 2mm 4mm; font-size: 31pt; text-align: left; border-bottom: .5mm solid #E3E8F2; }
-  .cmp th { background: var(--soft); color: var(--navy); font-size: 30pt; }
-  .cmp td.m { font-family: Consolas, 'Courier New', monospace; font-size: 30pt; }
-  .ok { color: var(--green); font-weight: 700; }
-  .bad { color: var(--red); font-weight: 800; }
-  .verdict { background: #FFF4E5; border-top: 1mm solid var(--amber); padding: 3.5mm 5mm; font-size: 32pt; }
-  .verdict b { color: var(--amber); }
+  /* 2 objectives and hypothesis */
+  .obj { grid-area: obj; }
+  .objs { display: flex; flex-direction: column; gap: 9mm; margin: 3mm 0 auto; }
+  .objs div { display: flex; align-items: center; gap: 6mm; font-size: 33pt; line-height: 1.2; }
+  .objs svg.ic { font-size: 50pt; color: var(--coral); padding: 3mm; background: var(--blush);
+                 border-radius: 6mm; width: 20mm; height: 20mm; box-sizing: content-box; }
+  .hyp { margin-top: auto; background: var(--ink); color: #fff; border-radius: 6mm; padding: 5mm 7mm;
+         font-size: 31pt; line-height: 1.3; }
+  .hyp b { display: block; color: #FFB4A6; font-size: 28pt; letter-spacing: 1.5pt; text-transform: uppercase;
+           margin-bottom: 1mm; }
 
-  /* results */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-  .stat { background: var(--soft); border-radius: 4mm; padding: 3mm 4mm 4mm; }
-  .stat b { display: block; font-size: 67pt; color: var(--blue); line-height: 1.05; font-weight: 800; }
-  .stat span { font-size: 29pt; color: var(--ink2); line-height: 1.15; display: block; }
-  .acc td, .acc th { padding: 1.4mm 3mm; font-size: 31pt; border-bottom: .5mm solid #E3E8F2; }
-  .acc th { text-align: left; background: var(--soft); color: var(--navy); font-size: 30pt; }
-  .acc td:nth-child(2), .acc td:nth-child(3), .acc th:nth-child(2), .acc th:nth-child(3) { text-align: right; }
-  .acc tr.tot td { font-weight: 800; border-bottom: none; border-top: .9mm solid var(--navy); }
-  svg text { font-family: 'Segoe UI', Arial, sans-serif; }
-  .note { border-left: 1.5mm solid var(--amber); padding: 2mm 4mm; background: #FFF8F0; font-size: 31pt;
-          color: var(--ink2); }
+  /* hero */
+  .hero { grid-area: hero; background: linear-gradient(170deg, #FDEDE8 0%, #FFF8F2 55%, var(--sage) 140%);
+          border: none; align-items: center; padding: 11mm 10mm 9mm; }
+  .hero h3 { font-size: 52pt; line-height: 1.1; text-align: center; font-weight: 800; letter-spacing: -.5pt; }
+  .hero h3 em { font-style: normal; color: var(--coral); }
+  .hero .sub { font-size: 32pt; color: var(--ink2); text-align: center; margin-top: 3mm; }
+  .phones { display: flex; gap: 14mm; margin-top: 8mm; align-items: flex-start; }
+  .phone { width: 164mm; }
+  .phone .frame { background: #1B1715; border-radius: 17mm; padding: 3.6mm; box-shadow: 0 6mm 14mm rgba(122,36,25,.22); }
+  .phone .screen { border-radius: 13.6mm; overflow: hidden; height: 350mm; background: #fff; }
+  .phone img { width: 100%; display: block; }
+  .phone .lab { text-align: center; margin-top: 5mm; font-size: 32pt; font-weight: 700; }
+  .phone .lab span { display: inline-block; background: #fff; border: .7mm solid var(--line);
+                     border-radius: 20mm; padding: 1mm 8mm; }
+  .feat { display: flex; flex-wrap: wrap; justify-content: center; gap: 3.5mm 4mm; margin-top: auto; }
+  .feat span { display: inline-flex; align-items: center; gap: 2.5mm; background: #fff; border-radius: 20mm;
+               padding: 2mm 6mm; font-size: 29pt; color: var(--ink2); border: .7mm solid var(--line); }
+  .feat svg.ic { color: var(--coral); font-size: 32pt; }
 
-  .new { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
-  .new div { border: .8mm solid var(--line); border-radius: 3mm; padding: 3mm 4mm; font-size: 30pt;
-             color: var(--ink2); line-height: 1.2; }
-  .new div b { display: block; font-size: 33pt; color: var(--navy); }
-  .hyp { border-left: 2mm solid var(--blue); background: var(--soft); padding: 4mm 5mm;
-         font-size: 34pt; font-style: italic; color: var(--navy); line-height: 1.3; }
-  .msg { border: .8mm solid var(--line); border-radius: 4mm; overflow: hidden; }
-  .msg div { padding: 3mm 5mm; font-size: 30pt; line-height: 1.3; border-bottom: .6mm solid #E3E8F2; }
-  .msg div i { font-style: normal; display: inline-block; min-width: 14mm; font-size: 24pt; font-weight: 700;
-               color: #fff; background: var(--navy); border-radius: 2mm; padding: 0 2mm; margin-right: 3mm; text-align: center; }
-  .msg .wa { background: #E7F8EE; border-bottom: none; }
-  .concl { background: var(--navy); color: #fff; border-radius: 4mm; padding: 5mm 6mm; font-size: 33pt; }
-  .concl b { color: #9DBEFF; }
+  /* 5 results */
+  .res { grid-area: res; background: var(--ink); color: #fff; border: none; }
+  .res h2 { color: #fff; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: 1; }
+  .stat { background: rgba(255,255,255,.07); border-radius: 6mm; padding: 4mm 5mm;
+          display: flex; flex-direction: column; justify-content: center; }
+  .stat b { font-size: 72pt; line-height: 1; font-weight: 800; color: #FF8A73; letter-spacing: -1pt; }
+  .stat span { font-size: 28pt; line-height: 1.2; color: #EDE3D9; margin-top: 2mm; }
+  .chart { grid-area: chart; }
+  .chart .cap { font-size: 28pt; color: var(--mute); margin-top: auto; line-height: 1.25; }
+  .gapnote { display: flex; gap: 4mm; align-items: flex-start; background: var(--sand); border-radius: 5mm;
+             padding: 3.5mm 5mm; font-size: 28pt; line-height: 1.25; color: var(--ink2); margin-top: 4mm; }
+  .gapnote svg.ic { font-size: 36pt; color: #8A5A12; margin-top: 1mm; }
 
-  footer { padding: 4mm 18mm 5mm; font-size: 25pt; color: #4A5163; line-height: 1.3;
-           border-top: .8mm solid var(--line); margin-top: 6mm; }
-  footer b { color: var(--navy); }
+  /* 4 methodology */
+  .meth { grid-area: meth; }
+  .flow { display: flex; align-items: flex-start; flex: 1; padding-top: 2mm; }
+  .st { flex: 1; text-align: center; padding: 0 1mm; }
+  .st .ring { width: 48mm; height: 48mm; border-radius: 50%; margin: 0 auto 4mm; display: grid; place-items: center;
+              background: var(--blush); color: var(--coral); }
+  .st .ring svg.ic { font-size: 78pt; stroke-width: 1.8; }
+  .st b { display: block; font-size: 40pt; line-height: 1.1; }
+  .st span { display: block; font-size: 30pt; line-height: 1.2; color: var(--ink2); margin-top: 1.5mm; }
+  .arr { color: #D9C9B6; font-size: 48pt; margin-top: 16mm; flex: none; }
+  .arr svg.ic { stroke-width: 2.4; }
+  .data { display: flex; gap: 4mm; align-items: center; border-top: .7mm dashed var(--line); padding-top: 5mm;
+          font-size: 28pt; color: var(--ink2); }
+  .data b { color: var(--ink); }
+  .data .pill { background: var(--sand); border-radius: 20mm; padding: 1.5mm 6mm; }
+
+  /* 6 conclusion */
+  .concl { grid-area: concl; background: linear-gradient(160deg, var(--green) 0%, #1E4224 100%); color: #fff; border: none; }
+  .concl h2 { color: #fff; }
+  .concl h2 i { background: #fff; color: var(--green); }
+  .concl p { font-size: 35pt; line-height: 1.3; }
+  .concl .ok { display: inline-flex; align-items: center; gap: 4mm; align-self: flex-start;
+               background: rgba(255,255,255,.14); border-radius: 20mm; padding: 2.5mm 7mm 2.5mm 4mm;
+               font-size: 34pt; font-weight: 700; margin-bottom: 5mm; }
+  .concl .ok svg.ic { font-size: 46pt; color: #B5E3B0; }
+  .concl .next { margin-top: auto; font-size: 28pt; color: #D8EAD6; line-height: 1.3; }
+  .concl .next b { color: #fff; }
+
+  footer { padding: 6mm 18mm 6mm; font-size: 25pt; color: var(--mute); line-height: 1.3; }
+  footer b { color: var(--ink2); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></defs></svg>
 
 <div class="annex">
   <div class="c a1">Aavishkar</div>
@@ -142,197 +186,154 @@
 </div>
 
 <div class="title">
-  <h1><b>Pocket CA:</b> Reading GST Invoices on a Phone to Protect the<br>Input Tax Credit of Small Businesses</h1>
-  <p>Invoice photo → GSTR-2B match → the right IMS action, explained in English, हिंदी or मराठी</p>
+  <div class="mark"><svg class="ic"><use href="#i-receipt"/></svg></div>
+  <div>
+    <h1>Pocket CA</h1>
+    <p>Reading GST invoices on a phone to protect the input tax credit of small businesses</p>
+  </div>
 </div>
 
 <main>
-<!-- ================= column 1 ================= -->
-<div class="col">
-  <section>
-    <h2><small>1</small>Introduction</h2>
-    <ul>
-      <li>Since 2022, <b>ITC is allowed only if the invoice appears in the buyer's GSTR-2B</b>
-          (CGST Act s.16(2)(aa)).</li>
-      <li>Since Oct 2024, the buyer must <b>Accept, Reject or keep Pending</b> every supplier
-          invoice in the Invoice Management System (IMS).</li>
-      <li><b>1.49 crore</b> regular taxpayers claim ITC [3]. Most are owner-run, without an
-          accountant on staff.</li>
-    </ul>
+
+  <!-- 1 Introduction -->
+  <section class="tile intro">
+    <h2><i>1</i>Introduction</h2>
+    <div class="match">
+      <div class="doc"><svg class="ic"><use href="#i-receipt"/></svg><b>Supplier invoice</b></div>
+      <div class="vs"><span>≠</span>must<br>match</div>
+      <div class="doc"><svg class="ic"><use href="#i-landmark"/></svg><b>GSTR-2B</b></div>
+    </div>
+    <div class="acts">
+      <div style="background:var(--sage);color:var(--green)">Accept</div>
+      <div style="background:var(--blush);color:var(--deep)">Reject</div>
+      <div style="background:var(--sand);color:#6B4020">Pending</div>
+    </div>
+    <p class="lead">A business may claim tax credit only on invoices its supplier has reported.
+      Each month the owner must check every invoice and act on it in the Invoice Management
+      System. A mismatch left unnoticed is credit lost.</p>
+    <div class="big"><b>1.49 crore</b><span>businesses on the regular GST scheme, most of them sole proprietors</span></div>
   </section>
 
-  <figure>
-    <div class="gap">
-      <div class="docs">
-        <div class="doc"><b>Paper invoice</b><span>what the owner holds</span></div>
-        <div class="neq">≠</div>
-        <div class="doc"><b>GSTR-2B</b><span>what the supplier filed</span></div>
+  <!-- 2 Objectives and hypothesis -->
+  <section class="tile obj">
+    <h2><i>2</i>Objectives</h2>
+    <div class="objs">
+      <div><svg class="ic"><use href="#i-scan-text"/></svg>Read a GST invoice from a phone photo</div>
+      <div><svg class="ic"><use href="#i-git-compare"/></svg>Find every mismatch that puts credit at risk</div>
+      <div><svg class="ic"><use href="#i-languages"/></svg>Explain the right action in the owner’s language</div>
+    </div>
+    <div class="hyp"><b>Hypothesis</b>A phone photo is enough for an owner to take the right
+      action without an accountant.</div>
+  </section>
+
+  <!-- Hero: the product, as the owner sees it -->
+  <section class="tile hero">
+    <h3>Photograph an invoice.<br><em>Know what is at risk, and what to do.</em></h3>
+    <div class="sub">Real screens from the working app, on our test invoices</div>
+    <div class="phones">
+      <div class="phone">
+        <div class="frame"><div class="screen"><img src="img/en_results.png" alt="Results screen in English"></div></div>
+        <div class="lab"><span>English</span></div>
       </div>
-      <div class="down">↓<div style="font-size:32pt">owner must choose, invoice by invoice</div>↓</div>
-      <div class="ims"><div style="background:var(--green)">Accept</div>
-        <div style="background:var(--red)">Reject</div>
-        <div style="background:var(--amber)">Pending</div></div>
-      <div class="loss">Wrong choice or missed deadline (30 Nov, s.16(4)) → credit lost</div>
+      <div class="phone">
+        <div class="frame"><div class="screen"><img src="img/mr_hsn_card.png" alt="A mismatch explained in Marathi"></div></div>
+        <div class="lab"><span>मराठी</span></div>
+      </div>
     </div>
-    <figcaption class="cap"><b>Fig. 1</b> The reconciliation gap a small business faces every month.</figcaption>
-  </figure>
-
-  <section>
-    <h2><small>2</small>Objectives</h2>
-    <ol class="obj">
-      <li>Read the fields of a GST invoice from a phone photo.</li>
-      <li>Detect every GSTR-2B mismatch that puts ITC at risk, down to the HSN line.</li>
-      <li>Turn each result into the correct IMS action, in the owner's language.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2><small>3</small>Hypothesis</h2>
-    <div class="hyp">A phone photo of a GST invoice can be read and matched against GSTR-2B
-      accurately enough for an owner to take the right IMS action <b>without a CA</b>.</div>
-  </section>
-
-  <section>
-    <h2><small>◆</small>What is new</h2>
-    <div class="new">
-      <div><b>Starts from paper</b>the invoice in hand, not a typed register</div>
-      <div><b>HSN-level matching</b>not just invoice totals</div>
-      <div><b>Ends in an action</b>Accept / Reject / Pending, with ₹ at stake</div>
-      <div><b>हिंदी · मराठी</b>reason and next step in plain words</div>
-      <div><b>WhatsApp bot</b>send a photo, get the verdict back</div>
-      <div><b>Two-engine OCR</b>offline PaddleOCR + Gemini Vision</div>
+    <div class="feat">
+      <span><svg class="ic"><use href="#i-target"/></svg>Credit at risk</span>
+      <span><svg class="ic"><use href="#i-lightbulb"/></svg>Reason in plain words</span>
+      <span><svg class="ic"><use href="#i-badge-check"/></svg>Action for the portal</span>
+      <span><svg class="ic"><use href="#i-message-circle"/></svg>Message to the supplier</span>
+      <span><svg class="ic"><use href="#i-languages"/></svg>English · हिंदी · मराठी</span>
     </div>
   </section>
-</div>
 
-<!-- ================= column 2 ================= -->
-<div class="col">
-  <section>
-    <h2><small>4</small>Methodology</h2>
-    <div class="pipe">
-      <div class="step"><div class="num">1</div><div><b>Capture</b>
-        <span>camera, PDF, WhatsApp photo; GSTR-2B CSV from the portal</span></div></div>
-      <div class="step"><div class="num">2</div><div><b>Read</b>
-        <span>two-engine OCR → 7 fields</span>
-        <div class="chips"><span class="chip dim">PaddleOCR · offline</span>
-          <span class="chip">Gemini Vision · live demo</span></div></div></div>
-      <div class="step"><div class="num">3</div><div><b>Validate</b>
-        <span>GSTIN checksum and format checks</span></div></div>
-      <div class="step"><div class="num">4</div><div><b>Match</b>
-        <span>vs GSTR-2B: missing supplier, HSN, rate, tax amount, place of supply, s.17(5)</span></div></div>
-      <div class="step"><div class="num">5</div><div><b>Recommend</b>
-        <span>IMS action + ITC amount at stake</span></div></div>
-      <div class="step"><div class="num">6</div><div><b>Explain</b>
-        <span>English, हिंदी or मराठी; ready message to the supplier</span></div></div>
-    </div>
-    <div class="cap"><b>Fig. 2</b> Pipeline. The same engine serves the app and the WhatsApp bot.</div>
-  </section>
-
-  <figure>
-    <div class="ex">
-      <div class="inv"><img src="../out/invoices/inv_1.png" alt="Demo invoice"></div>
-      <table class="cmp">
-        <tr><th></th><th>Invoice (read)</th><th>GSTR-2B</th></tr>
-        <tr><td>GSTIN</td><td class="m">09AAACR5055K1Z7</td><td class="ok">✓ same</td></tr>
-        <tr><td>Invoice no.</td><td class="m">RT/2026/0547</td><td class="ok">✓ same</td></tr>
-        <tr><td>Tax</td><td class="m">₹2,400</td><td class="ok">✓ same</td></tr>
-        <tr><td>HSN</td><td class="m">1006 (rice)</td><td class="bad">✗ 1905</td></tr>
-      </table>
-      <div class="verdict"><b>Keep Pending in IMS</b> · ₹2,400 ITC at stake · ask the supplier to
-        amend the HSN in GSTR-1</div>
-    </div>
-    <figcaption class="cap"><b>Fig. 3</b> Worked example from the test run: one wrong HSN code
-      in the supplier's filing.</figcaption>
-  </figure>
-
-  <section>
-    <h2 style="font-size:46pt"><small style="font-size:46pt">◆</small>Data</h2>
-    <ul>
-      <li>8 GST invoices (8 suppliers, 8 HSN codes), each read 3 times → 24 reads.</li>
-      <li>6 GSTR-2B files: one clean, five with planted mismatches.</li>
-    </ul>
-  </section>
-</div>
-
-<!-- ================= column 3 ================= -->
-<div class="col">
-  <section>
-    <h2><small>5</small>Results</h2>
+  <!-- 4 Results: headline numbers -->
+  <section class="tile res">
+    <h2><i>4</i>Results</h2>
     <div class="stats">
-      <div class="stat"><b>100%</b><span>fields read correctly (168 / 168)</span></div>
-      <div class="stat"><b>1.73 s</b><span>median time per invoice</span></div>
-      <div class="stat"><b>0</b><span>false alarms on the clean GSTR-2B</span></div>
+      <div class="stat"><b>100%</b><span>of invoice fields read correctly</span></div>
+      <div class="stat"><b>&lt;2 s</b><span>typical time to read one invoice</span></div>
+      <div class="stat"><b>3 / 3</b><span>planted losses found to the rupee</span></div>
+      <div class="stat"><b>0</b><span>false alarms on a clean return</span></div>
     </div>
   </section>
 
-  <figure>
-    <table class="acc">
-      <tr><th>Field</th><th>Correct</th><th>Accuracy</th></tr>
-      <tr><td>Supplier GSTIN</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>Supplier name</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>Invoice number</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>Invoice date</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>Taxable value</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>Total tax</td><td>24 / 24</td><td>100%</td></tr>
-      <tr><td>HSN codes</td><td>24 / 24</td><td>100%</td></tr>
-      <tr class="tot"><td>All fields</td><td>168 / 168</td><td>100%</td></tr>
-    </table>
-    <figcaption class="cap"><b>Table 1</b> Reading accuracy, 24 reads (Gemini Vision).</figcaption>
-  </figure>
-
-  <figure>
-    <!-- 1 user unit = 1 mm; 9.9 mm text = 28 pt -->
-    <svg viewBox="0 0 290 120" width="100%" xmlns="http://www.w3.org/2000/svg">
-      <g font-size="9.9" fill="#3D4350">
-        <text x="0" y="22">Supplier never filed</text>
-        <text x="0" y="60">Wrong HSN code</text>
-        <text x="0" y="98">Wrong tax rate</text>
+  <!-- 4 Results: chart -->
+  <section class="tile chart">
+    <h2 style="font-size:38pt;margin-bottom:5mm">Credit found against credit planted</h2>
+    <!-- 1 unit = 1 mm. Bars: credit the app flagged. Ticks: credit we planted. -->
+    <svg viewBox="0 0 276 132" width="100%" xmlns="http://www.w3.org/2000/svg"
+         font-family="Segoe UI, Arial, sans-serif">
+      <g font-size="9.9" fill="#4A3F35">
+        <text x="0" y="12">Supplier never filed</text>
+        <text x="0" y="54">Wrong HSN code</text>
+        <text x="0" y="96">Wrong tax rate</text>
       </g>
-      <g fill="#045EFE">
-        <rect x="112" y="10" width="140" height="16" rx="2"/>
-        <rect x="112" y="48" width="124.4" height="16" rx="2"/>
-        <rect x="112" y="86" width="37.3" height="16" rx="2"/>
+      <g fill="#E8432A">
+        <rect x="0" y="17" width="200" height="16" rx="4"/>
+        <rect x="0" y="59" width="177.8" height="16" rx="4"/>
+        <rect x="0" y="101" width="53.3" height="16" rx="4"/>
       </g>
-      <g stroke="#111" stroke-width="1.6">
-        <line x1="252" y1="5" x2="252" y2="31"/><line x1="236.4" y1="43" x2="236.4" y2="69"/>
-        <line x1="149.3" y1="81" x2="149.3" y2="107"/>
+      <g stroke="#221E1A" stroke-width="1.8">
+        <line x1="200" y1="13" x2="200" y2="37"/>
+        <line x1="177.8" y1="55" x2="177.8" y2="79"/>
+        <line x1="53.3" y1="97" x2="53.3" y2="121"/>
       </g>
-      <g font-size="9.9" font-weight="700" fill="#111">
-        <text x="256" y="22">₹2,700</text><text x="240" y="60">₹2,400</text><text x="153" y="98">₹720</text>
-      </g>
-      <g font-size="8.5" fill="#5A6273">
-        <rect x="112" y="111" width="8" height="6" fill="#045EFE"/><text x="123" y="117">flagged</text>
-        <line x1="172" y1="110" x2="172" y2="118" stroke="#111" stroke-width="1.6"/><text x="176" y="117">planted</text>
+      <g font-size="9.9" font-weight="700" fill="#221E1A">
+        <text x="205" y="29">₹2,700</text><text x="182.8" y="71">₹2,400</text><text x="58.3" y="113">₹720</text>
       </g>
     </svg>
-    <figcaption class="cap"><b>Fig. 4</b> ITC flagged vs amount planted: <b>3 of 3 exact</b>.</figcaption>
-  </figure>
-
-  <figure>
-    <div class="msg">
-      <div><i>EN</i>Ramesh Traders filed the wrong HSN code: invoice shows 1006 but GSTR-2B shows 1905.</div>
-      <div><i>हिं</i>Ramesh Traders ने गलत HSN कोड लगाया है: invoice में 1006 है लेकिन GSTR-2B में 1905 दिख रहा है।</div>
-      <div><i>मरा</i>Ramesh Traders यांनी चुकीचा HSN कोड file केला आहे: invoice वर 1006 आहे, पण GSTR-2B मध्ये 1905 दिसत आहे.</div>
-    </div>
-    <figcaption class="cap"><b>Fig. 5</b> The Fig. 3 result as the owner sees it.</figcaption>
-  </figure>
-
-  <div class="note"><b>Miss found by the study:</b> IGST in GSTR-2B vs CGST + SGST on the invoice (same total) is not yet caught.</div>
-
-  <section>
-    <h2><small>6</small>Conclusion</h2>
-    <div class="concl">A phone photo is enough to read a GST invoice and find the ITC at risk.
-      <b>The hypothesis holds on our test set.</b> Next: real, skewed phone photos; PaddleOCR
-      as the default engine; the tax-head check.</div>
-    <div class="cap">Limits: clean invoice images, 8 invoices, synthetic GSTR-2B files.</div>
+    <div class="gapnote"><svg class="ic"><use href="#i-triangle-alert"/></svg>
+      <div>One gap surfaced: tax filed under a different head for the same total. It is the next rule to add.</div></div>
+    <div class="cap" style="margin-top:3mm">Bars show credit flagged by the app. Ticks mark the credit we planted.</div>
   </section>
-</div>
+
+  <!-- 3 Methodology -->
+  <section class="tile meth">
+    <h2><i>3</i>Methodology</h2>
+    <div class="flow">
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-camera"/></svg></div>
+        <b>Capture</b><span>photo, PDF or WhatsApp</span></div>
+      <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-scan-text"/></svg></div>
+        <b>Read</b><span>two reading engines, offline and cloud</span></div>
+      <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-shield-check"/></svg></div>
+        <b>Validate</b><span>tax ID and format checks</span></div>
+      <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-git-compare"/></svg></div>
+        <b>Match</b><span>line by line against GSTR-2B</span></div>
+      <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-circle-check"/></svg></div>
+        <b>Recommend</b><span>accept, reject or keep pending</span></div>
+      <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+      <div class="st"><div class="ring"><svg class="ic"><use href="#i-message-circle"/></svg></div>
+        <b>Explain</b><span>in the owner’s language</span></div>
+    </div>
+    <div class="data"><b>Test design</b>
+      <span class="pill">8 invoices, each read 3 times</span>
+      <span class="pill">6 GSTR-2B files, 5 with planted mismatches</span></div>
+  </section>
+
+  <!-- 5 Conclusion -->
+  <section class="tile concl">
+    <h2><i>5</i>Conclusion</h2>
+    <div class="ok"><svg class="ic"><use href="#i-badge-check"/></svg>Hypothesis supported</div>
+    <p>On our test set a phone photo is enough to find the credit at risk
+      and name the action that protects it.</p>
+    <div class="next"><b>Next</b> real phone photos in shop conditions, the tax head check,
+      and the offline engine as default.<br><b>Limits</b> clean images and a small test set.</div>
+  </section>
+
 </main>
 
-<footer><b>References</b> [1] CGST Act, 2017, s.16(2)(aa), s.16(4), s.17(5), CBIC.
-  [2] GSTN, Advisory on the Invoice Management System, 2024.
-  [3] GSTN, GST Statistics: 9 Years Report, as on 30 Jun 2026.
-  [4] Deloitte India, GST@9 Survey, 2026.
-  [5] Journal of Tax Reform 10(3), 2024: blocked credit and MSMEs.</footer>
+<footer><b>References</b>
+  CGST Act 2017, sections 16 and 17, CBIC ·
+  GSTN advisory on the Invoice Management System, 2024 ·
+  GSTN, GST Statistics: Nine Years Report, 2026 ·
+  Deloitte India, GST@9 Survey, 2026 ·
+  Journal of Tax Reform, 2024, on blocked credit and MSMEs</footer>
 </body>
 </html>
