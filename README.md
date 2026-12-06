@@ -50,12 +50,15 @@ app/        React Native (Expo) mobile app
 backend/    FastAPI service: OCR, extraction, reconciliation, AI routes, WhatsApp webhooks
 landing/    Static landing page (deployed to GitHub Pages)
 demoData/   Sample GSTR-2B CSVs covering the different mismatch cases
-docs/       PRD, TRD, design system, user flow and security notes
+docs/       Demo setup runbook, PRD, TRD, design system, user flow and security notes
+scripts/    start-demo.ps1: start backend + ngrok tunnel and check them
 ```
 
 ---
 
 ## Running locally
+
+> Running a live demo (WhatsApp bot, phones on other networks)? See [docs/DEMO_SETUP.md](docs/DEMO_SETUP.md).
 
 Needs Python 3.12+ and Node 20+.
 
@@ -123,21 +126,13 @@ cd backend
 python scripts/test_whatsapp_webhook.py
 ```
 
-**Connect a real WhatsApp number:**
+**Connect a real WhatsApp number:** Meta has to reach the backend over HTTPS, so the backend runs behind an ngrok tunnel on a fixed domain. The full walkthrough, from Meta app to a permanent token, number registration, webhook and the pitfalls hit along the way, is in **[docs/DEMO_SETUP.md](docs/DEMO_SETUP.md)**.
 
-1. On [Meta for Developers](https://developers.facebook.com), create a Business app and add the WhatsApp product.
-2. From WhatsApp → API Setup, copy the access token and the **Phone number ID** into `WHATSAPP_ACCESS_TOKEN` and `WHATSAPP_PHONE_ID`. Add your own number as a test recipient.
-3. Copy App Settings → Basic → App Secret into `WHATSAPP_APP_SECRET`, and set `WHATSAPP_VERIFY_TOKEN` to any random string. Restart the backend.
-4. Meta must reach the backend over HTTPS. For local testing, run a tunnel:
+Once that one-time setup is done, start the backend and tunnel and check both:
 
-   ```bash
-   cloudflared tunnel --url http://localhost:8000
-   ```
-
-   The URL changes each time the tunnel restarts; deploy the backend for a fixed one.
-5. In WhatsApp → Configuration, set the callback URL to `https://<tunnel-or-host>/api/v1/webhooks/whatsapp`, enter your verify token, and subscribe to the **messages** field.
-
-The temporary access token expires after 24 hours; create a System User token in Business Settings for a lasting one.
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1
+```
 
 ---
 
