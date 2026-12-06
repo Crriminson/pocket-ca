@@ -92,7 +92,7 @@ def journey() -> str:
             b.append(text(x + w / 2, 268 + k * 38, ln, "s", "middle"))
         if i < len(steps) - 1:
             b.append(arrow(x + w + 2, 185, x + w + gap - 2, 185))
-    b.append(text(600, 410, "English · हिंदी · मराठी   |   App or WhatsApp", "t", "middle"))
+    b.append(text(600, 410, "English · हिंदी   |   App or WhatsApp", "t", "middle"))
     return svg(440, "".join(b), "User journey")
 
 
@@ -119,7 +119,7 @@ def architecture() -> str:
     b.append(arrow(1002, 342, 1002, 368))
     # outputs
     b.append(arrow(1002, 512, 1002, 560))
-    b.append(box(640, 565, 540, 120, "Explain: EN · हिंदी · मराठी", r=18,
+    b.append(box(640, 565, 540, 120, "Explain: English · हिंदी", r=18,
                  fill=GREEN_BG, stroke=GREEN))
     b.append(arrow(635, 625, 585, 625))
     b.append(box(20, 565, 560, 120, "📱 App  ·  💬 WhatsApp bot", r=18))
@@ -162,7 +162,7 @@ def business() -> str:
 def moats() -> str:
     items = [("🔁", "Data loop", "each fix sharpens rules per supplier + HSN"),
              ("⚖️", "Law in the engine", "IMS · s.16(2)(aa) · s.16(4) · s.17(5)"),
-             ("🗣️", "Vernacular", "reason → action in हिंदी / मराठी"),
+             ("🗣️", "Vernacular", "reason → action in हिंदी; मराठी interface"),
              ("💬", "Distribution", "WhatsApp + CA partners"),
              ("📴", "Offline engine", "PaddleOCR → near-zero cost per scan")]
     b = []

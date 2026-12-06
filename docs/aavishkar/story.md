@@ -32,7 +32,7 @@ and desktops, not for a shop owner with a phone.
 
 Existing GST software reconciles 2B against purchase *registers* someone has
 already typed in. Nobody starts from the **paper invoice in the owner's hand**,
-explains the mismatch in plain Hindi or Marathi, and maps it to the IMS button.
+explains the mismatch in plain Hindi, and maps it to the IMS button.
 
 ## Hypothesis
 
@@ -47,7 +47,7 @@ without a CA.
 2. Match: against GSTR-2B at the **HSN line level**: missing supplier, wrong
    HSN, wrong rate, tax delta, place of supply, s.17(5) blocked credit.
 3. Recommend: the IMS action (Accept / Reject / Pending-Hold) and the ITC at stake.
-4. Explain: plain-language reason in English, Hindi or Marathi, plus a ready
+4. Explain: plain-language reason in English or Hindi, plus a ready
    WhatsApp message to the supplier.
 5. Measure: 8 demo invoices × 3 reads, and 6 GSTR-2B scenarios with planted
    mismatches (see `research/RESULTS.md`).
@@ -68,7 +68,7 @@ without a CA.
   Vision. The live demo uses Gemini Vision for speed.
 - **HSN-level matching**, not just invoice totals.
 - **IMS-native:** every result ends in Accept / Reject / Pending.
-- **Three languages:** English, हिंदी, मराठी.
+- **Languages:** reasons and actions in English and हिंदी; the app interface also in मराठी.
 - **WhatsApp bot:** send a photo, get the verdict back in the same chat; no app needed.
 - **Early warning** before the s.16(4) deadline.
 - **Ask a CA:** answers grounded in GST law text (retrieval over the Act and
@@ -97,7 +97,8 @@ without a CA.
    supplier and HSN.
 2. **Law-encoded engine:** IMS, s.16(2)(aa), s.16(4), s.17(5) built in, and
    updated as rules change.
-3. **Vernacular explanation:** Hindi and Marathi, from reason to action.
+3. **Vernacular explanation:** reason to action in Hindi; Marathi interface
+   (Marathi reason text is on the roadmap).
 4. **Distribution through WhatsApp and CAs**, where small owners already are.
 5. **Offline engine** (PaddleOCR) so cost per scan can fall to near zero.
 
