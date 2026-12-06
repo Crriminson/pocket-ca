@@ -21,6 +21,12 @@ An owner-run shop, trader or small manufacturer registered as a regular GST taxp
 
 ## 2. Originality
 
+**Who are your competitors, and how do you compare on price?**
+TallyPrime, Zoho Books, myBillBook and ClearTax all match GSTR-2B, starting from records typed into their own books (C1 to C4). Their prices run from about ₹3,490 a year to ₹750 a month, or on request, and an accountant costs ₹500 to ₹5,000 a month (F7). We start from the invoice photo, explain in Hindi or Marathi, and our estimated price is ₹199 a month (A3).
+
+**What stops Tally or Zoho from adding photo reading?**
+Nothing stops them adding a camera, and we list that as our biggest threat. Their product is built around the bookkeeper's ledger, while ours is built around the owner holding the invoice, explaining in the owner's language and ending in the portal action. Our advantage is that focus, plus the record of real mismatches we build from use.
+
 **Tally, ClearTax and others already reconcile GSTR-2B. What is new?**
 Those tools reconcile 2B against a purchase register that someone has already typed in. Pocket CA starts from the paper invoice in the owner's hand, matches line by line at HSN and rate level, and ends in the exact portal action. It explains the reason in Hindi or Marathi and drafts the supplier message.
 
@@ -96,6 +102,12 @@ There are 1.49 crore regular GST taxpayers who claim credit (F2). Applying the p
 
 **How will you make money?**
 A few free scans each month, then ₹199 a month for unlimited checks, which is our estimated price and sits below the lowest accountant fee (A3, F7). A partner plan lets one accountant manage many clients. At the three year goal that is about ₹13.6 crore a year (A4), which is an estimate.
+
+**What does one scan cost you, and is the business profitable?**
+At Google's listed price for the reading model, one invoice costs about ₹0.20 to read, so a month of fifty invoices costs about ₹10 to serve (A5, A6). That leaves most of the ₹199 for servers, support and growth; both figures are our estimates. The offline engine can bring the reading cost close to zero.
+
+**What are your TAM, SAM and SOM?**
+TAM is 1.49 crore regular GST taxpayers, who claim credit (F2). SAM is about 1.14 crore sole proprietors, applying the GSTN proprietorship share, and SOM is about 57,000 businesses in three years, half a percent of SAM (A1, A2). SAM and SOM are our estimates.
 
 **Why would an owner pay when the portal is free?**
 The portal shows the data but not what it means or what to click. One caught mismatch can be worth more than a year of the subscription; in our test month it was ₹5,820 [R].

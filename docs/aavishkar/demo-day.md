@@ -47,7 +47,7 @@ shop photos."
 - [ ] One full scan tested over mobile data, not only Wi-Fi.
 - [ ] Demo video on the phone, on the laptop and on a USB stick.
 - [ ] Deck on the laptop and the USB stick, as PPTX and PDF.
-- [ ] Printed handouts, at least 15 copies, two pages each.
+- [ ] Printed handouts, at least 15 copies, three pages each.
 - [ ] Poster rolled in a tube, with tape and pins.
 - [ ] Q&A bank read once out loud.
 
