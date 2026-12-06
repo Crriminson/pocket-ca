@@ -43,6 +43,21 @@ Checked 2026-12-06.
 | A2 | SOM = 0.5% of SAM in 3 years | ≈57,000 businesses | conservative early adoption |
 | A3 | Price | ₹199 per month | well under the ₹500 floor of F7 |
 | A4 | Revenue at SOM | ≈₹13.6 crore a year (57,176 × ₹199 × 12) | A2 × A3 |
+| A5 | Reading cost per invoice, cloud reader | about ₹0.20 | Google's listed price for Gemini 3.5 Flash-Lite, $0.30 / $2.50 per million input / output tokens ([ai.google.dev pricing](https://ai.google.dev/gemini-api/docs/pricing)), at an assumed 3,000 input and 500 output tokens per invoice ≈ $0.002, at ₹90 to the dollar |
+| A6 | Reading cost for a typical month | about ₹10, or 5% of ₹199 | an assumed 50 invoices a month × A5; server and support costs not included; the offline engine lowers it further |
+
+## Competitors (checked 2026-12-06; prices as the vendor shows them)
+
+| # | Product | Reconciles with GSTR-2B | Starts from | Lowest price found | Source |
+|---|---|---|---|---|---|
+| C1 | TallyPrime | yes, auto-reconciles GSTR-2A/2B | entries in its own books | plans from ₹750 a month + GST | [tallysolutions.com/upgrade](https://tallysolutions.com/upgrade/) (search listing; page refuses automated reads); [Tally GST software](https://tallysolutions.com/gst-software/) |
+| C2 | Zoho Books | yes, from the Standard plan (third-party guide) | entries in its own books | Standard ₹749 a month billed annually, excl. taxes | [zoho.com/in/books/pricing](https://www.zoho.com/in/books/pricing/); [Patron Accounting guide](https://www.patronaccounting.com/blog/zoho-books-pricing-india-2026) |
+| C3 | myBillBook | yes, "Automatically match your purchases with GSTR-2B" | its own purchase bills | Plus ₹3,490 a year (≈ ₹291 a month); plan with reconciliation not stated | [mybillbook.in/pricing-plans](https://mybillbook.in/pricing-plans); [reconciliation page](https://mybillbook.in/s/gst-reconciliation-software/) |
+| C4 | ClearTax (Clear GST) | yes | uploaded purchase register | price on request | [ClearTax reconciliation page](https://cleartax.in/s/gst-reconciliation-software/) (page now gone); [SoftwareSuggest listing](https://www.softwaresuggest.com/cleartax/pricing) |
+| C5 | A chartered accountant | yes, done by hand | the owner's papers | ₹500–₹5,000 a month | F7 |
+
+None of C1 to C4 says on these pages that it explains a mismatch in Hindi or Marathi or
+starts from a photo of the paper invoice. We say "not found on their product pages", never "they cannot".
 
 ## Our measurements
 

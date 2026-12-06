@@ -235,24 +235,31 @@ async function phone(file) {
     { x: 8.6, y: 4.2, w: 3.85, h: 2.3, fontSize: 15 });
   s.addNotes("Eight invoices, each read three times: every one of the 168 fields correct, about one point seven seconds per read. Six GSTR-2B files: three with a planted loss, all three found to the rupee, and no false alarm on the clean file. We also report what it missed: IGST against CGST plus SGST for the same total. Limits: clean images, small sample, synthetic files.");
 
-  // ======================= 8. Market =======================
+  // ======================= 8. Market: TAM, SAM, SOM =======================
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
-  T(s, "Market");
-  card(s, 0.6, 1.5, 6.9, 4.9);
-  const fun = [["Regular GST businesses who claim credit", "1.49 crore", 6.1, false], ["Sole proprietors among them", "1.14 crore", 4.69, true],
-    ["Our three year goal", "57,000", 0.06, true]];
-  for (let i = 0; i < fun.length; i++) {
-    const y = 1.85 + i * 1.35;
-    text(s, fun[i][0], { x: 0.95, y, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.ink });
-    text(s, fun[i][1], { x: 5.0, y: y - 0.05, w: 2.25, h: 0.45, fontSize: 22, bold: true, color: HEX.teal, align: "right" });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.95, y: y + 0.5, w: Math.max(fun[i][2], 0.08), h: 0.38, rectRadius: 0.06,
-      fill: fun[i][3] ? { color: HEX.teal, transparency: 35 } : { color: HEX.teal }, line: { type: "none" } });
+  T(s, "Market: TAM, SAM and SOM");
+  const rings = [ // x, y, d, fill, transparency, tag, value, label, label y offset, text colour
+    [0.9, 1.45, 5.0, HEX.tealSoft, 0, "TAM", "1.49 crore", "regular GST businesses that claim credit", 0.35, HEX.ink],
+    [1.65, 2.95, 3.5, HEX.teal, 55, "SAM", "1.14 crore", "sole proprietors among them", 0.3, HEX.ink],
+    [2.6, 4.85, 1.6, HEX.teal, 0, "SOM", "57,000", "in three years", 0.3, "FFFFFF"]];
+  for (const [x, y, d, fill, tr, tag, val, lab, off, col] of rings) {
+    s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill, transparency: tr }, line: { color: "FFFFFF", width: 1.5 } });
+    const tw = Math.min(d - 0.3, 3.2);
+    text(s, [{ text: tag + "  ", options: { bold: true, fontSize: 13, charSpacing: 1 } }, { text: val, options: { bold: true, fontSize: d > 2 ? 22 : 17, breakLine: true } },
+      { text: lab, options: { fontSize: d > 2 ? 13 : 11 } }],
+      { x: x + (d - tw) / 2, y: y + off, w: tw, h: d > 2 ? 0.95 : 0.85, align: "center", color: col });
   }
-  text(s, "Source GSTN, 2026. Lighter bars are our estimates.", { x: 0.95, y: 5.85, w: 6.2, h: 0.35, fontSize: 11, color: HEX.mute });
-  await iconRow(s, 7.9, 1.6, "map-pin", "Home market first", "Maharashtra has 20.6 lakh active GST taxpayers, and Marathi is built in", 4.0);
-  await iconRow(s, 7.9, 3.0, "users", "Who it serves", "owner run shops and traders without an accountant on staff", 4.0);
-  await iconRow(s, 7.9, 4.4, "trending-up", "Why now", "the new portal workflow made matching a monthly task for every buyer", 4.0);
-  s.addNotes("One point four nine crore regular GST businesses claim this credit. Most are sole proprietors. Our goal is modest: half a percent of them in three years, about fifty seven thousand. We start in Maharashtra, where the app already speaks Marathi.");
+  text(s, "Rings are not to scale", { x: 0.9, y: 6.55, w: 5, h: 0.3, fontSize: 10, color: HEX.mute });
+  card(s, 6.6, 1.5, 6.1, 2.25);
+  text(s, [{ text: "How we sized it", options: { bold: true, color: HEX.ink, fontSize: 17, breakLine: true } },
+    { text: "TAM  ", options: { bold: true, color: HEX.teal } }, { text: "the GSTN count of regular taxpayers, who claim credit", options: { breakLine: true } },
+    { text: "SAM  ", options: { bold: true, color: HEX.teal } }, { text: "TAM times the proprietorship share of 76.9%, our estimate", options: { breakLine: true } },
+    { text: "SOM  ", options: { bold: true, color: HEX.teal } }, { text: "half a percent of SAM in three years, our estimate" }],
+    { x: 6.9, y: 1.7, w: 5.6, h: 1.95, fontSize: 14, paraSpaceAfter: 4 });
+  await iconRow(s, 6.6, 4.1, "map-pin", "Home market first", "Maharashtra has 20.6 lakh active GST taxpayers, and Marathi is built in", 4.9);
+  await iconRow(s, 6.6, 5.3, "trending-up", "Why now", "the new portal workflow made matching a monthly task for every buyer", 4.9);
+  text(s, "Source GSTN, GST Statistics: Nine Years Report, 2026", { x: 6.6, y: 6.55, w: 6, h: 0.3, fontSize: 10, color: HEX.mute });
+  s.addNotes("Total addressable market: one point four nine crore regular GST businesses, the ones who claim this credit. Serviceable: about one point one four crore sole proprietors, using the GSTN proprietorship share, which is our estimate. Obtainable: half a percent of that in three years, about fifty seven thousand. We start in Maharashtra, where the app already speaks Marathi.");
 
   // ======================= 9. Business model =======================
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
@@ -271,7 +278,36 @@ async function phone(file) {
   await iconRow(s, 7.5, 1.6, "smartphone", "Free to start, then ₹199 a month", "a few free scans every month, then unlimited checks", 4.3);
   await iconRow(s, 7.5, 3.0, "users", "A partner plan for accountants", "one dashboard for many small clients, growing their practice", 4.3);
   await iconRow(s, 7.5, 4.4, "message-circle", "WhatsApp as the front door", "no install needed to try it with one photo", 4.3);
-  s.addNotes("Freemium. A few free scans a month, then a hundred and ninety nine rupees, well under the cheapest accountant. A partner plan lets accountants serve many small clients. WhatsApp is the low friction way in. At the goal that is about thirteen point six crore a year; these are our estimates.");
+  await iconRow(s, 7.5, 5.8, "indian-rupee", "About ₹0.20 to read an invoice", "so a month of fifty invoices costs about ₹10 to serve, our estimate", 4.3);
+  s.addNotes("Freemium. A few free scans a month, then a hundred and ninety nine rupees, well under the cheapest accountant. A partner plan lets accountants serve many small clients. WhatsApp is the low friction way in. Reading one invoice in the cloud costs about twenty paise at Google's listed price, so the margin is healthy, and the offline engine lowers it further. At the goal that is about thirteen point six crore a year; these are our estimates.");
+
+  // ======================= 9b. Competitors =======================
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
+  T(s, "Competitors");
+  const hd = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, fontSize: 13 } });
+  const yes = { text: "✓", options: { color: HEX.okFg, bold: true, align: "center", fontSize: 16 } };
+  const no = { text: "—", options: { color: HEX.mute, align: "center" } };
+  const rowsC = [
+    ["Pocket CA", "a photo of the paper invoice", yes, yes, "₹199 a month, our estimate"],
+    ["A chartered accountant", "the owner’s papers", yes, yes, "₹500 to ₹5,000 a month"],
+    ["TallyPrime", "entries in its own books", yes, no, "from ₹750 a month"],
+    ["Zoho Books", "entries in its own books", yes, no, "₹749 a month"],
+    ["myBillBook", "its own purchase bills", yes, no, "₹3,490 a year"],
+    ["ClearTax", "an uploaded purchase register", yes, no, "on request"]];
+  s.addTable([[hd("Who"), hd("Starts from"), Object.assign(hd("Matches GSTR-2B"), {}), hd("Reason and action in Hindi or Marathi"), hd("Price")],
+    ...rowsC.map((r, i) => r.map((c, j) => {
+      const base = { fontSize: 14, color: j === 0 ? HEX.ink : HEX.ink2, bold: j === 0, fill: { color: i === 0 ? HEX.tealSoft : "FFFFFF" } };
+      return typeof c === "string" ? { text: c, options: base } : { text: c.text, options: Object.assign({}, base, c.options) };
+    }))],
+    { x: 0.6, y: 1.5, w: 12.1, colW: [2.4, 3.1, 1.9, 2.5, 2.2], rowH: 0.55, border: { type: "solid", pt: 0.75, color: HEX.line },
+      valign: "middle", margin: 0.1, fontFace: "+mn-lt" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.55, w: 12.1, h: 0.85, fill: { color: HEX.soft }, line: { type: "none" }, rectRadius: 0.08 });
+  text(s, [{ text: "Where we fit  ", options: { bold: true, color: HEX.ink } },
+    { text: "Software is built for the person who keeps the books. Pocket CA is built for the owner holding the invoice, and it works alongside the accountant." }],
+    { x: 0.85, y: 5.62, w: 11.6, h: 0.7, fontSize: 15, valign: "middle" });
+  text(s, "— means not found on their product pages. Vendor prices before GST, checked December 2026; plan with reconciliation not always stated.",
+    { x: 0.6, y: 6.55, w: 12, h: 0.3, fontSize: 10, color: HEX.mute });
+  s.addNotes("Every serious GST tool can match GSTR-2B. The difference is where they start and who they are for. Tally, Zoho Books, myBillBook and ClearTax start from records someone has typed in, and are built for the bookkeeper. We start from the paper invoice and explain the answer in the owner's language. We do not say they cannot do this, only that we did not find it on their product pages.");
 
   // ======================= 10. Different =======================
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
@@ -288,6 +324,54 @@ async function phone(file) {
     text(s, diff[i][2], { x: x + 0.35, y: y + 1.62, w: 3.2, h: 0.6, fontSize: 14 });
   }
   s.addNotes("Most GST software starts from a purchase register someone has already typed. We start from the paper invoice, match at the HSN line, end in a portal action, explain it in Hindi or Marathi, work inside WhatsApp, and can run offline at almost no cost per scan.");
+
+  // ======================= 10b. Benefits and impact =======================
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
+  T(s, "Benefits and impact");
+  const ben = [["store", "The owner", ["keeps credit already paid for", "checks a month in minutes", "pays less than an accountant"]],
+    ["users", "The accountant", ["serves more small clients", "gets clean, matched invoices", "spends time on advice"]],
+    ["landmark", "The tax system", ["suppliers correct filings sooner", "fewer wrong credit claims", "the IMS used as intended"]],
+    ["heart-handshake", "Society", ["cash stays with small firms", "compliance in the owner’s language", "no expertise to pay for"]]];
+  for (let i = 0; i < ben.length; i++) {
+    const x = 0.6 + i * 3.06;
+    card(s, x, 1.5, 2.88, 3.9);
+    s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.8, w: 0.75, h: 0.75, fill: { color: HEX.tealSoft }, line: { type: "none" } });
+    s.addImage({ data: await icon(ben[i][0], HEX.teal), x: x + 0.47, y: 1.97, w: 0.41, h: 0.41 });
+    text(s, ben[i][1], { x: x + 0.3, y: 2.75, w: 2.4, h: 0.45, fontSize: 19, bold: true, color: HEX.ink });
+    text(s, ben[i][2].map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < 2 } })),
+      { x: x + 0.3, y: 3.3, w: 2.45, h: 1.9, fontSize: 14, paraSpaceAfter: 6 });
+  }
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.65, w: 12.1, h: 0.8, fill: { color: HEX.navy }, line: { type: "none" }, rectRadius: 0.08 });
+  text(s, [{ text: "₹5,820  ", options: { bold: true, color: HEX.mint, fontSize: 22 } },
+    { text: "of credit at risk caught in one realistic test month, against ₹199 for the month", options: { color: HEX.navyText } }],
+    { x: 0.95, y: 5.7, w: 11.5, h: 0.7, fontSize: 16, valign: "middle" });
+  s.addNotes("Who gains. The owner keeps credit already paid and spends minutes, not a fee. The accountant serves more clients. Suppliers fix filings sooner, so the system gets cleaner data. And working capital stays with the smallest firms. In our realistic test month the app caught five thousand eight hundred and twenty rupees at risk.");
+
+  // ======================= 10c. Go to market and SWOT =======================
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
+  T(s, "Go to market, strengths and risks");
+  text(s, "Go to market", { x: 0.6, y: 1.5, w: 5, h: 0.4, fontSize: 18, bold: true, color: HEX.ink });
+  const gtm = [["Maharashtra first", "Marathi is built in"], ["WhatsApp trial", "one photo, no install"],
+    ["Accountant partners", "many clients per partner"], ["Hindi speaking states", "the next ring"]];
+  for (let i = 0; i < gtm.length; i++) {
+    const y = 2.05 + i * 1.08;
+    s.addShape(pres.shapes.OVAL, { x: 0.6, y, w: 0.55, h: 0.55, fill: { color: i === 0 ? HEX.teal : "FFFFFF" }, line: { color: HEX.teal, width: 2 } });
+    text(s, String(i + 1), { x: 0.6, y, w: 0.55, h: 0.55, fontSize: 15, bold: true, color: i === 0 ? "FFFFFF" : HEX.teal, align: "center", valign: "middle" });
+    if (i < gtm.length - 1) s.addShape(pres.shapes.LINE, { x: 0.875, y: y + 0.58, w: 0, h: 0.47, line: { color: HEX.line, width: 2 } });
+    text(s, [{ text: gtm[i][0], options: { bold: true, color: HEX.ink, breakLine: true } }, { text: gtm[i][1] }], { x: 1.35, y: y - 0.02, w: 3.6, h: 0.8, fontSize: 15 });
+  }
+  const swot = [["Strengths", HEX.okBg, HEX.okFg, ["starts from the paper invoice", "line by line matching", "Hindi and Marathi", "works end to end today"]],
+    ["Weaknesses", HEX.noBg, HEX.noFg, ["tested on clean images", "a small test set", "cloud reader for now"]],
+    ["Opportunities", HEX.tealSoft, HEX.teal, ["the IMS made matching monthly", "WhatsApp is everywhere", "accountants as partners"]],
+    ["Threats", HEX.waitBg, HEX.waitFg, ["large players add photo capture", "portal rules change", "owners wary of sharing data"]]];
+  for (let i = 0; i < 4; i++) {
+    const x = 5.4 + (i % 2) * 3.7, y = 1.5 + Math.floor(i / 2) * 2.55;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 3.55, h: 2.4, fill: { color: swot[i][1] }, line: { type: "none" }, rectRadius: 0.1 });
+    text(s, swot[i][0], { x: x + 0.25, y: y + 0.18, w: 3.1, h: 0.4, fontSize: 17, bold: true, color: swot[i][2] });
+    text(s, swot[i][3].map((t, k, a) => ({ text: t, options: { bullet: true, breakLine: k < a.length - 1 } })),
+      { x: x + 0.25, y: y + 0.65, w: 3.1, h: 1.65, fontSize: 14, color: HEX.ink, paraSpaceAfter: 3 });
+  }
+  s.addNotes("We start where the app already speaks the language, let owners try it on WhatsApp with one photo, and grow through accountants, who bring many clients each. Our strengths are where we start and how we explain. Our weaknesses are honest: clean images, a small test set, and a cloud reader for now. The biggest threat is a large player adding photo capture, which is why the language and the portal action matter.");
 
   // ======================= 11. Conclusion and roadmap =======================
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Talk" });
