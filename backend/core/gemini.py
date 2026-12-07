@@ -5,7 +5,8 @@ Centralises all Gemini access for the AI endpoints (Ask-a-CA, advisory,
 tax planning, invoice comparison, and vision-based invoice extraction).
 
 Mirrors the behaviour of the earlier Node/Express AI server it replaced:
-  - Lazily constructs a single client.
+  - Lazily constructs one client per API key. Several keys can be listed in
+    GEMINI_API_KEYS; when one runs out of quota the next is used.
   - `has_key()` reports whether a usable key is configured (so /api/health
     and each route can decide between "gemini" and "fallback" mode).
   - `generate_text()` / `generate_json()` wrap generate_content with a small
@@ -33,79 +34,122 @@ FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash")
 TIMEOUT_S = float(os.getenv("GEMINI_TIMEOUT_S", "30"))
 
 _PLACEHOLDER = "YOUR_GEMINI_API_KEY"
-_client = None  # lazily created google.genai.Client
+_clients: dict = {}  # one google.genai.Client per API key, created on first use
+_preferred = 0  # index of the key that answered last; the next call starts there
 _last_method = "fallback"  # tracks which backend answered last
 
 
+def api_keys() -> list[str]:
+    """Every usable key: GEMINI_API_KEY first, then GEMINI_API_KEYS (comma separated).
+
+    Blank entries, the placeholder and duplicates are dropped. Keys from separate
+    Google Cloud projects have separate quotas; keys in one project share it.
+    """
+    raw = [os.getenv("GEMINI_API_KEY") or ""] + (os.getenv("GEMINI_API_KEYS") or "").split(",")
+    keys: list[str] = []
+    for k in raw:
+        k = k.strip()
+        if k and k != _PLACEHOLDER and k not in keys:
+            keys.append(k)
+    return keys
+
+
 def _api_key() -> str:
-    return (os.getenv("GEMINI_API_KEY") or "").strip()
+    """The first usable key, for callers that need just one (RAG embedder)."""
+    keys = api_keys()
+    return keys[0] if keys else ""
 
 
 def has_key() -> bool:
-    """True when a non-placeholder Gemini key is configured."""
-    k = _api_key()
-    return bool(k) and k != _PLACEHOLDER
+    """True when at least one non-placeholder Gemini key is configured."""
+    return bool(api_keys())
 
 
-def _get_client():
-    """Return a shared google.genai.Client, creating it on first use."""
-    global _client
-    if _client is None:
-        if not has_key():
-            raise RuntimeError("GEMINI_API_KEY is not configured.")
-        from google import genai  # imported lazily so the app boots without the SDK
-        from google.genai import types
+def _make_client(key: str):
+    from google import genai  # imported lazily so the app boots without the SDK
+    from google.genai import types
 
-        _client = genai.Client(
-            api_key=_api_key(),
-            http_options=types.HttpOptions(timeout=int(TIMEOUT_S * 1000)),  # ms
-        )
-    return _client
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=int(TIMEOUT_S * 1000)))  # ms
+
+
+def _get_client(key: str | None = None):
+    """Return the shared client for `key` (default: the first key)."""
+    key = key or _api_key()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not configured.")
+    if key not in _clients:
+        _clients[key] = _make_client(key)
+    return _clients[key]
 
 
 # ---------------------------------------------------------------------------
-# Retry wrapper (transient 429/503 spikes) — mirrors the Node retryGenerate
+# Retry and key rotation
 # ---------------------------------------------------------------------------
 
+# Overload and server hiccups: worth retrying the same key after a pause.
 _TRANSIENT = re.compile(
-    r"(500|503|504|429|INTERNAL|UNAVAILABLE|DEADLINE_EXCEEDED|high demand|"
-    r"temporary|Too Many Requests|timed? ?out)",
+    r"(500|503|504|INTERNAL|UNAVAILABLE|DEADLINE_EXCEEDED|high demand|"
+    r"temporary|timed? ?out)",
+    re.IGNORECASE,
+)
+# The key itself is the problem (quota, rate limit, invalid, blocked): move to the next key at once.
+_KEY_PROBLEM = re.compile(
+    r"(429|RESOURCE_EXHAUSTED|quota|rate.?limit|Too Many Requests|API key not valid|API_KEY_INVALID|"
+    r"API key expired|PERMISSION_DENIED|401|403)",
     re.IGNORECASE,
 )
 
 
-def _generate(contents: Any, *, json_mode: bool, retries: int = 2, delay: float = 1.2):
-    """Call MODEL, retrying transient errors; then try FALLBACK_MODEL once.
-
-    Worst case is bounded by the per-request timeout: (retries + 1) calls.
-    """
-    client = _get_client()
+def _config(json_mode: bool):
+    if not json_mode:
+        return None
     from google.genai import types
 
-    config = (
-        types.GenerateContentConfig(response_mime_type="application/json")
-        if json_mode
-        else None
-    )
+    return types.GenerateContentConfig(response_mime_type="application/json")
 
+
+def _generate(contents: Any, *, json_mode: bool, retries: int = 2, delay: float = 1.2):
+    """Try each model in turn (fast first) and, for each model, every key.
+
+    A key that is out of quota, rate limited or invalid is skipped at once; an
+    overloaded model is retried on the same key `retries` times. Any other error
+    (a bad request) is raised straight away, since another key would fail the same way.
+    """
+    global _preferred
+    keys = api_keys()
+    if not keys:
+        raise RuntimeError("GEMINI_API_KEY is not configured.")
+    start = _preferred % len(keys)
+    order = keys[start:] + keys[:start]
+    config = _config(json_mode)
     models = [MODEL] + ([FALLBACK_MODEL] if FALLBACK_MODEL and FALLBACK_MODEL != MODEL else [])
+
+    last_exc: Exception | None = None
     for model in models:
-        attempts = retries if model == MODEL else 1
-        for attempt in range(1, attempts + 1):
-            try:
-                return client.models.generate_content(
-                    model=model, contents=contents, config=config
-                )
-            except Exception as exc:  # noqa: BLE001 — classify then re-raise
-                transient = bool(_TRANSIENT.search(str(exc)))
-                last_model = model == models[-1] and attempt == attempts
-                if not transient or last_model:
-                    raise
-                log.warning("Gemini %s attempt %d failed (%s)", model, attempt, str(exc)[:80])
-                if attempt < attempts:
-                    time.sleep(delay)
-                    delay *= 2.2
-    raise RuntimeError("unreachable")
+        for key in order:
+            client = _get_client(key)
+            wait = delay
+            attempts = retries if model == MODEL else 1
+            for attempt in range(1, attempts + 1):
+                try:
+                    resp = client.models.generate_content(model=model, contents=contents, config=config)
+                    _preferred = keys.index(key)
+                    return resp
+                except Exception as exc:  # noqa: BLE001 — classify, then retry, rotate or raise
+                    last_exc = exc
+                    msg = str(exc)
+                    n = keys.index(key) + 1
+                    if _KEY_PROBLEM.search(msg):
+                        log.warning("Gemini key %d of %d on %s: %s; trying the next key", n, len(keys), model, msg[:80])
+                        break
+                    if not _TRANSIENT.search(msg):
+                        raise
+                    log.warning("Gemini key %d on %s attempt %d failed (%s)", n, model, attempt, msg[:80])
+                    if attempt < attempts:
+                        time.sleep(wait)
+                        wait *= 2.2
+    assert last_exc is not None
+    raise last_exc
 
 
 # ---------------------------------------------------------------------------

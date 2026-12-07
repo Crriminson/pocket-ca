@@ -7,9 +7,16 @@ from .base import BaseLLMProvider, LLMResponse
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 
+def _first_gemini_key() -> str:
+    """GEMINI_API_KEY, or else the first entry of GEMINI_API_KEYS."""
+    single = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    listed = [k.strip() for k in (os.environ.get("GEMINI_API_KEYS") or "").split(",") if k.strip()]
+    return single or (listed[0] if listed else "")
+
+
 class GeminiProvider(BaseLLMProvider):
     def __init__(self, api_key: str | None = None, model: str = "gemini-1.5-flash"):
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        self.api_key = api_key or _first_gemini_key()
         self.model = model
 
     async def complete(self, prompt, system_prompt="", max_tokens=1024, temperature=0.2) -> LLMResponse:

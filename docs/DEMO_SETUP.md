@@ -94,6 +94,35 @@ Key from dashboard.sarvam.ai → `EXPO_PUBLIC_SARVAM_KEY` in `app/.env`, for Hin
 
 ---
 
+### 5. Backup Gemini keys (recommended)
+
+One free-tier key can run out mid-demo. List more in `backend/.env`:
+
+```
+GEMINI_API_KEY=<main key>
+GEMINI_API_KEYS=<backup 1>,<backup 2>
+```
+
+When a key is out of quota, rate limited or invalid, the backend moves to the next one at once and remembers which key worked. Make each backup in a **separate Google Cloud project** (or another Google account) at aistudio.google.com/apikey: keys in the same project share one quota. If every key fails, the AI features fall back to their offline answers. Restart the backend after editing `.env`.
+
+### 6. The Android APK (works from any network)
+
+The APK must know the ngrok address, because on another network it cannot find the laptop by its local IP.
+
+1. In `app/.env`, set `EXPO_PUBLIC_AI_API_URL=https://<your ngrok domain>` (for Expo Go testing).
+2. The APK is built on Expo's servers, which never receive `app/.env` (it is gitignored). Store the same values as Expo environment variables, once, after `npx eas-cli login`:
+
+   ```powershell
+   cd app
+   npx eas-cli env:create --environment preview --name EXPO_PUBLIC_AI_API_URL --value https://<your ngrok domain> --visibility plaintext
+   npx eas-cli env:create --environment preview --name EXPO_PUBLIC_API_KEY --value <same as KLEOS_API_KEY> --visibility sensitive
+   npx eas-cli env:create --environment preview --name EXPO_PUBLIC_SARVAM_KEY --value <Sarvam key> --visibility sensitive
+   ```
+
+   `eas.json`'s `preview` profile already points at that environment. Never put these values in `eas.json`: the repo is public.
+3. Build: `npx eas-cli build --platform android --profile preview`. Install the APK from the link it prints.
+4. Test on mobile data with Wi-Fi off: if a scan works there, it will work at the venue.
+
 ## Moving the demo to another laptop
 
 The Meta setup doesn't need redoing: it points at the ngrok domain, not at a laptop. Copy the settings over and reinstall the software.
@@ -178,6 +207,6 @@ venv\Scripts\python scripts\test_whatsapp_webhook.py
 
 ## Not ready yet for the demo
 
-- **Installable app.** An Android APK pointing at the ngrok domain isn't built yet. iPhones can't install APKs; the plan for them is the web version through a link.
+- **Installable app.** The APK build is set up (step 6) but needs an Expo login to run. iPhones can't install APKs; the plan for them is the web version through a link.
 - **Shared data.** Everyone is matched against the same demo GSTR-2B data; there are no user accounts.
 - **ngrok's warning page.** On the free tier, browsers get a "You are about to visit" page first. API calls from the APK aren't affected; a web version served through ngrok would need to handle it.
