@@ -1,6 +1,7 @@
 import { Linking, Platform } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import * as FileSystem from 'expo-file-system';
+import { writeAsStringAsync } from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
 import { DiagnosisResult } from '../data/types';
@@ -107,7 +108,7 @@ export async function exportCsv(
   }
 
   const uri = cacheFileUri(filename);
-  await FileSystem.writeAsStringAsync(uri, csv, { encoding: 'utf8' as FileSystem.EncodingType });
+  await writeAsStringAsync(uri, csv, { encoding: 'utf8' });
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, { mimeType: 'text/csv', dialogTitle: 'ITC Report (CSV)' });
   }
