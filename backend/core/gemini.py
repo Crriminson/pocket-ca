@@ -165,8 +165,31 @@ def last_method() -> str:
     return _last_method
 
 
+def available() -> bool:
+    """True when any AI provider is configured: a Gemini key or a backup (Groq, GitHub Models)."""
+    from core import llm_backups
+
+    return has_key() or bool(llm_backups.configured())
+
+
+def _backup(prompt: str, *, json_mode: bool, image: tuple[bytes, str] | None = None) -> str | None:
+    """Ask the backup providers; returns their reply, or None when none is configured or all fail."""
+    global _last_method
+    from core import llm_backups
+
+    if not llm_backups.configured():
+        return None
+    try:
+        name, text = llm_backups.complete(prompt, json_mode=json_mode, image=image)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Backup providers failed: %s", exc)
+        return None
+    _last_method = name
+    return text
+
+
 def generate_text(prompt: str) -> str:
-    """Plain-text generation. Tries Gemini first, falls back to local Qwen3."""
+    """Plain-text generation: Gemini, then the backup providers, then local Qwen3."""
     global _last_method
     if has_key():
         try:
@@ -176,18 +199,22 @@ def generate_text(prompt: str) -> str:
                 _last_method = "gemini"
                 return text
         except Exception as exc:
-            log.warning("Gemini failed, trying local LLM: %s", exc)
+            log.warning("Gemini failed, trying backups: %s", exc)
+
+    text = _backup(prompt, json_mode=False)
+    if text:
+        return text
 
     from core import local_llm
     if local_llm.is_available():
         _last_method = "local_llm"
         return local_llm.generate_text(prompt)
 
-    raise RuntimeError("Both Gemini and local LLM unavailable.")
+    raise RuntimeError("No AI provider is available.")
 
 
 def generate_json(prompt: str) -> dict:
-    """JSON generation. Tries Gemini first, falls back to local Qwen3."""
+    """JSON generation: Gemini, then the backup providers, then local Qwen3."""
     global _last_method
     if has_key():
         try:
@@ -197,26 +224,43 @@ def generate_json(prompt: str) -> dict:
                 _last_method = "gemini"
                 return json.loads(_strip_fences(text))
         except Exception as exc:
-            log.warning("Gemini JSON failed, trying local LLM: %s", exc)
+            log.warning("Gemini JSON failed, trying backups: %s", exc)
+
+    text = _backup(prompt, json_mode=True)
+    if text:
+        return json.loads(_strip_fences(text))
 
     from core import local_llm
     if local_llm.is_available():
         _last_method = "local_llm"
         return local_llm.generate_json(prompt)
 
-    raise RuntimeError("Both Gemini and local LLM unavailable.")
+    raise RuntimeError("No AI provider is available.")
 
 
 def generate_json_from_image(prompt: str, image_bytes: bytes, mime_type: str) -> dict:
-    """Vision generation (invoice OCR). Raises on empty/invalid output or API error."""
-    from google.genai import types
+    """Vision generation (invoice OCR): Gemini, then the backup providers. Raises when all fail."""
+    global _last_method
+    error: Exception | None = None
+    if has_key():
+        try:
+            from google.genai import types
 
-    contents = [
-        types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg"),
-        prompt,
-    ]
-    resp = _generate(contents, json_mode=True)
-    text = resp.text or ""
-    if not text.strip():
-        raise RuntimeError("Empty response from Gemini.")
-    return json.loads(_strip_fences(text))
+            contents = [
+                types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg"),
+                prompt,
+            ]
+            resp = _generate(contents, json_mode=True)
+            text = resp.text or ""
+            if text.strip():
+                _last_method = "gemini"
+                return json.loads(_strip_fences(text))
+            error = RuntimeError("Empty response from Gemini.")
+        except Exception as exc:  # noqa: BLE001
+            error = exc
+            log.warning("Gemini vision failed, trying backups: %s", exc)
+
+    text = _backup(prompt, json_mode=True, image=(image_bytes, mime_type or "image/jpeg"))
+    if text:
+        return json.loads(_strip_fences(text))
+    raise RuntimeError(f"No AI provider could read the image ({error})")

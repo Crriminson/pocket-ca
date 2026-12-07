@@ -38,7 +38,7 @@ export default function AiInsightsScreen() {
         if (!active) return;
         setAdvisory(adv.data);
         setStrategies(strat.strategies);
-        setMethod(adv.method === 'gemini' && strat.method === 'gemini' ? 'gemini' : 'fallback');
+        setMethod(adv.method !== 'fallback' && strat.method !== 'fallback' ? 'gemini' : 'fallback');
       } catch {
         if (active) setFailed(true);
       } finally {

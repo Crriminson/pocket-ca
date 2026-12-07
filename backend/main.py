@@ -23,7 +23,7 @@ from api.routes import early_warning as early_warning_router
 from api.routes import chat as chat_router
 from api.routes import webhooks as webhooks_router
 from api.auth import require_api_key
-from core import gemini
+from core import gemini, llm_backups
 from db.session import Base, engine
 
 logging.basicConfig(level=logging.INFO)
@@ -121,7 +121,7 @@ def health_check_alias():
     """Alias for /api/v1/health — the RN app calls /api/health."""
     from core import local_llm
     return {"status": "ok", "service": "kleos-backend", "version": "1.0.0",
-            "ok": True, "model": gemini.MODEL, "geminiConfigured": gemini.has_key(),
+            "ok": True, "model": gemini.MODEL, "geminiConfigured": gemini.has_key(), "geminiKeys": len(gemini.api_keys()), "backupProviders": llm_backups.configured(),
             "localLlm": local_llm.OLLAMA_MODEL, "localLlmAvailable": local_llm.is_available()}
 
 

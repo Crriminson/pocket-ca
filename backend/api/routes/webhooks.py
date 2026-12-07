@@ -241,7 +241,7 @@ def _run_pipeline(image_bytes: bytes, db: Session) -> str:
         log.warning("Offline OCR/extract failed in webhook: %s — trying Gemini Vision", exc)
 
     # Gemini Vision fallback
-    if extracted is None and _gemini.has_key():
+    if extracted is None and _gemini.available():
         try:
             vision_data = _gemini.generate_json_from_image(_VISION_PROMPT, image_bytes, "image/jpeg")
             extracted = vision_to_extracted(_normalise_vision(vision_data))

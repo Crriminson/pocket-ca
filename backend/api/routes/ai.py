@@ -182,7 +182,7 @@ def ai_advice(request: Request, body: AiAdviceRequest) -> dict:
         data = gemini.generate_json(prompt)
         if "adviceEn" not in data or "adviceHi" not in data:
             raise RuntimeError("Advice JSON missing required keys.")
-        return {"success": True, "method": "gemini", "data": data}
+        return {"success": True, "method": gemini.last_method(), "data": data}
     except Exception as exc:  # noqa: BLE001
         return {
             "success": True,
@@ -218,7 +218,7 @@ def tax_planning(request: Request, body: TaxPlanningRequest) -> dict:
         strategies = data.get("strategies") if isinstance(data, dict) else None
         if not isinstance(strategies, list) or not strategies:
             raise RuntimeError("Invalid strategy response.")
-        return {"success": True, "method": "gemini", "strategies": strategies}
+        return {"success": True, "method": gemini.last_method(), "strategies": strategies}
     except Exception as exc:  # noqa: BLE001
         return {
             "success": True,
@@ -254,7 +254,7 @@ def compare_invoices(body: CompareInvoicesRequest) -> dict:
     )
     try:
         data = gemini.generate_json(prompt)
-        return {"success": True, "method": "gemini", "data": data}
+        return {"success": True, "method": gemini.last_method(), "data": data}
     except Exception as exc:  # noqa: BLE001
         return {
             "success": True,
@@ -328,7 +328,7 @@ If show_alert is false, return "alert": null.
 """
     try:
         data = gemini.generate_json(prompt)
-        return {"success": True, "method": "gemini", "data": data}
+        return {"success": True, "method": gemini.last_method(), "data": data}
     except Exception as exc:  # noqa: BLE001
         return {
             "success": True,

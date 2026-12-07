@@ -180,7 +180,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
             lang
           );
           extracted.push(invoice);
-          if (method === 'gemini') aiMethod = 'gemini';
+          if (method && method !== 'fallback') aiMethod = 'gemini'; // any real AI read (Gemini, Groq, GitHub, PaddleOCR)
           else if (aiMethod !== 'gemini') aiMethod = 'fallback';
         } catch {
           // Server unreachable or file unreadable — keep going; we'll guard below.

@@ -245,13 +245,13 @@ def analyze_invoice_compat(
         })
 
     # 3. Gemini vision fallback — only when the offline pipeline couldn't read it.
-    if gemini.has_key():
+    if gemini.available():
         try:
             vision = gemini.generate_json_from_image(
                 _VISION_PROMPT, image_bytes, body.mimeType
             )
             return JSONResponse(status_code=200, content={
-                "method":  "gemini",
+                "method":  gemini.last_method(),
                 "data":    _normalise_vision(vision),
                 "_offline_note": extraction_note,
             })
