@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Pocket CA handout</title>
 <!--
-  A4 handout for judges, three pages, visuals first. Same palette, icons and screens as the poster.
+  A4 handout for judges, four pages, business first, visuals over text. Same palette, icons and screens as the poster.
   Numbers: research/results.json (our test run) and facts.md (sourced); estimates are labelled.
   Render: msedge --headless=new --no-pdf-header-footer --print-to-pdf=out/handout.pdf handout.html
 -->
@@ -134,6 +134,123 @@
   .p3 .refs { margin-top: 4mm; }
   .foot { position: absolute; bottom: 5mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between;
           font-size: 7.6pt; color: var(--mute); }
+  /* business handout additions */
+  .layers { display: flex; flex-direction: column; gap: 1.8mm; }
+  .lh { display: grid; grid-template-columns: 8mm 1fr 7mm 62mm; gap: 2mm; font-size: 8pt; font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: .3pt; }
+  .ly { display: grid; grid-template-columns: 8mm 1fr 7mm 62mm; gap: 2mm; align-items: stretch; }
+  .ly > i { font-style: normal; color: #fff; font-weight: 800; font-size: 12pt; border-radius: 2mm; display: grid; place-items: center; }
+  .lp { background: var(--soft); border-radius: 2mm; padding: 2mm 3mm; font-size: 8.8pt; color: var(--ink2); line-height: 1.3; }
+  .lp b { display: flex; align-items: center; gap: 1.5mm; color: var(--ink); font-size: 9.6pt; margin-bottom: .5mm; }
+  .lp b svg.ic { color: var(--accent); }
+  .ly svg.ar { align-self: center; justify-self: center; color: var(--accent); font-size: 13pt; }
+  .ls { background: var(--accentSoft); border-radius: 2mm; padding: 2mm 3mm; font-size: 8.8pt; color: var(--ink2); line-height: 1.3; display: flex; align-items: center; }
+  .ls b { color: var(--accent); } .ls em { font-style: normal; color: var(--mute); font-size: 7.8pt; margin-left: 1mm; }
+  .pies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .pie { border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm; text-align: center; }
+  .pie svg { width: 30mm; height: 30mm; }
+  .pie h3 { font-size: 9.6pt; margin: 1.5mm 0 1.5mm; }
+  ul.lg { list-style: none; font-size: 8.3pt; color: var(--ink2); text-align: left; line-height: 1.35; }
+  ul.lg li { margin-bottom: .6mm; padding-left: 4.2mm; position: relative; }
+  ul.lg i { position: absolute; left: 0; top: 1mm; width: 2.6mm; height: 2.6mm; border-radius: .6mm; }
+  .persona { display: flex; gap: 3mm; }
+  .persona .av { width: 13mm; height: 13mm; border-radius: 50%; background: var(--accentSoft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .persona .av svg.ic { font-size: 17pt; }
+  .persona ul { list-style: none; font-size: 8.6pt; color: var(--ink2); line-height: 1.45; }
+  .persona li b { color: var(--ink); }
+  .bc { display: grid; grid-template-columns: auto 1fr; gap: .8mm 3mm; margin-top: 3mm; font-size: 8.6pt; background: var(--soft); border-radius: 2mm; padding: 2mm 3mm; }
+  .bc span { color: var(--mute); } .bc b { color: var(--ink); }
+  .why { display: flex; gap: 2.5mm; align-items: flex-start; font-size: 8.8pt; color: var(--ink2); margin-bottom: 3mm; line-height: 1.3; }
+  .why b { color: var(--ink); }
+  .why svg.ic { font-size: 11pt; color: var(--accent); background: var(--accentSoft); border-radius: 50%; padding: 1.5mm; width: 4.2mm; height: 4.2mm; box-sizing: content-box; }
+  .tiers { display: flex; align-items: stretch; gap: 2mm; }
+  .tiers > div { flex: 1; border: .3mm solid var(--line); border-radius: 3mm; padding: 2.5mm 3.5mm; }
+  .tiers > div.main { background: var(--navy); border-color: var(--navy); }
+  .tiers small { display: block; font-size: 7.8pt; color: var(--mute); text-transform: uppercase; letter-spacing: .3pt; font-weight: 700; }
+  .tiers b { display: block; font-size: 11.5pt; color: var(--ink); margin: .5mm 0; }
+  .tiers span { font-size: 8.4pt; color: var(--ink2); }
+  .tiers .main small, .tiers .main span { color: #D6E4F5; } .tiers .main b { color: var(--num); }
+  .tiers svg.ar, .geo svg.ar { align-self: center; color: var(--accent); font-size: 12pt; }
+  .three { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 4mm; }
+  svg.dn { width: 27mm; height: 27mm; display: block; margin: 0 auto 2mm; }
+  .kv { display: flex; justify-content: space-between; gap: 2mm; font-size: 8.5pt; color: var(--ink2); border-bottom: .3mm solid var(--line); padding: 1.6mm 0; line-height: 1.2; }
+  .kv:last-child { border-bottom: 0; } .kv b { color: var(--ink); white-space: nowrap; text-align: right; }
+  .eq { display: flex; align-items: center; gap: 2mm; margin-top: 4mm; }
+  .eq > div { flex: 1; background: var(--soft); border-radius: 2.5mm; padding: 2.2mm 2.5mm; text-align: center; }
+  .eq b { display: block; font-size: 11pt; color: var(--navy); } .eq span { font-size: 7.8pt; color: var(--mute); }
+  .eq i { font-style: normal; font-weight: 800; color: var(--accent); font-size: 13pt; }
+  .eq .res { background: var(--navy); flex: 1.5; } .eq .res b { color: var(--num); } .eq .res span { color: #D6E4F5; }
+  .geo { display: flex; gap: 2mm; margin-top: 4mm; }
+  .geo > div { flex: 1; border-radius: 2.5mm; padding: 2.2mm 3mm; font-size: 8.4pt; color: var(--ink2); background: var(--soft); line-height: 1.3; }
+  .geo > div.now { background: var(--accent); color: #E8F6F2; } .geo b { display: block; color: var(--ink); font-size: 9.2pt; } .geo .now b { color: #fff; }
+  .stages { display: flex; flex-direction: column; gap: 1.6mm; }
+  .stages > div { display: grid; grid-template-columns: 6mm 30mm 1fr; align-items: center; gap: 2mm; font-size: 8.6pt; color: var(--mute); padding: 1.3mm 2mm; border-radius: 2mm; background: var(--soft); }
+  .stages > div.done { background: var(--okBg); } .stages b { color: var(--ink); font-size: 9.2pt; }
+  .stages svg.ic { font-size: 13pt; color: var(--okFg); justify-self: center; }
+  .stages i { font-style: normal; width: 5.4mm; height: 5.4mm; border-radius: 50%; border: .4mm solid var(--mute); display: grid; place-items: center; font-size: 8pt; font-weight: 800; justify-self: center; }
+  .imp { display: grid; grid-template-columns: 58mm 1fr; gap: 6mm; align-items: center; }
+  .imp svg { width: 52mm; height: 52mm; }
+  .impl { display: flex; flex-direction: column; gap: 2mm; }
+  .impl div { font-size: 8.8pt; color: var(--ink2); border-left: .9mm solid var(--accent); padding-left: 2.5mm; line-height: 1.3; }
+  .impl b { color: var(--ink); margin-right: 1.5mm; }
+  .page h2 { margin: 6mm 0 2.6mm; }
+  /* ---- professional restyle: one accent, thin rules, square corners ---- */
+  :root { --soft: #F4F6F9; --accentSoft: #E8F2EF; }
+  body { counter-reset: sec; font-size: 9.6pt; }
+  .page { padding: 13mm 16mm 0; }
+  .head { border-bottom: .35mm solid var(--navy); padding-bottom: 3.5mm; }
+  .head h1 { font-size: 22pt; font-weight: 700; letter-spacing: -.2pt; }
+  .head h1 svg.ic { stroke-width: 2; }
+  .head p { font-size: 10pt; }
+  .page h2 { font-size: 11.5pt; font-weight: 700; letter-spacing: .1pt; color: var(--navy);
+             margin: 6.5mm 0 3mm; padding-bottom: 1.6mm; border-bottom: .25mm solid var(--line); display: flex; align-items: baseline; gap: 2.5mm; }
+  .page h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); font-size: 9pt; font-weight: 700; color: var(--accent); }
+  .box, .pie { border: 0; border-top: .5mm solid var(--navy); border-radius: 0; padding: 2.5mm 0 0; }
+  .box h3, .pie h3 { font-size: 9.2pt; font-weight: 700; color: var(--navy); }
+  .pie { text-align: left; } .pie svg { display: block; margin: 1mm auto 1mm; }
+  .two { gap: 9mm; } .three { gap: 7mm; } .pies { gap: 8mm; }
+  .cap { font-size: 7.8pt; }
+  /* layers */
+  .lh { font-size: 7.4pt; letter-spacing: .6pt; }
+  .ly > i { background: var(--navy) !important; border-radius: 1mm; font-size: 10.5pt; font-weight: 700; }
+  .lp { background: var(--soft); border-radius: 1mm; }
+  .lp b { font-size: 9.2pt; }
+  .ls { background: #fff; border: .25mm solid #BFD9D2; border-left: .9mm solid var(--accent); border-radius: 1mm; }
+  .ls b { color: var(--navy); }
+  /* flow */
+  .st .ring { width: 10.5mm; height: 10.5mm; background: #fff; border: .3mm solid var(--accent); }
+  .st .ring svg.ic { font-size: 14pt; }
+  .st b { font-size: 9.2pt; font-weight: 700; }
+  /* stats */
+  .stat { background: #fff; border-radius: 0; border-top: .8mm solid var(--navy); padding: 2.5mm 0 0; }
+  .stat b { color: var(--navy); font-weight: 700; font-size: 19pt; }
+  .stat span { color: var(--ink2); }
+  /* persona, why */
+  .persona .av, .why svg.ic, .ben svg.ic, .callouts svg.ic { background: var(--soft); }
+  .bc { border-radius: 1mm; }
+  /* tiers, eq, geo */
+  .tiers > div { border-radius: 1mm; border: .25mm solid var(--line); }
+  .tiers b { font-weight: 700; font-size: 11pt; }
+  .tiers .main b, .eq .res b { color: #fff; }
+  .eq > div { border-radius: 1mm; } .eq b { font-weight: 700; }
+  .geo > div { border-radius: 1mm; } .geo > div.now { background: var(--navy); }
+  /* stages */
+  .stages > div { border-radius: 1mm; background: #fff; border: .25mm solid var(--line); }
+  .stages > div.done { background: #fff; border-left: .9mm solid var(--accent); }
+  .stages svg.ic { color: var(--accent); }
+  /* impact */
+  .impl div { border-left-width: .6mm; }
+  /* swot */
+  .sw > div { background: var(--soft) !important; border-radius: 0; border-top: .7mm solid var(--navy); }
+  .sw > div:nth-child(1) { border-top-color: var(--accent); }
+  .sw > div:nth-child(2) { border-top-color: #9A3B2E; }
+  .sw > div:nth-child(3) { border-top-color: #2F6A8F; }
+  .sw > div:nth-child(4) { border-top-color: #A97A1C; }
+  .sw b { color: var(--navy) !important; font-weight: 700; }
+  /* road */
+  .road div::before { width: 4mm; height: 4mm; border-width: .6mm; }
+  .road::before { top: 1.9mm; height: .35mm; }
+  .road b { font-weight: 700; }
+  .foot { border-top: .25mm solid var(--line); padding-top: 1.8mm; left: 16mm; right: 16mm; }
 </style>
 </head>
 <body>
@@ -167,204 +284,292 @@
 <symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol></defs></svg>
 
-<!-- ======================= PAGE 1 ======================= -->
+<!-- ======================= PAGE 1: the problem, layer by layer ======================= -->
 <div class="page">
   <div class="head">
     <div>
       <h1><svg class="ic"><use href="#i-receipt"/></svg>Pocket CA</h1>
-      <p>Reading GST invoices on a phone to protect the input tax credit of small businesses</p>
+      <p>Protecting the GST input tax credit of small businesses from a phone photo of the invoice</p>
     </div>
     <div class="meta">Aavishkar · Commerce, Management and Law<br>Level UG · Slot No. <span class="slot"></span></div>
   </div>
 
-  <h2>The problem</h2>
-  <div class="prob">
-    <div class="doc"><svg class="ic"><use href="#i-receipt"/></svg>Supplier invoice<span>in the owner’s hand</span></div>
-    <div class="op">≠</div>
-    <div class="doc"><svg class="ic"><use href="#i-landmark"/></svg>GSTR-2B<span>what the supplier filed</span></div>
-    <div class="op"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
-    <div>
-      <div class="acts">
-        <div style="background:var(--okBg);color:var(--okFg)"><b>Accept</b>the credit is safe</div>
-        <div style="background:var(--noBg);color:var(--noFg)"><b>Reject</b>the invoice is wrong</div>
-        <div style="background:var(--waitBg);color:var(--waitFg)"><b>Pending</b>wait for the supplier to fix it</div>
-      </div>
-      <div class="clock"><svg class="ic"><use href="#i-clock"/></svg>Miss the deadline and the credit is lost for good</div>
-    </div>
+  <h2>The business problem, layer by layer</h2>
+  <div class="layers">
+    <div class="lh"><span></span><span>What goes wrong for the owner</span><span></span><span>How Pocket CA answers it</span></div>
+    <div class="ly"><i style="background:#0B2545">1</i><div class="lp"><b><svg class="ic"><use href="#i-scale"/></svg>Rules</b>Credit only if the supplier’s filing shows the invoice in GSTR-2B. Since October 2024 every invoice needs a decision on the portal.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span>Each invoice gets <b>Accept, Reject or Pending</b>, the portal’s own three choices</span></div></div>
+    <div class="ly"><i style="background:#173A63">2</i><div class="lp"><b><svg class="ic"><use href="#i-file-text"/></svg>Data</b>The truth is on a paper invoice; the portal shows what the supplier typed. Wrong HSN, wrong rate or a missing filing hide inside.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span>Reads the <b>photo</b> and matches it <b>line by line</b> with GSTR-2B</span></div></div>
+    <div class="ly"><i style="background:#23507F">3</i><div class="lp"><b><svg class="ic"><use href="#i-languages"/></svg>Skill and language</b>The rules and the tools are in English and written for bookkeepers, not for a shop owner.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span>The reason and the next step in <b>English, हिंदी or मराठी</b>, with a portal guide</span></div></div>
+    <div class="ly"><i style="background:#2F6A8F">4</i><div class="lp"><b><svg class="ic"><use href="#i-users"/></svg>The supplier</b>Only the supplier can correct the filing, and chasing them takes time.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span>A ready <b>WhatsApp message</b> to the supplier in one tap</span></div></div>
+    <div class="ly"><i style="background:#0B6B5F">5</i><div class="lp"><b><svg class="ic"><use href="#i-indian-rupee"/></svg>Cost</b>An accountant charges ₹500 to ₹5,000 a month to do this check.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span><b>₹199 a month</b> after free scans <em>(our estimate)</em></span></div></div>
+    <div class="ly"><i style="background:#0E8573">6</i><div class="lp"><b><svg class="ic"><use href="#i-trending-up"/></svg>Cash</b>Credit lost is tax paid twice. Small firms already name credit and refund delays among their top worries.</div><svg class="ic ar"><use href="#i-arrow-right"/></svg><div class="ls"><span>Shows the <b>rupees at risk</b> before the 30 November deadline</span></div></div>
   </div>
-  <div class="chips">
-    <div><svg class="ic"><use href="#i-scale"/></svg><b>Since 2022</b>credit only on invoices that appear in GSTR-2B</div>
-    <div><svg class="ic"><use href="#i-landmark"/></svg><b>Since October 2024</b>a portal decision on every invoice</div>
-    <div><svg class="ic"><use href="#i-clock"/></svg><b>30 November</b>of the next year, the last day to claim</div>
-    <div><svg class="ic"><use href="#i-indian-rupee"/></svg><b>₹500 to ₹5,000</b>a month for an accountant to check</div>
-  </div>
+  <p class="cap">Layers 1 and 6: CGST Act s.16(2)(aa), s.16(4); GSTN advisory on IMS, 2024; Deloitte India GST@9 survey, 2026. Layer 5: IndiaFilings and GoNukkad price lists, 2026.</p>
 
-  <h2>What the owner sees</h2>
-  <div class="screens">
-    <div class="phone"><div class="frame"><div class="screen"><img src="../poster/img/en_results.png" alt="Results screen in English"></div></div>
-      <div class="lab">English</div></div>
-    <div class="phone"><div class="frame"><div class="screen"><img src="../poster/img/mr_hsn_card.png" alt="Mismatch card in Marathi"></div></div>
-      <div class="lab">मराठी</div></div>
-    <div class="callouts">
-      <div><svg class="ic"><use href="#i-target"/></svg><p><b>The credit at risk</b>in rupees, invoice by invoice</p></div>
-      <div><svg class="ic"><use href="#i-lightbulb"/></svg><p><b>The reason</b>in plain words, read aloud</p></div>
-      <div><svg class="ic"><use href="#i-badge-check"/></svg><p><b>The portal action</b>with a step by step guide</p></div>
-      <div><svg class="ic"><use href="#i-message-circle"/></svg><p><b>A supplier message</b>sent on WhatsApp in one tap</p></div>
-      <div><svg class="ic"><use href="#i-languages"/></svg><p><b>English, हिंदी, मराठी</b>for every word on screen</p></div>
-    </div>
-  </div>
-
-  <h2>How it works</h2>
+  <h2>Our answer in one flow</h2>
   <div class="flow">
     <div class="st"><div class="ring"><svg class="ic"><use href="#i-camera"/></svg></div><b>Capture</b><span>photo, PDF or WhatsApp</span></div>
     <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
     <div class="st"><div class="ring"><svg class="ic"><use href="#i-scan-text"/></svg></div><b>Read</b><span>every field and line</span></div>
     <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
-    <div class="st"><div class="ring"><svg class="ic"><use href="#i-shield-check"/></svg></div><b>Validate</b><span>tax ID and formats</span></div>
+    <div class="st"><div class="ring"><svg class="ic"><use href="#i-git-compare"/></svg></div><b>Match</b><span>with GSTR-2B</span></div>
     <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
-    <div class="st"><div class="ring"><svg class="ic"><use href="#i-git-compare"/></svg></div><b>Match</b><span>line by line with GSTR-2B</span></div>
+    <div class="st"><div class="ring"><svg class="ic"><use href="#i-circle-check"/></svg></div><b>Decide</b><span>accept, reject, pending</span></div>
     <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
-    <div class="st"><div class="ring"><svg class="ic"><use href="#i-circle-check"/></svg></div><b>Recommend</b><span>accept, reject or pending</span></div>
-    <div class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg></div>
-    <div class="st"><div class="ring"><svg class="ic"><use href="#i-message-circle"/></svg></div><b>Explain</b><span>in the owner’s language</span></div>
+    <div class="st"><div class="ring"><svg class="ic"><use href="#i-message-circle"/></svg></div><b>Explain and act</b><span>own language, WhatsApp</span></div>
   </div>
-  <p class="cap" style="text-align:center;margin-top:3.5mm">Gemini Vision reads invoices in the live demo and in our study. A PaddleOCR engine runs offline on our own server.</p>
 
-  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>1 / 3</span></div>
-</div>
-
-<!-- ======================= PAGE 2 ======================= -->
-<div class="page">
-  <h2 style="margin-top:0">Results</h2>
+  <h2>Proof it works</h2>
   <div class="stats">
     <div class="stat"><b>168 / 168</b><span>invoice fields read correctly</span></div>
     <div class="stat"><b>1.73 s</b><span>median time to read one invoice</span></div>
     <div class="stat"><b>3 / 3</b><span>planted losses found to the rupee</span></div>
     <div class="stat"><b>0</b><span>false alarms on a clean GSTR-2B</span></div>
   </div>
-  <div class="two" style="margin-top:4mm">
+  <p class="cap">Our study: eight clean invoice images read three times each, six GSTR-2B files, December 2026. One gap found (a different tax head); that check comes next.</p>
+  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>1 / 4</span></div>
+</div>
+
+<!-- ======================= PAGE 2: market and customer ======================= -->
+<div class="page">
+  <h2 style="margin-top:0">Who the market is</h2>
+  <div class="pies">
+    <div class="pie">
+      <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#0B6B5F" stroke-width="7" stroke-dasharray="89 11" stroke-dashoffset="25"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#B7C4D6" stroke-width="7" stroke-dasharray="8.1 91.9" stroke-dashoffset="-64"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#5F6E84" stroke-width="7" stroke-dasharray="2.9 97.1" stroke-dashoffset="-72.1"/>
+        <text x="21" y="22.6" text-anchor="middle" font-size="5" font-weight="800" fill="#0B2545">1.67 cr</text></svg>
+      <h3>Active GST businesses</h3>
+      <ul class="lg"><li><i style="background:#0B6B5F"></i><b>89%</b> regular, can claim credit</li><li><i style="background:#B7C4D6"></i><b>8%</b> composition, cannot</li><li><i style="background:#5F6E84"></i><b>3%</b> other registrations</li></ul>
+    </div>
+    <div class="pie">
+      <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#0B6B5F" stroke-width="7" stroke-dasharray="76.9 23.1" stroke-dashoffset="25"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#B7C4D6" stroke-width="7" stroke-dasharray="23.1 76.9" stroke-dashoffset="-51.9"/>
+        <text x="21" y="22.6" text-anchor="middle" font-size="5" font-weight="800" fill="#0B2545">76.9%</text></svg>
+      <h3>Who runs them</h3>
+      <ul class="lg"><li><i style="background:#0B6B5F"></i><b>77%</b> sole proprietors, the owner does it all</li><li><i style="background:#B7C4D6"></i><b>23%</b> firms and companies</li></ul>
+    </div>
+    <div class="pie">
+      <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#DCE3ED" stroke-width="7"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#0B6B5F" stroke-width="7" stroke-dasharray="12.3 87.7" stroke-dashoffset="25"/>
+        <text x="21" y="22.6" text-anchor="middle" font-size="5" font-weight="800" fill="#0B2545">12.3%</text></svg>
+      <h3>Home market: Maharashtra</h3>
+      <ul class="lg"><li><i style="background:#0B6B5F"></i><b>20.6 lakh</b> active GST businesses</li><li><i style="background:#DCE3ED"></i>rest of India</li></ul>
+    </div>
+  </div>
+  <p class="cap">Source: GSTN, GST Statistics: Nine Years Report, as on 30 June 2026.</p>
+
+  <div class="two" style="margin-top:5mm">
     <div class="box">
-      <h3>Credit we planted and credit the app found</h3>
-      <svg viewBox="0 0 160 70" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <h3>TAM, SAM and SOM</h3>
+      <svg viewBox="0 0 150 82" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <circle cx="41" cy="41" r="40" fill="#DFF1EC"/><circle cx="41" cy="51" r="30" fill="#9FD3C6"/><circle cx="41" cy="73" r="8" fill="#0B6B5F"/>
+        <g font-size="4.4" fill="#14213D"><text x="41" y="10" text-anchor="middle" font-weight="800">TAM</text><text x="41" y="30" text-anchor="middle" font-weight="800">SAM</text><text x="41" y="74.5" text-anchor="middle" font-weight="800" fill="#fff" font-size="3.6">SOM</text></g>
         <g font-size="4.2" fill="#3A4A63">
-          <text x="0" y="4.5">Supplier never filed</text><text x="0" y="26.5">Wrong HSN code</text><text x="0" y="48.5">Wrong tax rate</text>
+          <text x="88" y="16"><tspan font-weight="800" fill="#0B6B5F" font-size="6">1.49 crore</tspan><tspan x="88" dy="5.5">regular GST businesses</tspan></text>
+          <text x="88" y="43"><tspan font-weight="800" fill="#0B6B5F" font-size="6">1.14 crore</tspan><tspan x="88" dy="5.5">sole proprietors among them*</tspan></text>
+          <text x="88" y="70"><tspan font-weight="800" fill="#0B6B5F" font-size="6">57,000</tspan><tspan x="88" dy="5.5">0.5% of SAM in 3 years*</tspan></text>
         </g>
-        <g fill="#B7C4D6"><rect x="0" y="6.5" width="118" height="5.5" rx="1.5"/><rect x="0" y="28.5" width="104.9" height="5.5" rx="1.5"/><rect x="0" y="50.5" width="31.5" height="5.5" rx="1.5"/></g>
-        <g fill="#0B6B5F"><rect x="0" y="13" width="118" height="5.5" rx="1.5"/><rect x="0" y="35" width="104.9" height="5.5" rx="1.5"/><rect x="0" y="57" width="31.5" height="5.5" rx="1.5"/></g>
-        <g font-size="4.2" font-weight="700" fill="#14213D"><text x="121" y="17">₹2,700</text><text x="107.9" y="39">₹2,400</text><text x="34.5" y="61">₹720</text></g>
-        <g font-size="3.8" fill="#5F6E84"><rect x="0" y="66" width="3.5" height="3" rx=".8" fill="#B7C4D6"/><text x="5" y="68.8">Planted</text>
-          <rect x="22" y="66" width="3.5" height="3" rx=".8" fill="#0B6B5F"/><text x="27" y="68.8">Found by the app</text></g>
       </svg>
+      <p class="cap">* our estimates: GSTN proprietor share applied to regular businesses; a half percent three year goal.</p>
+    </div>
+    <div class="box">
+      <h3>Our customer</h3>
+      <div class="persona">
+        <div class="av"><svg class="ic"><use href="#i-store"/></svg></div>
+        <ul>
+          <li><b>Who:</b> owner of a shop, trading firm or small workshop</li>
+          <li><b>Files:</b> regular GST, claims input tax credit</li>
+          <li><b>Has:</b> a phone and WhatsApp, a pile of paper bills</li>
+          <li><b>Lacks:</b> an accountant on staff, time, GST English</li>
+          <li><b>Speaks:</b> Marathi or Hindi first</li>
+          <li><b>Fears:</b> a notice, or credit quietly lost</li>
+        </ul>
+      </div>
+      <div class="bc"><span>Buyer</span><b>the owner</b><span>Influencer</span><b>their accountant</b><span>Channel</span><b>WhatsApp</b></div>
+    </div>
+  </div>
+
+  <h2>Where we sit among the alternatives</h2>
+  <div class="two">
+    <div class="box">
+      <svg viewBox="0 0 150 96" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="14" y="4" width="132" height="80" rx="2" fill="#F6F9FC" stroke="#DCE3ED" stroke-width=".4"/>
+        <line x1="80" y1="4" x2="80" y2="84" stroke="#DCE3ED" stroke-width=".4"/><line x1="14" y1="44" x2="146" y2="44" stroke="#DCE3ED" stroke-width=".4"/>
+        <rect x="81" y="5" width="64" height="38" rx="2" fill="#DFF1EC"/>
+        <g font-size="4.2" fill="#5F6E84"><text x="47" y="91" text-anchor="middle">starts from typed books</text><text x="113" y="91" text-anchor="middle">starts from the paper invoice</text>
+          <text x="10" y="24" text-anchor="middle" transform="rotate(-90 10 24)">for the owner</text><text x="10" y="64" text-anchor="middle" transform="rotate(-90 10 64)">for the bookkeeper</text></g>
+        <g font-size="4.6" fill="#14213D">
+          <circle cx="108" cy="16" r="3.2" fill="#0B6B5F"/><text x="113" y="17.6" font-weight="800">Pocket CA</text><text x="104" y="26" font-size="4.2" fill="#0B6B5F">₹199 / month*</text>
+          <circle cx="112" cy="58" r="3" fill="#8C9AAE"/><text x="94" y="66" font-size="4.4">Chartered accountant</text><text x="94" y="71.5" font-size="4" fill="#5F6E84">₹500 to ₹5,000 / month</text>
+          <circle cx="58" cy="36" r="2.6" fill="#8C9AAE"/><text x="30" y="31">myBillBook ₹3,490 / yr</text>
+          <circle cx="30" cy="60" r="2.6" fill="#8C9AAE"/><text x="20" y="67">Tally ₹750+</text>
+          <circle cx="50" cy="66" r="2.6" fill="#8C9AAE"/><text x="44" y="73.5">Zoho ₹749</text>
+          <circle cx="66" cy="54" r="2.6" fill="#8C9AAE"/><text x="56" y="50">ClearTax</text>
+        </g>
+      </svg>
+      <p class="cap">Placement is our reading of their product pages. Software prices per month unless marked, before GST. * our estimate.</p>
     </div>
     <div>
-      <p style="font-size:9.6pt;color:var(--ink2)">Eight invoices were each read three times, then checked against
-        six GSTR-2B files, each with one planted kind of mismatch.</p>
-      <div class="note"><svg class="ic"><use href="#i-triangle-alert"/></svg><p><b>One gap found.</b> A supplier who
-        filed the right total under a different tax head passed. A tax head check comes next.</p></div>
-      <div class="note"><svg class="ic"><use href="#i-circle-check" style="color:var(--accent)"/></svg><p><b>Hypothesis
-        supported</b> on clean invoice images from one state. Real shop photos are the next study.</p></div>
+      <div class="why"><svg class="ic"><use href="#i-receipt"/></svg><p><b>Others need the books typed first.</b> We start from the photo the owner already has.</p></div>
+      <div class="why"><svg class="ic"><use href="#i-languages"/></svg><p><b>Other tools are written in English for bookkeepers.</b> We give the reason and the portal action in Hindi or Marathi.</p></div>
+      <div class="why"><svg class="ic"><use href="#i-heart-handshake"/></svg><p><b>We do not replace the accountant.</b> We hand them clean, matched invoices, so they become a channel, not a rival.</p></div>
+      <div class="why"><svg class="ic"><use href="#i-indian-rupee"/></svg><p><b>Below every paid option</b> an owner would pick for this one job.</p></div>
+      <p class="cap">Matching with GSTR-2B: Tally, Zoho, myBillBook and ClearTax all offer it. Photo start and Hindi or Marathi reasons: not found on their product pages, December 2026.</p>
     </div>
   </div>
+  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>2 / 4</span></div>
+</div>
 
-  <h2>Market and business model</h2>
-  <div class="two">
-    <div class="box fun">
-      <h3>Who can use it</h3>
-      <div class="row"><em>1.49 crore</em><b class="tag">TAM</b>Regular GST businesses<div class="bar" style="width:100%"></div></div>
-      <div class="row"><em>1.14 crore</em><b class="tag">SAM</b>Sole proprietors among them<div class="bar est" style="width:76.9%"></div></div>
-      <div class="row" style="margin-bottom:0"><em>57,000</em><b class="tag">SOM</b>Our three year goal<div class="bar est" style="width:1.2mm"></div></div>
-      <p class="cap">Source GSTN, 2026. Striped bars are our estimates.</p>
+<!-- ======================= PAGE 3: business model, unit economics, reach ======================= -->
+<div class="page">
+  <h2 style="margin-top:0">How it makes money</h2>
+  <div class="tiers">
+    <div><small>Try</small><b>Free scans</b><span>first invoices on WhatsApp, no install</span></div>
+    <svg class="ic ar"><use href="#i-arrow-right"/></svg>
+    <div class="main"><small>Owner plan</small><b>₹199 a month*</b><span>every invoice, every month, all languages</span></div>
+    <svg class="ic ar"><use href="#i-arrow-right"/></svg>
+    <div><small>Accountant partner</small><b>One login, many clients</b><span>volume plan for accountants who bring their clients</span></div>
+  </div>
+
+  <h2>Unit economics, one customer</h2>
+  <div class="three">
+    <div class="box">
+      <h3>Where ₹199 goes</h3>
+      <svg viewBox="0 0 42 42" class="dn"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#0B6B5F" stroke-width="7"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#E0A526" stroke-width="7" stroke-dasharray="5 95" stroke-dashoffset="25"/>
+        <text x="21" y="20.5" text-anchor="middle" font-size="5.6" font-weight="800" fill="#0B2545">₹199</text><text x="21" y="25.5" text-anchor="middle" font-size="3" fill="#5F6E84">a month</text></svg>
+      <ul class="lg"><li><i style="background:#E0A526"></i><b>≈ ₹10</b> AI reading, 50 invoices (5%)</li><li><i style="background:#0B6B5F"></i><b>≈ ₹189</b> servers, support and margin</li></ul>
     </div>
     <div class="box">
-      <h3>Priced below the cheapest accountant</h3>
-      <svg viewBox="0 0 160 46" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
-        <g font-size="4.2" fill="#3A4A63"><text x="0" y="5">Pocket CA, after free scans</text><text x="0" y="20">Accountant, lowest monthly fee</text><text x="0" y="35">Accountant, highest monthly fee</text></g>
-        <rect x="0" y="7" width="5.2" height="7" rx="1.5" fill="#0B6B5F"/>
-        <rect x="0" y="22" width="13" height="7" rx="1.5" fill="#8C9AAE"/>
-        <rect x="0" y="37" width="130" height="7" rx="1.5" fill="#8C9AAE"/>
-        <g font-size="4.2" font-weight="700" fill="#14213D"><text x="8" y="12.4">₹199</text><text x="16" y="27.4">₹500</text><text x="133" y="42.4">₹5,000</text></g>
+      <h3>Value to the owner, against price</h3>
+      <svg viewBox="0 0 100 62" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <g font-size="4.2" fill="#3A4A63"><text x="0" y="4">Credit at risk caught, one test month</text><text x="0" y="19">Accountant, highest fee</text><text x="0" y="34">Accountant, lowest fee</text><text x="0" y="49">Pocket CA*</text></g>
+        <rect x="0" y="6" width="84" height="6" rx="1.5" fill="#0B6B5F"/><rect x="0" y="21" width="72.2" height="6" rx="1.5" fill="#8C9AAE"/>
+        <rect x="0" y="36" width="7.2" height="6" rx="1.5" fill="#8C9AAE"/><rect x="0" y="51" width="2.9" height="6" rx="1" fill="#0B2545"/>
+        <g font-size="3.8" font-weight="800" fill="#14213D"><text x="86" y="10.8">₹5,820</text><text x="74" y="25.8">₹5,000</text><text x="9.5" y="40.8">₹500</text><text x="5" y="55.8">₹199</text></g>
       </svg>
-      <p class="cap">Free scans to start, a partner plan for accountants, and WhatsApp as the front door. Price is our estimate.</p>
+      <p class="cap">The credit caught in one realistic test month was about <b>29 times</b> the monthly price.</p>
+    </div>
+    <div class="box">
+      <h3>Per customer</h3>
+      <div class="kv"><span>Price a month*</span><b>₹199</b></div>
+      <div class="kv"><span>Revenue a year</span><b>₹2,388</b></div>
+      <div class="kv"><span>AI reading cost a month*</span><b>≈ ₹10</b></div>
+      <div class="kv"><span>Owner saves against the cheapest accountant</span><b>₹301 / month</b></div>
+      <div class="kv"><span>Cost falls further with</span><b>the offline engine</b></div>
+    </div>
+  </div>
+  <div class="eq">
+    <div><b>1.14 crore</b><span>sole proprietors (SAM)*</span></div><i>×</i>
+    <div><b>0.5%</b><span>won in 3 years*</span></div><i>=</i>
+    <div><b>57,000</b><span>paying owners (SOM)</span></div><i>×</i>
+    <div><b>₹2,388</b><span>a year each*</span></div><i>=</i>
+    <div class="res"><b>≈ ₹13.6 crore</b><span>revenue a year at SOM</span></div>
+  </div>
+  <p class="cap">* our estimates. AI cost from Google’s listed Gemini 3.5 Flash-Lite price, at an assumed 3,000 input and 500 output tokens per invoice and ₹90 to the dollar; server and support costs not included.</p>
+
+  <h2>How we reach owners</h2>
+  <div class="two">
+    <div class="box">
+      <h3>The owner’s journey</h3>
+      <svg viewBox="0 0 100 64" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <g fill="#0B6B5F"><path d="M2 2h96l-5 11H7z" opacity=".35"/><path d="M7 15h86l-5 11H12z" opacity=".5"/><path d="M12 28h76l-5 11H17z" opacity=".65"/><path d="M17 41h66l-5 11H22z" opacity=".82"/><path d="M22 54h56l-5 9H27z"/></g>
+        <g font-size="3.7" fill="#0B2545" text-anchor="middle"><text x="50" y="8.8"><tspan font-weight="800">Hear</tspan> from an accountant or a peer</text>
+          <text x="50" y="21.8"><tspan font-weight="800">Try</tspan> by sending one invoice photo, free</text>
+          <text x="50" y="34.8"><tspan font-weight="800">Trust</tspan> after seeing credit it found</text>
+          <text x="50" y="47.8" fill="#fff"><tspan font-weight="800">Pay</tspan> ₹199 for every month</text>
+          <text x="50" y="60" fill="#fff"><tspan font-weight="800">Refer</tspan> neighbours</text></g>
+      </svg>
+    </div>
+    <div class="box">
+      <h3>Channels, and why each one scales</h3>
+      <svg viewBox="0 0 100 64" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <g stroke="#B7C4D6" stroke-width=".6"><line x1="50" y1="32" x2="17" y2="11"/><line x1="50" y1="32" x2="83" y2="11"/><line x1="50" y1="32" x2="17" y2="53"/><line x1="50" y1="32" x2="83" y2="53"/></g>
+        <circle cx="50" cy="32" r="10" fill="#0B2545"/><text x="50" y="31" text-anchor="middle" font-size="3.6" font-weight="800" fill="#fff">Pocket</text><text x="50" y="35.5" text-anchor="middle" font-size="3.6" font-weight="800" fill="#fff">CA</text>
+        <g font-size="3.5" text-anchor="middle">
+          <rect x="0" y="3" width="34" height="15" rx="2" fill="#DFF1EC"/><text x="17" y="9" font-weight="800" fill="#0B6B5F">WhatsApp</text><text x="17" y="14" fill="#3A4A63">trial with no install</text>
+          <rect x="63" y="3" width="37" height="15" rx="2" fill="#DFF1EC"/><text x="81.5" y="9" font-weight="800" fill="#0B6B5F">Accountants</text><text x="81.5" y="14" fill="#3A4A63" font-size="3.2">one partner, many clients</text>
+          <rect x="0" y="46" width="34" height="15" rx="2" fill="#DFF1EC"/><text x="17" y="52" font-weight="800" fill="#0B6B5F">Market clusters</text><text x="17" y="57" fill="#3A4A63">traders’ associations</text>
+          <rect x="63" y="46" width="37" height="15" rx="2" fill="#DFF1EC"/><text x="81.5" y="52" font-weight="800" fill="#0B6B5F">Early vendors</text><text x="81.5" y="57" fill="#3A4A63">referrals next door</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="geo">
+    <div class="now"><b>Phase 1 · Maharashtra</b>20.6 lakh GST businesses, Marathi built in</div>
+    <svg class="ic ar"><use href="#i-arrow-right"/></svg>
+    <div><b>Phase 2 · Hindi speaking states</b>Hindi is already built in</div>
+    <svg class="ic ar"><use href="#i-arrow-right"/></svg>
+    <div><b>Phase 3 · All India</b>one new language at a time</div>
+  </div>
+  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>3 / 4</span></div>
+</div>
+
+<!-- ======================= PAGE 4: traction, impact, SWOT, next ======================= -->
+<div class="page">
+  <h2 style="margin-top:0">Where we are with vendors</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Stage by stage</h3>
+      <div class="stages">
+        <div class="done"><svg class="ic"><use href="#i-circle-check"/></svg><b>Built and tested</b><span>works end to end today</span></div>
+        <div class="done"><svg class="ic"><use href="#i-circle-check"/></svg><b>Vendors tried it</b><span>on their own invoices</span></div>
+        <div><i>3</i><b>Monthly use</b><span>every invoice, every month</span></div>
+        <div><i>4</i><b>Paid plan</b><span>₹199 after free scans</span></div>
+        <div><i>5</i><b>Referrals</b><span>their neighbours and accountant</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>How we work with each vendor</h3>
+      <svg viewBox="0 0 100 58" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <circle cx="50" cy="29" r="20" fill="none" stroke="#B7C4D6" stroke-width=".7" stroke-dasharray="2 1.5"/>
+        <g font-size="3.4" text-anchor="middle">
+          <rect x="26" y="1" width="48" height="11" rx="2" fill="#0B2545"/><text x="50" y="7.8" fill="#fff" font-weight="700">1 · They scan their invoices</text>
+          <rect x="56" y="23.5" width="44" height="11" rx="2" fill="#0B6B5F"/><text x="78" y="30.3" fill="#fff" font-weight="700">2 · The app flags risk</text>
+          <rect x="26" y="46" width="48" height="11" rx="2" fill="#0B6B5F"/><text x="50" y="52.8" fill="#fff" font-weight="700">3 · We check it with them</text>
+          <rect x="0" y="23.5" width="44" height="11" rx="2" fill="#173A63"/><text x="22" y="30.3" fill="#fff" font-weight="700">4 · We improve the app</text>
+        </g>
+      </svg>
+      <p class="cap">Every trial ends in a fix to the app or a new matching rule.</p>
     </div>
   </div>
 
-  <h2>What makes it different</h2>
-  <div class="diff">
-    <div><svg class="ic"><use href="#i-receipt"/></svg><b>Starts from paper</b>not a typed register</div>
-    <div><svg class="ic"><use href="#i-git-compare"/></svg><b>Line by line</b>HSN and rate, not totals</div>
-    <div><svg class="ic"><use href="#i-badge-check"/></svg><b>Ends in an action</b>a portal button</div>
-    <div><svg class="ic"><use href="#i-languages"/></svg><b>Own language</b>Hindi and Marathi</div>
-    <div><svg class="ic"><use href="#i-message-circle"/></svg><b>Inside WhatsApp</b>no install to try</div>
-    <div><svg class="ic"><use href="#i-wifi-off"/></svg><b>Low running cost</b>an offline engine</div>
+  <h2>Impact, from the owner outward</h2>
+  <div class="imp">
+    <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <circle cx="55" cy="55" r="54" fill="#EEF3F9"/><circle cx="55" cy="55" r="44" fill="#DFF1EC"/><circle cx="55" cy="55" r="34" fill="#BFE3DA"/><circle cx="55" cy="55" r="24" fill="#9CCBBF"/><circle cx="55" cy="55" r="14" fill="#0B6B5F"/>
+      <g font-size="4.6" font-weight="800" text-anchor="middle" fill="#0B2545"><text x="55" y="57.5" fill="#fff">Owner</text><text x="55" y="37">Accountant</text><text x="55" y="27">Supplier</text><text x="55" y="17">Tax system</text><text x="55" y="7">Economy</text></g>
+    </svg>
+    <div class="impl">
+      <div><b>Owner</b>keeps credit already paid for: ₹5,820 at risk caught in one test month, in their own language</div>
+      <div><b>Accountant</b>gets matched invoices and can serve more small clients</div>
+      <div><b>Supplier</b>hears about a wrong filing the same day, on WhatsApp, and fixes it sooner</div>
+      <div><b>Tax system</b>fewer wrong credit claims; the Invoice Management System used as intended</div>
+      <div><b>Economy</b>working capital stays with small firms, which name credit delays a top worry</div>
+    </div>
+  </div>
+
+  <h2>SWOT, and what we do about it</h2>
+  <div class="sw">
+    <div style="background:var(--okBg)"><b style="color:var(--okFg)">Strengths</b><ul><li>starts from the paper invoice</li><li>line by line matching, to the rupee</li><li>Hindi and Marathi end to end</li><li>vendors already trying it</li></ul></div>
+    <div style="background:var(--noBg)"><b style="color:var(--noFg)">Weaknesses → our response</b><ul><li>tested on clean images → real shop photo study</li><li>small test set → more vendors, more invoices</li><li>cloud reader → offline engine first</li></ul></div>
+    <div style="background:var(--accentSoft)"><b style="color:var(--accent)">Opportunities</b><ul><li>IMS made matching a monthly task</li><li>WhatsApp is the owner’s daily tool</li><li>accountants want small clients made easy</li></ul></div>
+    <div style="background:var(--waitBg)"><b style="color:var(--waitFg)">Threats → our response</b><ul><li>big players add photo capture → own the owner and the language</li><li>portal rules change → rules kept in one place</li><li>owners wary of data → app lock and clear consent</li></ul></div>
   </div>
 
   <h2>What comes next</h2>
   <div class="road">
     <div class="now"><b>Tax head check</b>the gap we found</div>
-    <div><b>Real photo study</b>shop light and folds</div>
-    <div><b>Offline engine first</b>no cloud needed</div>
+    <div><b>Real photo study</b>with our vendors</div>
+    <div><b>Offline engine first</b>lower cost per scan</div>
     <div><b>Direct GSTR-2B import</b>no file download</div>
-    <div><b>CA dashboard</b>many clients, one view</div>
+    <div><b>Accountant dashboard</b>many clients, one view</div>
   </div>
 
-  <p class="refs">
-    <b>Law.</b> CGST Act 2017, sections 16(2)(aa), 16(4) and 17(5); GSTN advisory on the Invoice Management System, 2024.
-    <b>Market.</b> GSTN, GST Statistics: Nine Years Report, as on 30 June 2026. Accountant fees from IndiaFilings and
-    GoNukkad price lists, 2026. <b>Literature.</b> Deloitte India, GST@9 Survey, 2026; Journal of Tax Reform, volume 10,
-    2024; Madras School of Economics, Working Paper 229. <b>Our estimates.</b> Proprietor share, three year goal of half a
-    percent, ₹199 a month. <b>Our measurements.</b> Study on eight invoices and six GSTR-2B files, December 2026.
-  </p>
-  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>2 / 3</span></div>
-</div>
-
-<!-- ======================= PAGE 3 ======================= -->
-<div class="page p3">
-  <h2 style="margin-top:0">Competitors</h2>
-  <table class="comp">
-    <tr><th>Who</th><th>Starts from</th><th style="text-align:center">Matches GSTR-2B</th><th style="text-align:center">Reason and action in Hindi or Marathi</th><th>Price</th></tr>
-    <tr class="us"><td>Pocket CA</td><td>a photo of the paper invoice</td><td class="c">✓</td><td class="c">✓</td><td>₹199 a month, our estimate</td></tr>
-    <tr><td>A chartered accountant</td><td>the owner’s papers</td><td class="c">✓</td><td class="c">✓</td><td>₹500 to ₹5,000 a month</td></tr>
-    <tr><td>TallyPrime</td><td>entries in its own books</td><td class="c">✓</td><td class="n">—</td><td>from ₹750 a month</td></tr>
-    <tr><td>Zoho Books</td><td>entries in its own books</td><td class="c">✓</td><td class="n">—</td><td>₹749 a month</td></tr>
-    <tr><td>myBillBook</td><td>its own purchase bills</td><td class="c">✓</td><td class="n">—</td><td>₹3,490 a year</td></tr>
-    <tr><td>ClearTax</td><td>an uploaded purchase register</td><td class="c">✓</td><td class="n">—</td><td>on request</td></tr>
-  </table>
-  <p class="cap">Software is built for the person who keeps the books. Pocket CA is built for the owner holding the invoice, and works alongside the accountant.
-    “—” means not found on their product pages. Vendor prices before GST, checked December 2026.</p>
-
-  <h2>Benefits and impact</h2>
-  <div class="ben">
-    <div><svg class="ic"><use href="#i-store"/></svg><b>The owner</b><ul><li>keeps credit already paid for</li><li>checks a month in minutes</li><li>pays less than an accountant</li></ul></div>
-    <div><svg class="ic"><use href="#i-users"/></svg><b>The accountant</b><ul><li>serves more small clients</li><li>gets clean, matched invoices</li><li>spends time on advice</li></ul></div>
-    <div><svg class="ic"><use href="#i-landmark"/></svg><b>The tax system</b><ul><li>suppliers correct filings sooner</li><li>fewer wrong credit claims</li><li>the IMS used as intended</li></ul></div>
-    <div><svg class="ic"><use href="#i-heart-handshake"/></svg><b>Society</b><ul><li>cash stays with small firms</li><li>compliance in the owner’s language</li><li>no expertise to pay for</li></ul></div>
-  </div>
-  <div class="strip">
-    <span><b>₹5,820</b> at risk caught in one realistic test month</span>
-    <span><b>≈ ₹0.20</b> to read one invoice</span>
-    <span><b>≈ ₹10</b> to serve a month of 50 invoices</span>
-  </div>
-  <p class="cap">Cost per invoice is our estimate from Google’s listed price for the reading model; server and support costs are not included.</p>
-
-  <h2>Go to market, strengths and risks</h2>
-  <div class="gs">
-    <div class="gtm">
-      <div><i>1</i><span><b>Maharashtra first</b>Marathi is built in</span></div>
-      <div><i>2</i><span><b>WhatsApp trial</b>one photo, no install</span></div>
-      <div><i>3</i><span><b>Accountant partners</b>many clients per partner</span></div>
-      <div><i>4</i><span><b>Hindi speaking states</b>the next ring</span></div>
-    </div>
-    <div class="sw">
-      <div style="background:var(--okBg)"><b style="color:var(--okFg)">Strengths</b><ul><li>starts from the paper invoice</li><li>line by line matching</li><li>Hindi and Marathi</li><li>works end to end today</li></ul></div>
-      <div style="background:var(--noBg)"><b style="color:var(--noFg)">Weaknesses</b><ul><li>tested on clean images</li><li>a small test set</li><li>cloud reader for now</li></ul></div>
-      <div style="background:var(--accentSoft)"><b style="color:var(--accent)">Opportunities</b><ul><li>the IMS made matching monthly</li><li>WhatsApp is everywhere</li><li>accountants as partners</li></ul></div>
-      <div style="background:var(--waitBg)"><b style="color:var(--waitFg)">Threats</b><ul><li>large players add photo capture</li><li>portal rules change</li><li>owners wary of sharing data</li></ul></div>
-    </div>
-  </div>
-
-  <p class="refs"><b>Sources.</b> tallysolutions.com; zoho.com/in/books/pricing; mybillbook.in/pricing-plans; ClearTax on
-    SoftwareSuggest; ai.google.dev Gemini API pricing, at an assumed 3,000 input and 500 output tokens and ₹90 to the dollar.</p>
-  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>3 / 3</span></div>
+  <p class="refs"><b>Sources.</b> CGST Act 2017; GSTN IMS advisory, 2024; GSTN GST Statistics, 30 June 2026; IndiaFilings, GoNukkad, Tally, Zoho,
+    myBillBook and ClearTax price pages; Google Gemini API pricing; Deloitte India GST@9 survey, 2026. <b>*</b> our estimates. Measurements: our study, December 2026.</p>
+  <div class="foot"><span>Pocket CA · Aavishkar handout</span><span>4 / 4</span></div>
 </div>
 </body>
 </html>

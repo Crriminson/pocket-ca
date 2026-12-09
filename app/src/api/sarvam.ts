@@ -14,7 +14,7 @@ const SARVAM_API_KEY = process.env.EXPO_PUBLIC_SARVAM_KEY ?? '';
 type SarvamLang = 'hi-IN' | 'en-IN' | 'mr-IN';
 
 // ── Speech-to-Text ─────────────────────────────────────────────────────────
-// expo-av is lazily imported to avoid crashing on web where the native module
+// expo-audio is lazily imported to avoid crashing on web where the native module
 // doesn't exist.  STT is only available on native (Android/iOS).
 
 let _Audio: any = null;
@@ -23,15 +23,22 @@ let recording: any = null;
 
 async function getAudio() {
   if (!_Audio) {
-    const mod = await import('expo-av');
-    _Audio = mod.Audio;
+    _Audio = await import('expo-audio');
   }
   return _Audio;
 }
 
+// The same option conversion expo-audio's useAudioRecorder hook does, for use outside a component.
+async function newRecorder() {
+  const Audio = await getAudio();
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { createRecordingOptions } = require('expo-audio/build/utils/options');
+  return new Audio.AudioModule.AudioRecorder(createRecordingOptions(Audio.RecordingPresets.HIGH_QUALITY));
+}
+
 async function getFileSystem() {
   if (!_FileSystem) {
-    _FileSystem = await import('expo-file-system');
+    _FileSystem = await import('expo-file-system/legacy');
   }
   return _FileSystem;
 }
@@ -44,17 +51,14 @@ export async function startRecording(): Promise<void> {
   if (Platform.OS === 'web') throw new Error('STT not available on web');
 
   const Audio = await getAudio();
-  const { granted } = await Audio.requestPermissionsAsync();
+  const { granted } = await Audio.requestRecordingPermissionsAsync();
   if (!granted) throw new Error('Microphone permission denied');
 
-  await Audio.setAudioModeAsync({
-    allowsRecordingIOS: true,
-    playsInSilentModeIOS: true,
-  });
+  await Audio.setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
 
-  const { recording: rec } = await Audio.Recording.createAsync(
-    Audio.RecordingOptionsPresets.HIGH_QUALITY,
-  );
+  const rec = await newRecorder();
+  await rec.prepareToRecordAsync();
+  rec.record();
   recording = rec;
 }
 
@@ -65,10 +69,10 @@ export async function stopRecordingAndTranscribe(
 
   const Audio = await getAudio();
 
-  await recording.stopAndUnloadAsync();
-  await Audio.setAudioModeAsync({ allowsRecordingIOS: false });
+  await recording.stop();
+  await Audio.setAudioModeAsync({ allowsRecording: false });
 
-  const uri = recording.getURI();
+  const uri = recording.uri;
   recording = null;
 
   if (!uri) throw new Error('Recording failed — no audio file');

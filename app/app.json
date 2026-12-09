@@ -44,12 +44,14 @@
         }
       ],
       "expo-sharing",
-      "expo-asset"
+      "expo-asset",
+      "expo-audio"
     ],
     "extra": {
       "eas": {
-        "projectId": "adbd7009-3304-4cfb-b471-18afe70451f8"
+        "projectId": "8be0c877-e215-409a-9dc1-827b7db073ed"
       }
-    }
+    },
+    "owner": "crriminson"
   }
 }

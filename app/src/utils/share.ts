@@ -88,10 +88,6 @@ export function buildReportCsv(results: DiagnosisResult[], lang: Language): stri
   return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n');
 }
 
-function cacheFileUri(name: string): string {
-  const base = FileSystem.Paths.cache.uri;
-  return base.endsWith('/') ? `${base}${name}` : `${base}/${name}`;
-}
 
 export async function exportCsv(
   results: DiagnosisResult[],
@@ -108,8 +104,9 @@ export async function exportCsv(
     return;
   }
 
-  const uri = cacheFileUri(filename);
-  await FileSystem.writeAsStringAsync(uri, csv, { encoding: 'utf8' as FileSystem.EncodingType });
+  const file = new FileSystem.File(FileSystem.Paths.cache, filename);
+  file.write(csv);
+  const uri = file.uri;
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, { mimeType: 'text/csv', dialogTitle: 'ITC Report (CSV)' });
   }

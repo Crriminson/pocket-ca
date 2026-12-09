@@ -61,3 +61,11 @@ app_apk/
 
 # Aavishkar generated binaries (repo is public)
 docs/aavishkar/out/
+
+# generated native project from `expo prebuild` (local APK builds)
+app/android/
+app/ios/
+
+# local tool settings and personal archives
+.claude/
+docs/aavishkar.zip
