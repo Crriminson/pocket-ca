@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Pocket CA",
-    "slug": "Kleos",
+    "slug": "pocket-ca",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.kleos.app",
+      "package": "com.pocketca.app",
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "backgroundColor": "#0A0A0A",
@@ -46,12 +46,6 @@
       "expo-sharing",
       "expo-asset",
       "expo-audio"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "8be0c877-e215-409a-9dc1-827b7db073ed"
-      }
-    },
-    "owner": "crriminson"
+    ]
   }
 }

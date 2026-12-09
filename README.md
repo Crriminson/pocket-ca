@@ -4,7 +4,6 @@
 
 🔗 **Landing page:** https://crriminson.github.io/pocket-ca/
 
-Built at the **KLEOS 2026 hackathon** (RAIT ACM).
 
 ---
 
@@ -67,8 +66,8 @@ Needs Python 3.12+ and Node 20+.
 | Variable | File | Needed for |
 |---|---|---|
 | `GEMINI_API_KEY` | `backend/.env` | Invoice reading, Ask a CA, AI insights. Get one at [Google AI Studio](https://aistudio.google.com/apikey). |
-| `KLEOS_API_KEY` | `backend/.env` | Shared secret between app and backend. Make up any random string. |
-| `EXPO_PUBLIC_API_KEY` | `app/.env` | **The same value as `KLEOS_API_KEY`**, or every request fails with 401. |
+| `POCKETCA_API_KEY` | `backend/.env` | Shared secret between app and backend. Make up any random string. |
+| `EXPO_PUBLIC_API_KEY` | `app/.env` | **The same value as `POCKETCA_API_KEY`**, or every request fails with 401. |
 | `EXPO_PUBLIC_SARVAM_KEY` | `app/.env` | Optional. Hindi/Marathi translation. |
 | `WHATSAPP_*` | `backend/.env` | Optional. Only for the WhatsApp bot, see below. |
 
@@ -86,7 +85,7 @@ cd backend
 python -m venv venv
 venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
-python scripts/load_dummy_dataset.py      # loads demo GSTR-2B data into backend/kleos.db
+python scripts/load_dummy_dataset.py      # loads demo GSTR-2B data into backend/pocketca.db
 uvicorn main:app --reload --port 8000
 ```
 
@@ -138,7 +137,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1
 
 ## Troubleshooting
 
-- **Every app request fails with 401:** `EXPO_PUBLIC_API_KEY` in `app/.env` doesn't match `KLEOS_API_KEY` in `backend/.env`. Restart Expo after changing it.
+- **Every app request fails with 401:** `EXPO_PUBLIC_API_KEY` in `app/.env` doesn't match `POCKETCA_API_KEY` in `backend/.env`. Restart Expo after changing it.
 - **AI answers sound generic:** the response has `"method": "fallback"`, meaning Gemini failed. Check the backend log for the reason; a bad key or an unavailable model (override with `GEMINI_MODEL`) are the usual causes.
 - **WhatsApp bot says to import GSTR-2B first:** the database is empty. Run `python scripts/load_dummy_dataset.py`.
 - **Windows: "DLL load failed … An Application Control policy has blocked this file":** Smart App Control is blocking a compiled package. For SQLAlchemy, reinstall without its C extension (`set DISABLE_SQLALCHEMY_CEXT=1` then `pip install --force-reinstall --no-binary sqlalchemy sqlalchemy`); for `grpcio`, a different version (e.g. `pip install grpcio==1.76.0`) may load.

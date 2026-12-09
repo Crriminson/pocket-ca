@@ -1,4 +1,4 @@
-# IMPLEMENTATION_PLAN.md — KLEOS 2026 · D4-PS1
+# IMPLEMENTATION_PLAN.md — Pocket CA
 *"The CA in Your Pocket That Does Not Exist"*
 
 > This plan is ordered by dependency, not by feature desirability.
@@ -46,7 +46,7 @@
 | P0.1 | **Resolve native app vs responsive web app (PWA).** This is the single most urgent open item from Thread 010. The tech stack, landing page install-flow story, and distribution all depend on this one call. Document the decision and the rationale. | Team lead | All frontend work |
 | P0.2 | **Assign the dummy GSTR-2B dataset build to one specific person.** Council flagged this as having no owner. Everything in Phase 2 depends on this artifact existing. | Team | Phase 1 P1.5 |
 | P0.3 | **Design the verdict screen before writing any other screen.** Paper sketch or low-fidelity Figma — layout of: supplier name, invoice number, action badge (Accept/Reject/Hold), ₹ ITC impact, one-line reason, advisory disclaimer, disagree affordance. Council flagged this as priority #1 twice. | Designer / team | Phase 3 P3.1 |
-| P0.4 | **Set the 70% checkpoint in clock time**, not percentage. The total window is confirmed as 24 hours (KLEOS Round 2, June 19–20, 2026) — convert "70% of build time" into an actual date/time once the exact start time is known. Write this down. Whoever owns the WhatsApp bot watches this clock. | Team | Phase 6 checkpoint |
+| P0.4 | **Set the 70% checkpoint in clock time**, not percentage. The total window is confirmed as 24 hours (Round 2, June 19–20, 2026) — convert "70% of build time" into an actual date/time once the exact start time is known. Write this down. Whoever owns the WhatsApp bot watches this clock. | Team | Phase 6 checkpoint |
 | P0.5 | **Confirm OCR engine choice: PaddleOCR or vision-capable LLM API.** Both are viable per Thread 010. Decision can be based on team familiarity. Record the choice. | Team | Phase 2 P2.1 |
 | P0.6 | **Confirm team's tech stack familiarity.** The council's recommendation (Python + FastAPI + Responsive PWA) reverses Thread 001's native-app framing. If the team is stronger in another backend language, this is the moment to say so — not mid-build. | Team | All |
 | P0.7 | **Set up monorepo and branch structure.** `backend/`, `frontend/`, `landing/`, `docs/`. Initialize git, confirm deployment targets (Render/Railway), set environment variable conventions. | Team | Phase 1 |
@@ -456,8 +456,8 @@ P5 (Landing page structure/copy) — parallel to P1–P4; real screenshots in P5
 The ideation document did not specify the following. These are reasonable assumptions — flag and correct if wrong.
 
 1. **React + Vite** is the frontend framework. Ideation does not specify; this is a generic fast-to-scaffold default, not informed by any confirmed team history. Override in P0.6 if team prefers otherwise.
-2. **Total hackathon build window is 24 hours.** This is no longer a guess: KLEOS (RAIT, Navi Mumbai) Round 2 is a confirmed 24-hour offline hackathon held June 19–20, 2026. Given the current date, this window starts imminently — treat Phase 0 as urgent and set the 70% checkpoint clock time (P0.4) directly off this 24-hour figure once the exact start time is known.
-3. **Team size is 2–4 members**, per KLEOS's published eligibility rules (undergraduate teams of 2–4). The specific roster is not specified anywhere in the ideation document — a name list appeared in an earlier draft of this file but was not supported by the source material and has been removed. Confirm the actual roster and reassign owners in P0.2 and P0.4 accordingly.
+2. **Total hackathon build window is 24 hours.** This is no longer a guess: the hackathon's Round 2 is a confirmed 24-hour offline hackathon held June 19–20, 2026. Given the current date, this window starts imminently — treat Phase 0 as urgent and set the 70% checkpoint clock time (P0.4) directly off this 24-hour figure once the exact start time is known.
+3. **Team size is 2–4 members**, per the hackathon's published eligibility rules (undergraduate teams of 2–4). The specific roster is not specified anywhere in the ideation document — a name list appeared in an earlier draft of this file but was not supported by the source material and has been removed. Confirm the actual roster and reassign owners in P0.2 and P0.4 accordingly.
 4. **Alembic** is used for DB migrations (standard FastAPI + PostgreSQL convention).
 5. **The dummy dataset images** can be digitally generated (e.g., a script that produces realistic GST invoice PDFs) rather than photographed physical invoices. Either is acceptable.
 6. **PaddleOCR** is the assumed OCR choice if the team has not already picked the LLM API option. It runs locally, requires no API key, and has good Hindi/multilingual support. Resolve in P0.5.

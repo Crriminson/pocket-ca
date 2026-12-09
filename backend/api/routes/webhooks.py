@@ -53,7 +53,7 @@ router = APIRouter(prefix="/webhooks", tags=["webhooks"])
 WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN", "")
 WHATSAPP_PHONE_ID = os.getenv("WHATSAPP_PHONE_ID", "")
 WHATSAPP_APP_SECRET = os.getenv("WHATSAPP_APP_SECRET", "")
-WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "kleos-webhook-verify-2026")
+WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "pocket-ca-webhook-verify-2026")
 
 GRAPH_API = "https://graph.facebook.com/v21.0"
 

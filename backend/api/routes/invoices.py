@@ -133,7 +133,7 @@ async def analyze_invoice(
 
     # ── 2. Save raw image (for audit trail) ──────────────────────────────────
     invoice_id = str(uuid.uuid4())
-    upload_dir = os.getenv("UPLOAD_DIR", "/tmp/kleos_uploads")
+    upload_dir = os.getenv("UPLOAD_DIR", "/tmp/pocketca_uploads")
     os.makedirs(upload_dir, exist_ok=True)
     ext = os.path.splitext(file.filename or "invoice.png")[-1] or ".png"
     raw_path = os.path.join(upload_dir, f"{invoice_id}{ext}")

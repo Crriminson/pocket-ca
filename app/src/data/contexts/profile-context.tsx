@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const STORAGE_KEY = '@kleos/profile';
+const STORAGE_KEY = '@pocketca/profile';
 
 export interface Profile {
   gstin: string;

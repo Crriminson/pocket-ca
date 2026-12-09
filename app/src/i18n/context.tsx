@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import strings, { Language, Strings } from './strings';
 
-const STORAGE_KEY = '@kleos/lang';
+const STORAGE_KEY = '@pocketca/lang';
 
 const LANG_CYCLE: Language[] = ['hi', 'en', 'mr'];
 

@@ -1,6 +1,6 @@
 # Security Controls & Guardrails
 
-This document describes the security measures implemented in the Kleos backend.
+This document describes the security measures implemented in the Pocket CA backend.
 Each control was identified through manual review and implemented before demo.
 
 ---
@@ -23,7 +23,7 @@ All pipeline and data-mutation endpoints require a valid `X-API-Key` header.
 | `/api/health`, `/api/v1/health` | No | Public |
 
 **Key management:**
-- Set `KLEOS_API_KEY` in `backend/.env` for a persistent key.
+- Set `POCKETCA_API_KEY` in `backend/.env` for a persistent key.
 - If unset, a random key is generated per session and printed to console.
 - The app sends the key via the `EXPO_PUBLIC_API_KEY` env var in `app/.env`.
 - Unauthenticated requests receive `401 Missing or invalid API key`.
@@ -38,7 +38,7 @@ CORS is restricted to known development origins instead of `allow_origins=["*"]`
 
 **Default allowlist:** `localhost:8081`, `localhost:8082`, `localhost:19006`, `localhost:3000`, and LAN IP variants.
 
-**Configurable:** set `KLEOS_CORS_ORIGINS` (comma-separated) in `backend/.env` for deployment.
+**Configurable:** set `POCKETCA_CORS_ORIGINS` (comma-separated) in `backend/.env` for deployment.
 
 **Restricted methods/headers:** only `GET, POST, PUT, DELETE` and `Content-Type, X-API-Key, Authorization`.
 
@@ -85,7 +85,7 @@ Exceeded limits return `429 Too Many Requests` with a `Retry-After` header.
 ## 6. Secrets Management
 
 - `.env` and `.env*.local` are in `.gitignore` — verified, no secrets in git history.
-- Backend secrets: `GEMINI_API_KEY`, `KLEOS_API_KEY`, `WHATSAPP_APP_SECRET`, `WHATSAPP_ACCESS_TOKEN` — all read from env vars.
+- Backend secrets: `GEMINI_API_KEY`, `POCKETCA_API_KEY`, `WHATSAPP_APP_SECRET`, `WHATSAPP_ACCESS_TOKEN` — all read from env vars.
 - App secrets: `EXPO_PUBLIC_API_KEY`, `EXPO_PUBLIC_SARVAM_KEY` — read from `app/.env`.
 
 ---
@@ -106,12 +106,12 @@ Exceeded limits return `429 Too Many Requests` with a `Retry-After` header.
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `KLEOS_API_KEY` | `backend/.env` | API key for authenticated endpoints |
+| `POCKETCA_API_KEY` | `backend/.env` | API key for authenticated endpoints |
 | `WHATSAPP_ACCESS_TOKEN` | `backend/.env` | Meta Graph API bearer token |
 | `WHATSAPP_PHONE_ID` | `backend/.env` | WhatsApp Business phone number ID |
 | `WHATSAPP_APP_SECRET` | `backend/.env` | HMAC key for webhook verification |
 | `WHATSAPP_VERIFY_TOKEN` | `backend/.env` | Hub verification handshake token |
-| `KLEOS_CORS_ORIGINS` | `backend/.env` | Comma-separated allowed CORS origins |
+| `POCKETCA_CORS_ORIGINS` | `backend/.env` | Comma-separated allowed CORS origins |
 | `GEMINI_API_KEY` | `backend/.env` | Google Gemini API key |
 | `OLLAMA_URL` | `backend/.env` | Ollama server URL (default: localhost:11434) |
 | `OLLAMA_MODEL` | `backend/.env` | Local LLM model (default: qwen3:4b) |

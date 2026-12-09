@@ -1,6 +1,5 @@
 # Technical Requirements Document (TRD)
 
-**Hackathon:** KLEOS 2026
 **Domain:** 04 — AI/ML
 **Problem Statement:** D4-PS1 — "The CA in Your Pocket That Does Not Exist"
 **Team project name:** TBD

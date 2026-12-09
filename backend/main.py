@@ -38,10 +38,10 @@ Base.metadata.create_all(bind=engine)
 limiter = Limiter(key_func=get_remote_address)
 
 app = FastAPI(
-    title="KLEOS D4-PS1 Backend",
+    title="Pocket CA Backend",
     description=(
         "OCR → extraction → reconciliation pipeline for "
-        '"CA in Your Pocket" — KLEOS 2026 hackathon.'
+        'Pocket CA.'
     ),
     version="1.0.0",
 )
@@ -50,8 +50,8 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # ── CORS — restricted to known origins ──────────────────────────────────────
-# KLEOS_CORS_ORIGINS: comma-separated list.  Falls back to common dev origins.
-_cors_raw = os.getenv("KLEOS_CORS_ORIGINS", "")
+# POCKETCA_CORS_ORIGINS: comma-separated list.  Falls back to common dev origins.
+_cors_raw = os.getenv("POCKETCA_CORS_ORIGINS", "")
 ALLOWED_ORIGINS = [o.strip() for o in _cors_raw.split(",") if o.strip()] if _cors_raw else [
     "http://localhost:8081",     # Expo web (metro)
     "http://localhost:19006",    # Expo web alt port
@@ -120,7 +120,7 @@ async def _warm_ocr_models() -> None:
 def health_check_alias():
     """Alias for /api/v1/health — the RN app calls /api/health."""
     from core import local_llm
-    return {"status": "ok", "service": "kleos-backend", "version": "1.0.0",
+    return {"status": "ok", "service": "pocket-ca-backend", "version": "1.0.0",
             "ok": True, "model": gemini.MODEL, "geminiConfigured": gemini.has_key(), "geminiKeys": len(gemini.api_keys()), "backupProviders": llm_backups.configured(),
             "localLlm": local_llm.OLLAMA_MODEL, "localLlmAvailable": local_llm.is_available()}
 
@@ -129,7 +129,7 @@ def health_check_alias():
 async def health_check():
     return {
         "status": "ok",
-        "service": "kleos-backend",
+        "service": "pocket-ca-backend",
         "version": "1.0.0",
     }
 

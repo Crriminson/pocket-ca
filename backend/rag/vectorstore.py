@@ -3,7 +3,7 @@ import chromadb
 
 class VectorStore:
 
-    def __init__(self, collection_name: str = "kleos_docs", persist_dir: str = "./chroma_db"):
+    def __init__(self, collection_name: str = "pocketca_docs", persist_dir: str = "./chroma_db"):
         self.client = chromadb.PersistentClient(path=persist_dir)
         self.collection = self.client.get_or_create_collection(
             name=collection_name,

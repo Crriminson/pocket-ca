@@ -1,6 +1,6 @@
 # PRD.md
 
-**Source:** Derived from the KLEOS 2026 · D4-PS1 Living Ideation Document.
+**Source:** Derived from the Pocket CA Living Ideation Document.
 **Status key used throughout this document:**
 - `[CONFIRMED]` — settled fact or agreed principle in the source document
 - `[COUNCIL REC – NOT VALIDATED]` — recommended by the ideation process but not yet agreed by the user/team
@@ -11,7 +11,6 @@
 
 ## 1. Project Overview
 
-- **Hackathon:** KLEOS 2026
 - **Domain:** 04 — AI/ML
 - **Problem Statement:** D4-PS1 — "The CA in Your Pocket That Does Not Exist"
 - **Team project name:** TBD `[OPEN]`

@@ -48,7 +48,7 @@ PaddleOCR: presented as implemented (true: `backend/core/ocr.py`, wired into the
 ## The plan, in order
 
 **Day 1: facts, results, poster**
-1. **Anonymise the app:** rename "Kleos" to "Pocket CA" (`app.json` name, the PDF export footer "KLEOS 2026", any visible string). No repo or README QR codes.
+1. **Anonymise the app:** rename the hackathon name to "Pocket CA" (`app.json` name, the PDF export footer, any visible string). No repo or README QR codes.
 2. **Research run** (`docs/aavishkar/research/`): reading accuracy of Gemini Vision on the demo invoices (field-level vs ground truth: GSTIN, invoice number, date, taxable value, tax, HSN) and latency; detection by the matching engine across the 6 GSTR-2B scenarios in `demoData/`. Raw outputs are kept so every number can be reproduced.
 3. **Story kit** (`docs/aavishkar/story.md`): problem; rationale and literature (GST/IMS rules from official CBIC/GSTN sources, MSME statistics); gap; hypothesis; method; findings; market sizing (TAM/SAM/SOM, sourced, assumptions labelled); business model (pricing marked as our assumption); moats; social relevance; roadmap. Every figure has a source line.
 4. **Diagram set** (SVG, one visual style from `docs/DESIGN_SYSTEM.md`): problem flow, user journey, architecture (two-engine OCR → extraction → HSN-level matching → IMS recommendation → multilingual explanation → app and WhatsApp), market funnel, business model, moats, results charts.

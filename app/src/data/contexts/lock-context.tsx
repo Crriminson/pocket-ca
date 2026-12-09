@@ -4,8 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
 
-const STORAGE_KEY = '@kleos/lock';
-const SALT = 'kleos-ciyp-v1';
+const STORAGE_KEY = '@pocketca/lock';
+const SALT = 'pocketca-v1';
 
 interface Persisted {
   enabled: boolean;

@@ -6,7 +6,7 @@ from .vectorstore import VectorStore
 from .ingestion import chunk_text
 
 SYSTEM_PROMPT = (
-    "You are a helpful GST compliance assistant for the KLEOS app — "
+    "You are a helpful GST compliance assistant for the Pocket CA app — "
     "\"CA in Your Pocket\" for Indian kirana store owners. "
     "Answer questions based ONLY on the provided context. "
     "If the context doesn't contain the answer, say "

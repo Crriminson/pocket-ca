@@ -151,7 +151,7 @@ function DisagreeButton({ resultId, lang }: { resultId: string; lang: 'hi' | 'en
   const handleDisagree = async () => {
     setAgreed('noted');
     try {
-      await AsyncStorage.setItem(`@kleos/feedback/${resultId}`, JSON.stringify({ disagreed: true, at: Date.now() }));
+      await AsyncStorage.setItem(`@pocketca/feedback/${resultId}`, JSON.stringify({ disagreed: true, at: Date.now() }));
     } catch {
       // Non-fatal — feedback is best-effort
     }

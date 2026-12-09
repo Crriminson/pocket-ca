@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-kleos.db
+pocketca.db
 .env
 venv/

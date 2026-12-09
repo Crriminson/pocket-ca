@@ -4,7 +4,7 @@ api/auth.py — API key authentication for all non-public endpoints.
 Every route that mutates state or touches the pipeline should depend on
 `require_api_key`.  Health-check and webhook-verification (GET) are exempt.
 
-The key is read from the KLEOS_API_KEY env var.  If unset, a random key is
+The key is read from the POCKETCA_API_KEY env var.  If unset, a random key is
 generated on first import and printed to the console — so local dev "just
 works" but nothing is silently open.
 """
@@ -21,14 +21,14 @@ log = logging.getLogger(__name__)
 
 _header_scheme = APIKeyHeader(name="X-API-Key", auto_error=False)
 
-_api_key: str | None = os.getenv("KLEOS_API_KEY")
+_api_key: str | None = os.getenv("POCKETCA_API_KEY")
 
 if not _api_key:
     _api_key = secrets.token_urlsafe(32)
     log.warning(
-        "KLEOS_API_KEY not set — generated ephemeral key for this session:\n"
+        "POCKETCA_API_KEY not set — generated ephemeral key for this session:\n"
         "  X-API-Key: %s\n"
-        "Set KLEOS_API_KEY in backend/.env to make it persistent.",
+        "Set POCKETCA_API_KEY in backend/.env to make it persistent.",
         _api_key,
     )
 

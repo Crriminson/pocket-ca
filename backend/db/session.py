@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 # Use SQLite for local hackathon environment. The default path is anchored to
 # backend/ so the same DB is used no matter which directory the server starts in.
 _BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_DEFAULT_DB = os.path.join(_BACKEND_DIR, "kleos.db").replace("\\", "/")
+_DEFAULT_DB = os.path.join(_BACKEND_DIR, "pocketca.db").replace("\\", "/")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{_DEFAULT_DB}")
 
 # For SQLite, we need to disable the same thread check

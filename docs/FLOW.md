@@ -1,4 +1,4 @@
-# FLOW.md — KLEOS 2026 · D4-PS1
+# FLOW.md — Pocket CA
 # "The CA in Your Pocket That Does Not Exist"
 
 ---
@@ -43,7 +43,7 @@
 
 ## 1. Document Purpose
 
-This document describes the complete product flow for KLEOS 2026 D4-PS1 — an AI-powered GST compliance assistant for small traders (kirana store owners and similar MSMEs). It covers the end-to-end user journey from onboarding through invoice reconciliation and IMS action recommendation, including edge cases and failure states.
+This document describes the complete product flow for Pocket CA — an AI-powered GST compliance assistant for small traders (kirana store owners and similar MSMEs). It covers the end-to-end user journey from onboarding through invoice reconciliation and IMS action recommendation, including edge cases and failure states.
 
 This is a **flow design document, not an implementation spec**. No code decisions are finalised here. All items marked [VALIDATED] in the ideation document are treated as settled; all open items are flagged.
 
@@ -1276,7 +1276,7 @@ Tap any invoice row → opens Invoice Detail (§7.17)
 Tap any period header → expand/collapse
 ```
 
-**Persistence:** Session data is stored in AsyncStorage under `@kleos/sessions`. Each session records: period string (derived from invoice dates), invoice count, issue count, total ITC blocked, timestamp, and per-invoice detail (supplier, invoice #, severity, amount, reason).
+**Persistence:** Session data is stored in AsyncStorage under `@pocketca/sessions`. Each session records: period string (derived from invoice dates), invoice count, issue count, total ITC blocked, timestamp, and per-invoice detail (supplier, invoice #, severity, amount, reason).
 
 **Design note:** This is the trader's audit trail — it answers "what did the app tell me last month?" and "have I acted on all the flagged invoices?" The read-only nature ensures past recommendations cannot be silently altered.
 
@@ -1690,4 +1690,4 @@ The following flows were considered and explicitly cut during ideation. They are
 
 ---
 
-*This document reflects the state of the project through the build phase of KLEOS 2026 D4-PS1. Session-1 flows are preserved; build-phase decisions and committed features are layered on top (see §1A). This document is updated — not overwritten — as decisions are made and validated.*
+*This document reflects the state of the project through the build phase of Pocket CA. Session-1 flows are preserved; build-phase decisions and committed features are layered on top (see §1A). This document is updated — not overwritten — as decisions are made and validated.*

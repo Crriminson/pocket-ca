@@ -115,7 +115,7 @@ The APK must know the ngrok address, because on another network it cannot find t
    ```powershell
    cd app
    npx eas-cli env:create --environment preview --name EXPO_PUBLIC_AI_API_URL --value https://<your ngrok domain> --visibility plaintext
-   npx eas-cli env:create --environment preview --name EXPO_PUBLIC_API_KEY --value <same as KLEOS_API_KEY> --visibility sensitive
+   npx eas-cli env:create --environment preview --name EXPO_PUBLIC_API_KEY --value <same as POCKETCA_API_KEY> --visibility sensitive
    npx eas-cli env:create --environment preview --name EXPO_PUBLIC_SARVAM_KEY --value <Sarvam key> --visibility sensitive
    ```
 
@@ -131,9 +131,9 @@ The Meta setup doesn't need redoing: it points at the ngrok domain, not at a lap
 
 | File | What's in it | Notes |
 |---|---|---|
-| `backend/.env` | Gemini key, `KLEOS_API_KEY`, all `WHATSAPP_*` values incl. the PIN, `NGROK_DOMAIN` | Required |
-| `app/.env` | `EXPO_PUBLIC_API_KEY` (must equal `KLEOS_API_KEY`), Sarvam key | Required for the app |
-| `backend/kleos.db` | The loaded GSTR-2B data and saved verdicts | Optional: copy it, or reload the demo data (step 4) |
+| `backend/.env` | Gemini key, `POCKETCA_API_KEY`, all `WHATSAPP_*` values incl. the PIN, `NGROK_DOMAIN` | Required |
+| `app/.env` | `EXPO_PUBLIC_API_KEY` (must equal `POCKETCA_API_KEY`), Sarvam key | Required for the app |
+| `backend/pocketca.db` | The loaded GSTR-2B data and saved verdicts | Optional: copy it, or reload the demo data (step 4) |
 
 **Not in these files:** the ngrok login. It lives in ngrok's own config, so add it again in step 3.
 
@@ -158,7 +158,7 @@ The Meta setup doesn't need redoing: it points at the ngrok domain, not at a lap
    ngrok config add-authtoken <token from dashboard.ngrok.com>
    ```
    Open a new PowerShell window after installing so `ngrok` is on PATH.
-4. If you didn't copy `kleos.db`, load the demo data:
+4. If you didn't copy `pocketca.db`, load the demo data:
    ```powershell
    cd backend
    venv\Scripts\python scripts\load_dummy_dataset.py
@@ -177,7 +177,7 @@ The ngrok domain can be served by only one running tunnel. If ngrok is still run
 | App secret | App Settings → Basic → App Secret → **Reset** |
 | Gemini key | Google AI Studio → API keys → delete it and create a new one |
 | ngrok authtoken | dashboard.ngrok.com → Authtokens → revoke and create a new one; run `ngrok config add-authtoken` again |
-| `KLEOS_API_KEY` | Set a new random value in **both** `backend/.env` and `app/.env` (as `EXPO_PUBLIC_API_KEY`) |
+| `POCKETCA_API_KEY` | Set a new random value in **both** `backend/.env` and `app/.env` (as `EXPO_PUBLIC_API_KEY`) |
 
 Restart `start-demo.ps1` after changing anything in `backend/.env`.
 

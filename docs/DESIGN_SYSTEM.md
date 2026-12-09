@@ -602,4 +602,4 @@ Three-tab structure, relabelled: **Home / Reports / Profile**. Reusable as-is.
 
 *This document covers tokens, components, screen specs, copy guidelines, interaction design, and accessibility. It is a build-against spec, not a Figma deliverable. Sections marked "original design required" (primarily S4 and its card component §2.7) represent the highest-priority design work remaining.*
 
-*KLEOS 2026 · D4-PS1 · "CA in Your Pocket" · Design System v2 · 2026-06-17*
+*Pocket CA · "CA in Your Pocket" · Design System v2 · 2026-06-17*

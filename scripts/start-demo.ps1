@@ -47,7 +47,7 @@ function Test-Url([string]$Url, [string]$Expect) {
         $r = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 8 `
             -Headers @{ 'ngrok-skip-browser-warning' = '1' }
         if ($Expect) { return ($r.Content.Trim() -eq $Expect) }
-        return ($r.Content -match '"service"\s*:\s*"kleos-backend"')
+        return ($r.Content -match '"service"\s*:\s*"pocket-ca-backend"')
     } catch { return $false }
 }
 
